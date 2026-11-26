@@ -96,7 +96,11 @@ EXTRACT_JS = r"""
   const out = [];
   if (subject === 'physics' || subject === 'chemistry') {
     const chapOf = el => {
-      if (subject === 'physics') { const ch = window.CH17; return ch ? '第十七章 ' + ch.name : ''; }
+      if (subject === 'physics') {
+        const sec = el.closest('section.chapter');
+        if (sec && sec.dataset.chap) return sec.dataset.chap;
+        const ch = window.CH17; return ch ? '第十七章 ' + ch.name : '';
+      }
       const u = el.closest('section.unit'); return u ? T(u.querySelector('.unit-head h2')) : '';
     };
     document.querySelectorAll('article.kp[id]').forEach(el => {
