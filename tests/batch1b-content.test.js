@@ -208,7 +208,29 @@ var SPEC = {
 };
 function pairsToObj(pairs) { var o = {}; (pairs || []).forEach(function (p) { o[p[0]] = p[1]; }); return o; }
 
+// 两条理由对调显示的题（复核后的决定：打乱正确理由的位置，不再 2、1、2、1 交替）。
+// m-m2-tt-bdown 不动：它的参考解释用「理由 2」指第 2 个显示的 r2
+var REASON_SHOWN = {
+  "m-m2-tt-vertex": ["r2", "r1"], "m-m2-tt-interval": ["r2", "r1"], "m-m2-tr-flip": ["r2", "r1"], "m-m2-tr-wall": ["r2", "r1"],
+  "c-cb-tt-percent25": ["r2", "r1"], "c-cb-tt-cross": ["r2", "r1"], "c-cb-tr-nacl": ["r2", "r1"], "c-cb-tr-evap": ["r2", "r1"],
+  "c-cc-tt-nacl": ["r2", "r1"], "c-cc-tt-cacl2": ["r2", "r1"], "c-cc-tr-mix": ["r2", "r1"], "c-cc-inv": ["r2", "r1"]
+};
+
 /* ====================================================================== 1. 结构 */
+describe("第 1 批 B 题库：正确理由的位置不规则", function () {
+  var WANT = { m2: [2, 2, 1, 1, 2, 1, 1, 2, 2], cb: [1, 1, 2, 2, 1, 2, 2, 1, 1], cc: [2, 1, 1, 2, 2, 1, 2, 2, 1] };
+  Object.keys(WANT).forEach(function (mod) {
+    it(mod + "：正确理由的位置（按题库顺序）", function () {
+      var pos = MODULES[mod].bank.filter(function (q) { return q.reason; }).map(function (q) {
+        return q.reason.options.map(function (o) { return o.id; }).indexOf(q.reason.correct) + 1;
+      });
+      assert.deepEqual(pos, WANT[mod]);
+      var alt = pos.every(function (p, i) { return i === 0 || p !== pos[i - 1]; });
+      assert.ok(!alt, "不能严格交替");
+    });
+  });
+});
+
 describe("第 1 批 B 题库：结构与 SPEC 题目表一致", function () {
   Object.keys(SPEC).forEach(function (mod) {
     var MD = MODULES[mod];
@@ -264,7 +286,9 @@ describe("第 1 批 B 题库：结构与 SPEC 题目表一致", function () {
         else {
           var rids = sp.rs.map(function (p) { return p[0]; });
           assert.deepEqual(rids, ["r1", "r2", "r3"].slice(0, rids.length));
-          assert.deepEqual(q.reason.options.map(function (o) { return o.id; }), rids, "理由顺序");
+          // 显示顺序：任务书的顺序里正确理由严格交替（2、1、2、1……），复核时按决定把部分题的两条理由对调（REASON_SHOWN），
+          // id、对错、标签都不变
+          assert.deepEqual(q.reason.options.map(function (o) { return o.id; }), REASON_SHOWN[sp.id] || rids, "理由的显示顺序");
           assert.equal(q.reason.correct, sp.rcorrect);
           q.reason.options.forEach(function (o) {
             assert.ok(typeof o.text === "string" && o.text.length > 0);
@@ -670,10 +694,18 @@ describe("C-B 溶解度曲线：题里的数值和图由 chem-models.js 重新�
     has(q.feedback.ref, "60℃ 时 KNO₃ 的溶解度是 " + S("KNO3", 60) + " g，80 g 溶得下");
     has(q.feedback.ref, "到 20℃ 时溶解度是 " + S("KNO3", 20) + " g，共析出 80 − 31.6 = " + r1(s20.precipitate) + " g");
     // 缩略图规则（view [0, 70, 0, 130]，KNO₃ 曲线 curvePoints(0, 66, 33) 浅色参照）：
-    //   a 竖直向下 (60, 80)→(60, S(20))；b 沿曲线 curvePoints(60, 20, 40)；c = coolPath(80 g, 100 g, 60→20)；d 水平 (60, 80)→(20, 80)
+    //   a 竖直向下 (60, 80)→(60, S(20))；b 一降温就往左下方 (60, 80)→(20, S(20))；c = coolPath(80 g, 100 g, 60→20)；d 水平 (60, 80)→(20, 80)
+    //   四个选项都从 (60℃, 80 g) 出发，和题干一致（复核后的决定：b 原来从曲线上的 110 g 出发，学生可能因为起点不对就排除它）
     var REF = C.curvePoints("KNO3", 0, 66, 33);
     var COOL = C.coolPath("KNO3", 80, 100, 60, 20);
-    var exp = { a: [[60, 80], [60, S("KNO3", 20)]], b: C.curvePoints("KNO3", 60, 20, 40), c: COOL, d: [[60, 80], [20, 80]] };
+    var exp = { a: [[60, 80], [60, S("KNO3", 20)]], b: [[60, 80], [20, S("KNO3", 20)]], c: COOL, d: [[60, 80], [20, 80]] };
+    assert.equal(opt(q, "b").text, "一开始降温就往左下方移动（马上有晶体析出）");
+    assert.equal(opt(q, "b").mc, "coolalwayscrystal");
+    // d 的直线一定穿过曲线（47.6℃ 时溶解度正好 80 g），文字要和图一致
+    assert.equal(opt(q, "d").text, "一直水平向左移到 20℃（穿过曲线也不析出）");
+    // b 的直线全程在曲线下方（不饱和区）：画的正是「还没饱和就析出」这个错误想法
+    [50, 40, 30].forEach(function (T) { assert.ok(80 + (T - 60) * (80 - S("KNO3", 20)) / 40 < S("KNO3", T), "b 在 " + T + "℃ 时在曲线下方"); });
+    q.answer.options.forEach(function (o) { assert.deepEqual(lines(o.figure)[1][0], [60, 80], o.id + " 从 (60, 80) 出发"); });
     q.answer.options.forEach(function (o) {
       var f = o.figure, ls = itemsOf(f, "polyline");
       assert.deepEqual(f.view, [0, 70, 0, 130], o.id + " view（与部件的实际结果图同一个）");

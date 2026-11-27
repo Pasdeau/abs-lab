@@ -239,13 +239,13 @@
       "reason": {
         "options": [
           {
+            "id": "r2",
+            "text": "反应的实质是 H⁺ 和 OH⁻ 结合成水，Na⁺ 和 Cl⁻ 没有参加反应"
+          },
+          {
             "id": "r1",
             "text": "恰好中和就是酸和碱都没了，所以溶液里只剩水",
             "mc": "neutralnoions"
-          },
-          {
-            "id": "r2",
-            "text": "反应的实质是 H⁺ 和 OH⁻ 结合成水，Na⁺ 和 Cl⁻ 没有参加反应"
           }
         ],
         "correct": "r2"
@@ -293,13 +293,13 @@
       "reason": {
         "options": [
           {
-            "id": "r1",
-            "text": "生成的盐溶在水里，水蒸干以后它会留下来"
-          },
-          {
             "id": "r2",
             "text": "恰好中和后的溶液就是纯水",
             "mc": "neutralnoions"
+          },
+          {
+            "id": "r1",
+            "text": "生成的盐溶在水里，水蒸干以后它会留下来"
           }
         ],
         "correct": "r1"
@@ -551,13 +551,13 @@
       "reason": {
         "options": [
           {
-            "id": "r1",
-            "text": "盐酸先和 NaOH 反应，NaOH 反应完才和 Na₂CO₃ 反应放出 CO₂"
-          },
-          {
             "id": "r2",
             "text": "Na₂CO₃ 遇到盐酸马上放出 CO₂",
             "mc": "littleacid"
+          },
+          {
+            "id": "r1",
+            "text": "盐酸先和 NaOH 反应，NaOH 反应完才和 Na₂CO₃ 反应放出 CO₂"
           }
         ],
         "correct": "r1"
@@ -650,12 +650,12 @@
       "reason": {
         "options": [
           {
-            "id": "r1",
-            "text": "c 点已经过了恰好完全反应，溶质只有生成的 NaCl"
-          },
-          {
             "id": "r2",
             "text": "起点 pH > 7 说明瓶里原来是碱；c 点 pH < 7，说明加入的盐酸过量"
+          },
+          {
+            "id": "r1",
+            "text": "c 点已经过了恰好完全反应，溶质只有生成的 NaCl"
           }
         ],
         "correct": "r2"
