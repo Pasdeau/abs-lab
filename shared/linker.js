@@ -129,7 +129,9 @@
     var q = [];
     if (t.task) q.push("task=" + encodeURIComponent(t.task));
     if (from) q.push("from=" + encodeURIComponent(from));
-    return ROOT + t.page + (q.length ? "?" + q.join("&") : "") + (t.module ? "#" + t.no : "");
+    // 实验操作考试清单的卡片：page 写成「清单页#卡片 id」，锚点跟在查询参数后面
+    var hp = String(t.page).split("#");
+    return ROOT + hp[0] + (q.length ? "?" + q.join("&") : "") + (hp[1] ? "#" + hp[1] : t.module ? "#" + t.no : "");
   }
   function kpHref(ref, from) {
     var s = SUBJ[ref.s]; if (!s) return "#";
@@ -494,13 +496,14 @@
     Object.keys(TARGETS).forEach(function (tid) {
       var t = TARGETS[tid];
       if (t.lab !== LAB) return;
-      var host = t.module ? document.getElementById(t.module) : $('[data-task="' + t.task + '"]');
+      var card = String(t.page).split("#")[1];
+      var host = t.module ? document.getElementById(t.module) : card ? document.getElementById(card) : $('[data-task="' + t.task + '"]');
       if (!host) return;
       var old = host.querySelector(".lk-lab");
       var box = document.createElement("div");
       box.className = "lk-lab no-print";
       box.setAttribute("data-lk-target", tid);
-      var html = '<div class="lk-line"><span class="lk-lv" data-lv="' + t.level + '">' + LV[t.level] + '</span><span class="lk-where">人教版 ' + esc(t.where) + "</span></div>";
+      var html = '<div class="lk-line"><span class="lk-lv" data-lv="' + t.level + '">' + LV[t.level] + '</span><span class="lk-where">' + (card ? "" : "人教版 ") + esc(t.where) + "</span></div>";
       if (t.note) html += '<p class="lk-note">' + esc(t.note) + "</p>";
       box.innerHTML = html;
       var back = labBacklinks(tid);
@@ -516,7 +519,9 @@
         var lead = host.querySelector(":scope > p.lead") || host.querySelector(":scope > h2");
         if (lead) lead.insertAdjacentElement("afterend", box); else host.insertBefore(box, host.firstChild);
       } else {
-        host.appendChild(box);
+        // 清单卡片：反向链接放进卡片详情里（data-lk-slot），收起时不占列表的地方
+        var slot = card ? host.querySelector("[data-lk-slot]") : null;
+        (slot || host).appendChild(box);
       }
     });
   }

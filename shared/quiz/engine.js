@@ -159,7 +159,10 @@
           });
         });
         if (!items.length) throw new Error("题库读取失败");
+        // 有一份没读到（网络抖了一下、某个文件 500）：这次照样用读到的部分，但标上 partial，不缓存（见下）
+        var partial = res[0].some(function (b) { return b == null; }) || res[1] == null || res[2] == null;
         return {
+          partial: partial,
           items: items, byId: byId,
           tags: (res[1] && res[1].tags) || {},
           // core.buildMistakes 按 "学科:键" 查知识点名称（n）和所在章（c），即 link-names.json 的 kps
@@ -170,7 +173,8 @@
     });
     LOAD = p;
     // 失败了不缓存，下一次调用（比如刷新列表）可以再试
-    p.then(null, function () { if (LOAD === p) LOAD = null; });
+    // 只读到一部分（partial）：这次照样返回，但不缓存，下一次调用重新读，缺的那份能补上（不用刷新整页）
+    p.then(function (bank) { if (bank && bank.partial && LOAD === p) LOAD = null; }, function () { if (LOAD === p) LOAD = null; });
     return p;
   }
 

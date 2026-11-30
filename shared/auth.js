@@ -122,6 +122,10 @@
     return null;
   }
 
+  // 实验操作考试清单的卡片数（基本操作卡 + 考试题目卡）：shared/labexam/physics.json、chemistry.json。
+  // 账号窗是同步读的，不去请求数据文件；tests/labexam-core.test.js 核对这两个数和数据文件一致，改数据时一起改
+  var LABEXAM_TOTAL = { p: 32, c: 23 };
+
   function createEmptyData() {
     return {
       lang: "bilingual",
@@ -134,6 +138,11 @@
       math_quad_tasks: { vertex: false, interval: false, abc: false },
       chem_solub_tasks: { cool: false, compare: false, nacl: false },
       chem_solute_tasks: { curve: false, spoil: false },
+      bio_gene_tasks: { cross: false, sim: false, sex: false },
+      bio_inquiry_tasks: { seed: false, pillbug: false, saliva: false },
+      lab_exam_p_done: {},
+      lab_exam_c_done: {},
+      lab_exam_log: { p: {}, c: {} },
       bridged: {}
     };
   }
@@ -169,8 +178,10 @@
     }, 600);
   }
 
-  function saveActiveBucket(bucket, skipCloud) {
-    bucket.data.updatedAt = new Date().toISOString();
+  // keepTs 为真时不改 updatedAt：从云端拉下来的数据保留云端的时间。
+  // 否则本机时间会比云端新，下次打开页面时又把同一份数据推回云端（多发一次 POST api/progress）
+  function saveActiveBucket(bucket, skipCloud, keepTs) {
+    if (!keepTs || !bucket.data.updatedAt) bucket.data.updatedAt = new Date().toISOString();
     if (bucket.username && bucket.accounts) {
       bucket.accounts[bucket.username].data = bucket.data;
       bucket.accounts[bucket.username].updatedAt = bucket.data.updatedAt;
@@ -280,8 +291,16 @@
             var localTs = bucket.data.updatedAt ? Date.parse(bucket.data.updatedAt) : 0;
             var cloudTs = pJson.updatedAt ? Date.parse(pJson.updatedAt) : 0;
             if (cloudTs > localTs) {
+              var localVisited = bucket.data.visited || {};
               bucket.data = Object.assign(createEmptyData(), pJson.data);
-              saveActiveBucket(bucket, true);
+              bucket.data.updatedAt = pJson.updatedAt;
+              // 本机还没推上去的「访问过」不丢：同一页取较晚的时间
+              var mergedVisited = Object.assign({}, bucket.data.visited || {});
+              Object.keys(localVisited).forEach(function (k) {
+                if (!mergedVisited[k] || String(localVisited[k]) > String(mergedVisited[k])) mergedVisited[k] = localVisited[k];
+              });
+              bucket.data.visited = mergedVisited;
+              saveActiveBucket(bucket, true, true);
               hydrateBridgedToStorage(bucket.data);
               notifyChange();
             } else if (localTs > cloudTs) {
@@ -482,7 +501,10 @@
       var bucket = getActiveBucket();
       if (!bucket.data.visited) bucket.data.visited = {};
       bucket.data.visited[moduleId] = new Date().toISOString();
-      saveActiveBucket(bucket);
+      // 「访问过」只记在本机，不改 updatedAt、不单独推送：顶栏每打开一页都调这里，
+      // 改了 updatedAt 就会让本机永远比云端新，每次打开页面都 POST 一次 api/progress。
+      // visited 跟着下一次真正的进度改动一起推上去；从云端拉数据时两边合并（见 initCloud）
+      saveActiveBucket(bucket, true, true);
     },
 
     getSummary: function () {
@@ -534,6 +556,25 @@
       var soluteTasks = data.chem_solute_tasks || {};
       var soluteDone = ["curve", "spoil"].filter(function (k) { return !!soluteTasks[k]; }).length;
 
+      var geneTasks = data.bio_gene_tasks || {};
+      var geneDone = ["cross", "sim", "sex"].filter(function (k) { return !!geneTasks[k]; }).length;
+
+      var inquiryTasks = data.bio_inquiry_tasks || {};
+      var inquiryDone = ["seed", "pillbug", "saliva"].filter(function (k) { return !!inquiryTasks[k]; }).length;
+
+      // 实验操作考试清单：「会了」= 排序自测在至少 2 个不同的日期全对过（同 shared/labexam-core.js 的 level 3）
+      var labLog = data.lab_exam_log || {};
+      function countLab(sub) {
+        var log = labLog[sub] || {};
+        return Object.keys(log).filter(function (id) {
+          var e = log[id];
+          if (!e || !Array.isArray(e.okDays)) return false;
+          var seen = {};
+          e.okDays.forEach(function (d) { seen[d] = true; });
+          return Object.keys(seen).length >= 2;
+        }).length;
+      }
+
       return {
         username: bucket.username,
         cloud: cloudState.enabled && Boolean(getSessionToken()),
@@ -557,6 +598,14 @@
         solubTotal: 3,
         soluteDone: soluteDone,
         soluteTotal: 2,
+        geneDone: geneDone,
+        geneTotal: 3,
+        inquiryDone: inquiryDone,
+        inquiryTotal: 3,
+        labPDone: countLab("p"),
+        labPTotal: LABEXAM_TOTAL.p,
+        labCDone: countLab("c"),
+        labCTotal: LABEXAM_TOTAL.c,
         updatedAt: data.updatedAt || null
       };
     },

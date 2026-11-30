@@ -66,6 +66,8 @@ MODULE_RULES = {
     "m2": "二次函数实验室",
     "cb": "溶解度曲线",
     "cc": "反应后溶质成分",
+    "bg": "遗传概率实验室",
+    "bd": "实验设计工作台",
 }
 # 每个模块至少要有的题（研究计划里的完成标准）：题型、道数、名称
 MODULE_MIN = (
@@ -211,13 +213,49 @@ def experiment_anchors(labs):
     return found, problems
 
 
+# 实验操作考试清单：清单页 → 数据文件（卡片 id 从这里查）
+LABEXAM_DATA = {
+    "physics/lab-exam.html": "shared/labexam/physics.json",
+    "chemistry/lab-exam.html": "shared/labexam/chemistry.json",
+}
+
+
+def labexam_cards():
+    out = {}
+    for page, rel in LABEXAM_DATA.items():
+        d = read_json(ROOT / rel)
+        ids = set()
+        if isinstance(d, dict):
+            for key in ("ops", "items"):
+                for c in d.get(key) or []:
+                    if isinstance(c, dict) and isinstance(c.get("id"), str):
+                        ids.add(c["id"])
+        out[page] = ids
+    return out
+
+
 def check(items):
     links = json.loads((ROOT / "shared/links.json").read_text(encoding="utf8"))
     keys = {(it["s"], it["k"]) for it in items}
     anchors, problems = experiment_anchors(links.get("labs", {}))
     targets = links.get("targets", {})
+    cards = labexam_cards()
     for tid, t in targets.items():
         page = t.get("page")
+        if isinstance(page, str) and "#" in page:
+            # 实验操作考试清单：卡片是脚本按 shared/labexam/*.json 画出来的，页面源码里没有锚点，
+            # 所以 page 写成「清单页#卡片 id」，卡片 id 到数据文件里查；进度键的第二项必须就是这张卡
+            base, card = page.split("#", 1)
+            if base not in anchors:
+                problems.append(f"实验 {tid}：页面 {base} 不在检查范围内")
+            elif card not in cards.get(base, set()):
+                problems.append(f"实验 {tid}：{base} 的清单数据里找不到卡片 {card}")
+            done = t.get("done")
+            if not (isinstance(done, list) and len(done) == 2 and done[1] == card):
+                problems.append(f"实验 {tid}：done 的第二项应是卡片 id {card}")
+            if t.get("level") not in ("junior", "senior", "mixed"):
+                problems.append(f"实验 {tid}：level 应为 junior / senior / mixed")
+            continue
         if page not in anchors:
             problems.append(f"实验 {tid}：页面 {page} 不在检查范围内")
             continue

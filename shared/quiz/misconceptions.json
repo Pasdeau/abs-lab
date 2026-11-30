@@ -375,6 +375,121 @@
       "desc": "认为溶液里只要有 Na₂CO₃，一滴入稀盐酸就会马上产生气泡",
       "refute": "很多同学以为：只要有 Na₂CO₃，滴入稀盐酸就马上冒气泡，滴几滴没有气泡就说明 NaOH 没有变质。其实溶液里同时有 NaOH 时，盐酸先和 NaOH 反应，NaOH 反应完了才和 Na₂CO₃ 反应放出 CO₂，所以气体质量的图像开始有一段平线。检验 Na₂CO₃ 要加足量的稀盐酸。",
       "source": ""
+    },
+    "exactratio": {
+      "name": "3∶1 在每一小批后代里都会准确出现",
+      "subject": "biology",
+      "subjects": [
+        "biology"
+      ],
+      "kp": [
+        "biology:u6-c2-k8",
+        "biology:u6-c2-k10"
+      ],
+      "level": "junior",
+      "desc": "认为 3∶1 这样的比例在每一小批后代里都会准确出现，没正好出现就说明规律不对",
+      "refute": "很多同学以为：3∶1 就是每 4 个后代里正好有 1 个隐性。其实 3∶1 是大量后代的统计结果；每一个后代是哪种组合有偶然性，数量少时实际比例可以偏差很大，数量越多才越接近 3∶1。",
+      "source": ""
+    },
+    "threeoneeverywhere": {
+      "name": "显性和隐性的个体杂交，后代总是 3∶1",
+      "subject": "biology",
+      "subjects": [
+        "biology"
+      ],
+      "kp": [
+        "biology:u6-c2-k10"
+      ],
+      "level": "junior",
+      "desc": "认为只要是显性个体和隐性个体（或两个显性个体）杂交，后代都是 3∶1",
+      "refute": "很多同学一看到杂交就写 3∶1。其实要先写出两个亲本各产生哪几种生殖细胞，再一一组合：只有 Aa × Aa 的后代是 3∶1，Aa × aa 的后代是 1∶1，AA × aa 的后代全是显性。",
+      "source": ""
+    },
+    "recessivelost": {
+      "name": "隐性性状没表现出来，隐性基因就没有了",
+      "subject": "biology",
+      "subjects": [
+        "biology"
+      ],
+      "kp": [
+        "biology:u6-c2-k9",
+        "biology:u6-c2-k11"
+      ],
+      "level": "junior",
+      "desc": "认为个体没有表现隐性性状，体内就没有控制隐性性状的基因",
+      "refute": "很多同学以为：子一代都是高茎，矮茎的基因就消失了。其实 Aa 里的 a 还在，只是不表现；它会进入一半的生殖细胞，传给后代，后代得到两个 a 时就表现出隐性性状。",
+      "source": ""
+    },
+    "sexmother": {
+      "name": "生男生女由母亲决定",
+      "subject": "biology",
+      "subjects": [
+        "biology"
+      ],
+      "kp": [
+        "biology:u6-c2-k14",
+        "biology:u6-c2-k15"
+      ],
+      "level": "junior",
+      "desc": "认为生男孩还是生女孩由母亲（卵细胞或母亲的身体）决定",
+      "refute": "很多人以为孩子在母亲体内发育，生男生女就由母亲决定。其实卵细胞都含 X；精子有含 X 和含 Y 两种，与卵细胞结合的精子含 X 还是含 Y，决定了生女孩还是生男孩，两种精子结合的机会相等。",
+      "source": ""
+    },
+    "multivariable": {
+      "name": "两组之间可以同时有几个条件不同",
+      "subject": "biology",
+      "subjects": [
+        "biology"
+      ],
+      "kp": [
+        "biology:u1-c1-k4"
+      ],
+      "level": "junior",
+      "desc": "设计对照实验时，让两组之间同时有几个条件不同",
+      "refute": "很多同学觉得两组条件差别越大，对比越明显。其实对照实验只能有一个变量：同时改变几个条件，结果不同时就分不清是哪个条件引起的。除了要研究的条件，其他条件都要相同。",
+      "source": "Chen & Klahr, 1999, Child Development（控制变量策略）"
+    },
+    "nocontrol": {
+      "name": "不设对照组也能得出结论",
+      "subject": "biology",
+      "subjects": [
+        "biology"
+      ],
+      "kp": [
+        "biology:u1-c1-k4"
+      ],
+      "level": "junior",
+      "desc": "只做一组实验、看到结果就下结论，不设对照组",
+      "refute": "很多同学觉得种子在有水的地方萌发了，就说明需要水。其实没有对照，就不知道「不处理」时会怎样，不能说明结果是这个条件引起的；要设置一组只缺这个条件、其他条件都相同的对照组。",
+      "source": ""
+    },
+    "smallsample": {
+      "name": "用一只（一粒）、做一次就够了",
+      "subject": "biology",
+      "subjects": [
+        "biology"
+      ],
+      "kp": [
+        "biology:u1-c1-k4"
+      ],
+      "level": "junior",
+      "desc": "认为实验只用一个生物、只做一次，认真观察就能得出可靠的结论",
+      "refute": "很多同学觉得只要认真观察，一只鼠妇、一粒种子就够了。其实单个生物、单次结果有偶然性；要用足够多的数量、重复几次、取平均值，结果才可靠。",
+      "source": ""
+    },
+    "overgeneralize": {
+      "name": "结论可以推广到实验没有研究的条件和生物",
+      "subject": "biology",
+      "subjects": [
+        "biology"
+      ],
+      "kp": [
+        "biology:u1-c1-k4"
+      ],
+      "level": "junior",
+      "desc": "把实验结论推广到实验没有研究的条件、没有用到的生物上",
+      "refute": "很多同学写结论时会多写几句，比如「鼠妇喜欢阴暗、潮湿、温暖的地方」。其实结论只回答实验研究的问题；没有研究的条件、没有用到的生物不能写进结论。",
+      "source": ""
     }
   }
 }

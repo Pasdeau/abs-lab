@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>遗传概率实验室 · ABS-LAB</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="../shared/quiz/quiz.css" />
+  <link rel="stylesheet" href="bio-lab.css" />
+  <script src="../shared/auth.js"></script>
+  <style>
+    /* 只管这一页特有的图：遗传图解、生殖细胞、后代一排、条形图。类名一律 gn- 开头 */
+    .gn-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    /* 遗传图解：亲代 → 生殖细胞 → 子代，三行，左边一列写行名 */
+    .gn-chart { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 8px; align-items: center; margin-top: 4px; }
+    .gn-rowh { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .gn-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin: -4px 0 0 -6px; }
+    .gn-line > * { margin: 4px 0 0 6px; }
+    .gn-x { font-weight: 700; color: var(--muted); }
+    .gn-ind { display: inline-flex; flex-direction: column; align-items: center; min-width: 64px; padding: 4px 8px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); }
+    .gn-ind b { font-size: 1.05rem; letter-spacing: 0.02em; }
+    .gn-ind small { font-size: 0.74rem; color: var(--muted); }
+    .gn-ind.is-dom { border-color: var(--green); background: var(--green-soft); }
+    .gn-ind.is-rec { border-color: var(--sun); background: var(--sun-soft); }
+    .gn-gam { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--blue); background: var(--blue-soft); color: var(--blue); font-weight: 700; }
+    .gn-gam.is-pick { box-shadow: 0 0 0 3px var(--sun); }
+    .gn-sep { width: 1px; height: 26px; background: var(--line); }
+    /* 2×2 组合表 */
+    .gn-grid { border-collapse: separate; border-spacing: 4px; margin: 0 auto; }
+    .gn-grid th { font-size: 0.8rem; color: var(--muted); font-weight: 600; padding: 0 2px; }
+    .gn-grid th .gn-gam { width: 28px; height: 28px; font-size: 0.86rem; }
+    .gn-grid td { width: 76px; height: 50px; border-radius: 10px; text-align: center; font-weight: 700; line-height: 1.2; }
+    .gn-grid td small { display: block; font-size: 0.72rem; font-weight: 600; }
+    .gn-grid td.is-dom { background: var(--green-soft); color: var(--green); }
+    .gn-grid td.is-rec { background: var(--sun-soft); color: #7a4a00; }
+    .gn-sum { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-soft); font-size: 0.92rem; line-height: 1.6; }
+    .gn-sum b { font-variant-numeric: tabular-nums; }
+
+    /* 抽签模拟 */
+    .gn-bags { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .gn-bag { padding: 6px 8px 8px; border: 1.5px dashed var(--line); border-radius: 12px; text-align: center; }
+    .gn-bag-h { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .gn-recent-h { margin: 12px 0 4px; font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .gn-recent { display: flex; flex-wrap: wrap; align-items: center; min-height: 40px; }
+    .gn-kid { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin: 2px; border-radius: 50%; font-size: 0.7rem; font-weight: 700; }
+    .gn-kid.is-dom { background: var(--green-soft); color: var(--green); border: 1.5px solid var(--green); }
+    .gn-kid.is-rec { background: var(--sun-soft); color: #7a4a00; border: 1.5px solid #d29a00; }
+    .gn-kid.is-boy { background: var(--blue-soft); color: var(--blue); border: 1.5px solid var(--blue); }
+    .gn-kid.is-girl { background: var(--coral-soft); color: #b23a16; border: 1.5px solid var(--coral); }
+    /* 每 4 个一组：组与组之间画一条浅色分隔 */
+    .gn-group { display: inline-flex; padding: 0 4px; }
+    .gn-group + .gn-group { border-left: 2px solid var(--line); }
+    .gn-empty { font-size: 0.84rem; color: var(--light); }
+    /* 条形图：显性、隐性的个数和占比；参考线画在隐性占比的理论值处 */
+    .gn-bars { margin-top: 10px; }
+    .gn-bar { display: grid; grid-template-columns: 74px minmax(0, 1fr) 94px; gap: 6px; align-items: center; margin-top: 6px; font-size: 0.86rem; }
+    .gn-bar-lbl { font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .gn-bar-track { position: relative; height: 18px; border-radius: 9px; background: var(--surface-soft); border: 1px solid var(--line); }
+    .gn-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 9px; transition: width 0.25s; }
+    .gn-bar-fill.is-dom { background: var(--green); }
+    .gn-bar-fill.is-rec { background: #e0a800; }
+    .gn-bar-fill.is-boy { background: var(--blue); }
+    .gn-bar-fill.is-girl { background: var(--coral); }
+    .gn-ref { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--red); }
+    .gn-bar-val { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .gn-total { margin: 8px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .gn-total b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .gn-ref-note { color: var(--red); font-weight: 700; }
+    .gn-preset { margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: var(--blue-soft); font-size: 0.9rem; line-height: 1.6; }
+    .gn-preset:empty { display: none; }
+    .gn-stage.gn-locked .gn-bars, .gn-stage.gn-locked .gn-total { visibility: hidden; }
+  </style>
+</head>
+<body>
+  <script src="../shared/topbar.js" data-root=".." data-page="biology"></script>
+
+  <header class="hero-banner bl-hero">
+    <div class="hero-inner">
+      <div>
+        <h1>遗传概率实验室</h1>
+        <p>画遗传图解、抽签模拟生后代、看生男生女：每一个后代都是一次独立的组合。</p>
+      </div>
+      <a class="hero-pill-btn" href="index.html">← 返回生物</a>
+    </div>
+  </header>
+
+  <main class="container bl-page">
+    <div class="bl-tabs" role="tablist" aria-label="三个情境">
+      <button type="button" class="bl-tab" role="tab" id="gene-tab-cross" data-tab="cross" aria-controls="gene-cross" aria-selected="true">
+        <b>遗传图解</b><small>亲代 → 子代</small><span class="bl-ok" aria-hidden="true">✓</span><span class="bl-sr">（已完成）</span>
+      </button>
+      <button type="button" class="bl-tab" role="tab" id="gene-tab-sim" data-tab="sim" aria-controls="gene-sim" aria-selected="false" tabindex="-1">
+        <b>抽签模拟</b><small>3∶1 怎么来</small><span class="bl-ok" aria-hidden="true">✓</span><span class="bl-sr">（已完成）</span>
+      </button>
+      <button type="button" class="bl-tab" role="tab" id="gene-tab-sex" data-tab="sex" aria-controls="gene-sex" aria-selected="false" tabindex="-1">
+        <b>生男生女</b><small>X 和 Y</small><span class="bl-ok" aria-hidden="true">✓</span><span class="bl-sr">（已完成）</span>
+      </button>
+    </div>
+
+    <!-- 情境 cross：遗传图解。data-task 写在源码里：build-index 和 linker.js 都按它找任务 -->
+    <section class="bl-panel" id="gene-cross" data-task="cross" role="tabpanel" aria-labelledby="gene-tab-cross">
+      <p class="bl-lead">选两个亲本的<b>基因组成</b>，看它们产生哪几种生殖细胞、子代有哪几种组合。</p>
+      <div class="card bl-stage">
+        <h3 class="bl-title" id="gene-cross-title">豌豆茎的高矮（高茎 A，矮茎 a）</h3>
+        <div class="gn-pair">
+          <div class="bl-pick"><span class="bl-pick-h" data-gene-role="1">父本</span><div class="bl-seg" role="group" data-gene-pick="1"></div></div>
+          <div class="bl-pick"><span class="bl-pick-h" data-gene-role="2">母本</span><div class="bl-seg" role="group" data-gene-pick="2"></div></div>
+        </div>
+        <div class="gn-chart" id="gene-chart"></div>
+        <div class="gn-sum" id="gene-cross-sum" aria-live="polite"></div>
+        <p class="bl-note">四个格子是四种机会相等的组合，不是正好生四个孩子。</p>
+        <p class="bl-note" id="gene-cross-task"></p>
+      </div>
+      <details class="bl-adv" id="gene-cross-adv">
+        <summary>进阶：换一个例子</summary>
+        <div class="bl-adv-body">
+          <div class="bl-seg" role="group" aria-label="例子">
+            <button type="button" data-gene-ex="pea" aria-pressed="true">豌豆茎的高矮</button>
+            <button type="button" data-gene-ex="ear" aria-pressed="false">耳垂</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 情境 sim：抽签模拟，挂预测关卡 b-bg-poe（部件 bg-sim） -->
+    <section class="bl-panel" id="gene-sim" data-task="sim" role="tabpanel" aria-labelledby="gene-tab-sim" hidden>
+      <div class="bl-qprompt" id="qz-sim-prompt"></div>
+      <p class="bl-lead">每生一个后代，从父本、母本的<b>生殖细胞袋</b>里各随机抽一个，组合起来。</p>
+      <div class="card bl-stage gn-stage" id="gene-sim-stage">
+        <h3 class="bl-title"><span id="gene-sim-title">Aa × Aa（豌豆）</span></h3>
+        <div class="gn-bags">
+          <div class="gn-bag"><span class="gn-bag-h">父本的生殖细胞</span><span class="gn-line" id="gene-bag-1"></span></div>
+          <div class="gn-bag"><span class="gn-bag-h">母本的生殖细胞</span><span class="gn-line" id="gene-bag-2"></span></div>
+        </div>
+        <div class="bl-acts">
+          <button type="button" class="bl-btn bl-btn-pri" data-gene-birth="1">生 1 个</button>
+          <button type="button" class="bl-btn bl-btn-pri" data-gene-birth="10">生 10 个</button>
+          <button type="button" class="bl-btn bl-btn-pri" data-gene-birth="100">生 100 个</button>
+          <button type="button" class="bl-btn" data-gene-reset>重来</button>
+        </div>
+        <p class="gn-recent-h">最近 12 个后代（每 4 个一组）</p>
+        <div class="gn-recent" id="gene-recent" aria-live="polite"></div>
+        <div class="gn-bars" id="gene-bars"></div>
+        <p class="gn-total" id="gene-total"></p>
+      </div>
+      <div class="bl-qans" id="qz-sim-ans"></div>
+      <details class="bl-adv" id="gene-sim-adv">
+        <summary>进阶：改亲本</summary>
+        <div class="bl-adv-body">
+          <div class="gn-pair">
+            <div class="bl-pick"><span class="bl-pick-h">父本</span><div class="bl-seg" role="group" data-gene-simpick="1"></div></div>
+            <div class="bl-pick"><span class="bl-pick-h">母本</span><div class="bl-seg" role="group" data-gene-simpick="2"></div></div>
+          </div>
+          <p class="bl-note" id="gene-sim-adv-note" hidden>先做完上面的预测关卡，再改亲本。</p>
+        </div>
+      </details>
+      <details class="bl-hs hs-box">
+        <summary><span class="bl-hs-tag">高中</span>以后会学到的说法</summary>
+        <p>高中会用「基因分离定律」来描述这件事：成对的基因在形成生殖细胞时彼此分离，分别进入不同的生殖细胞（高中必修 2）。</p>
+      </details>
+    </section>
+
+    <!-- 情境 sex：生男生女 -->
+    <section class="bl-panel" id="gene-sex" data-task="sex" role="tabpanel" aria-labelledby="gene-tab-sex" hidden>
+      <p class="bl-lead">父亲产生<b>含 X</b> 和<b>含 Y</b> 两种精子，母亲的卵细胞都<b>含 X</b>。</p>
+      <div class="card bl-stage">
+        <div class="gn-chart" id="gene-sex-chart"></div>
+        <div class="bl-acts">
+          <button type="button" class="bl-btn bl-btn-pri" data-gene-sexbirth="1">生 1 个</button>
+          <button type="button" class="bl-btn bl-btn-pri" data-gene-sexbirth="20">生 20 个</button>
+          <button type="button" class="bl-btn" data-gene-sexreset>重来</button>
+        </div>
+        <p class="gn-recent-h">最近 12 个孩子</p>
+        <div class="gn-recent" id="gene-sex-recent"></div>
+        <div class="gn-bars" id="gene-sex-bars"></div>
+        <p class="gn-total" id="gene-sex-total"></p>
+        <div class="bl-acts">
+          <button type="button" class="bl-btn" data-gene-preset>已经生了两个女孩，下一个呢？</button>
+        </div>
+        <div class="gn-preset" id="gene-preset" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="bl-sec" aria-labelledby="gn-h-more">
+      <div class="section-head">
+        <h2 id="gn-h-more">练一练</h2>
+        <span class="section-note">换几个情境，检验同样的想法</span>
+      </div>
+      <details class="qz-practice bl-practice" id="gene-practice">
+        <summary>理解测试（9 题）</summary>
+        <div class="bl-more" id="gene-more"></div>
+      </details>
+      <p class="bl-check-row"><a class="qz-check-link bl-check" href="../check.html?m=bg&amp;t=pre">做小测（前测 / 后测）→</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">ABS-LAB · Authors: Wenzheng Wang · Hang Li</footer>
+
+  <script src="../shared/svgkit.js"></script>
+  <script src="../shared/quiz/core.js"></script>
+  <script src="../shared/quiz/engine.js"></script>
+  <script src="js/genetics-model.js"></script>
+  <script src="js/bio-lab-common.js"></script>
+  <script src="js/genetics.js"></script>
+  <script src="../shared/linker.js" data-mode="lab" data-lab="gene"></script>
+</body>
+</html>

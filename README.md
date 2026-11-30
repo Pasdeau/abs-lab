@@ -126,6 +126,9 @@ abs-lab/
 │   ├── topbar.js                 # 全站统一顶栏、账号弹窗、搜索入口（Ctrl / ⌘ K）
 │   ├── mistakes.js               # 知识导图页面上的「我的错题」
 │   ├── linker.js                 # 知识点 ↔ 实验互链（导图标签、预览卡、深链接、实验页的初中 / 高中标注）
+│   ├── labexam.js / labexam.css  # 实验操作考试清单页（物理、化学共用）
+│   ├── labexam-core.js           # 清单的纯逻辑：数据校验、排序判分、「会了」的状态（node 也能用）
+│   ├── labexam/                  # 清单数据：physics.json、chemistry.json（2027 年练习题公布后只改这两份）
 │   ├── search.js                 # 全站搜索（第一次打开搜索时才加载）
 │   ├── svgkit.js                 # 画板组件：坐标系、可拖动的点、约束、函数图象、静态图（window.ABSLabSVG）
 │   ├── links.json                # 关联表：知识点 ↔ 实验模块、任务（手工维护）
@@ -139,14 +142,17 @@ abs-lab/
 │       ├── misconceptions.json   # 错误概念标签库
 │       ├── index.json            # 知识点 → 题目（脚本生成）
 │       └── items/                # 题库，一个学科或模块一个文件（math-demo.json 示范题；physics-pa / physics-pe / math-m1：第 1 批 A；
-│                                 #   math-m2 / chemistry-cb / chemistry-cc：第 1 批 B）
+│                                 #   math-m2 / chemistry-cb / chemistry-cc：第 1 批 B；biology-bg / biology-bd：第 2 批 A）
 ├── math/                         # 📐 数学（学科页 index.html、知识导图、示范题 demo-poe.html、画板自测页 svgkit-demo.html、
 │                                 #   动点与函数图象 moving-point.html、二次函数实验室 quadratic.html；js/*-model.js 是它们的模型）
-├── physics/                      # ⚡ 物理（学科页、知识导图、电学实验台、电流的微观本质；js/sensor-models.js 是电学实验台 3、13 号的模型）
+├── physics/                      # ⚡ 物理（学科页、知识导图、电学实验台、电流的微观本质、实验操作考试清单 lab-exam.html；
+│                                 #   js/sensor-models.js 是电学实验台 3、13 号的模型）
 ├── chemistry/                    # 🧪 化学（学科页、知识导图、中和反应实验台、溶解度曲线 solubility.html、反应后溶质成分 solute.html；
-│                                 #   js/chem-models.js 是这两页的模型）
-├── biology/                      # 🧬 生物（学科页、知识导图、显微镜实验台与标本图）
-├── tests/                        # node --test tests/（单元测试）；e2e_batch0.py、e2e_batch1a.py、e2e_batch1b.py（端到端，Playwright）
+│                                 #   js/chem-models.js 是这两页的模型；实验操作考试清单 lab-exam.html）
+├── biology/                      # 🧬 生物（学科页、知识导图、显微镜实验台与标本图、遗传概率实验室 genetics.html、
+│                                 #   实验设计工作台 inquiry.html；js/genetics-model.js、js/inquiry-model.js 是它们的模型，
+│                                 #   js/bio-lab-common.js、bio-lab.css 是两页共用的骨架和样式）
+├── tests/                        # node --test tests/（单元测试）；e2e_batch0.py、e2e_batch1a.py、e2e_batch1b.py、e2e_batch2a.py（端到端，Playwright）
 ├── tools/
 │   ├── sync-maps.py              # 把项目里的知识导图同步成网站公开版
 │   ├── build-index.py            # 生成搜索索引和题库索引，检查关联表和题库（导图、关联表、题库改动后运行）
@@ -230,7 +236,7 @@ abs-lab/
 - 静态图（题图、选项缩略图）用声明式写法，由 `ABSLabSVG.figure` 画：
   `{ "view": [xmin, xmax, ymin, ymax], "aspect": "fill" | "equal", "axes": { "x": "x", "y": "y", "xt": [6, 10], "yt": [12] } 或 null, "items": [ {"t":"polyline","pts":[[0,0],[6,12]]}, {"t":"polygon","pts":[…],"fill":false}, {"t":"segment","a":[0,0],"b":[6,0],"dash":true}, {"t":"point","at":[2,0],"label":"P"}, {"t":"text","at":[0,4],"s":"A","pos":"nw"} ] }`；线条可加 `"dash": true`、`"accent": true`。
 - **同一个错误概念至少配两道不同情境（context）的题**：两道都答成错误概念才标「稳定迷思」。从第 1 批起 `build-index.py` 对此报错（第 0 批只报警告）。
-- **模块完整性**：`tools/build-index.py` 顶部的 `MODULE_RULES` 列出的模块（现在是 `pa`、`pe`、`m1`、`m2`、`cb`、`cc`），每个至少 1 道预测关卡（predict）、6 道二段式题（twotier，每道至少有一个答案或理由选项带 `mc` 标签）、2 道迁移题（transfer）、1 道逆向题（inverse），不够就报错。新模块上线时把它加进这个常量。
+- **模块完整性**：`tools/build-index.py` 顶部的 `MODULE_RULES` 列出的模块（现在是 `pa`、`pe`、`m1`、`m2`、`cb`、`cc`、`bg`、`bd`），每个至少 1 道预测关卡（predict）、6 道二段式题（twotier，每道至少有一个答案或理由选项带 `mc` 标签）、2 道迁移题（transfer）、1 道逆向题（inverse），不够就报错。新模块上线时把它加进这个常量。
 - **正确选项的位置**（同样只查 `MODULE_RULES` 里的模块）：按题库顺序，正确答案排在同一个位置的题不超过一半（题数是奇数时向上取整，例如 9 道二选一的理由最多 5 道同位），也不能连续 3 道落在同一个位置；正确理由同样检查。不满足就报错。
 
 错误概念标签库 `shared/quiz/misconceptions.json`：
@@ -322,15 +328,18 @@ python3 tools/build-index.py --check
 python3 tests/e2e_batch0.py        # 端到端（需要 Playwright；自己启动 dev-server 8090）
 python3 tests/e2e_batch1a.py       # 第 1 批 A 的端到端（自己启动 dev-server 8092）
 python3 tests/e2e_batch1b.py       # 第 1 批 B 的端到端（自己启动 dev-server 8093）
+python3 tests/e2e_batch2a.py       # 第 2 批 A 的端到端（自己启动 dev-server 8094）
 ```
 
 - `tests/batch1a-content.test.js`：用模型函数（`physics/js/sensor-models.js`、`math/js/moving-point-model.js`）把第 1 批 A 每道题里的数值、正确选项、缩略图折线点重新算一遍，和题库对上；改题库或模型以后先跑它。
+- `tests/batch2a-content.test.js`：第 2 批 A 两个生物题库（bg、bd）的题目表、概率和比例（用 `genetics-model.js`、`inquiry-model.js` 重新算）、正确项位置；
+  `tests/bio-models.test.js` 是两个生物模型自己的测试，`tests/labexam-core.test.js` 是清单的逻辑和两份数据，`tests/auth-cloud.test.js` 在 node 里跑 `shared/auth.js`（云端进度的 updatedAt、新进度键）。
 - `tests/batch1b-content.test.js`：同样做法核对第 1 批 B 的三个题库（`math/js/quadratic-model.js`、`chemistry/js/chem-models.js`）；`tests/quadratic-model.test.js`、`tests/chem-models.test.js` 是这两个模型自己的测试（溶解度插值、析出量、试剂对粒子数守恒、变质规则和 judgeSample）。
 - Python Playwright 要和本机浏览器的版本对得上（例如预装的是 Node Playwright 1.63 带的浏览器，就装 `pip install playwright==1.63.0`），否则 `chromium.launch()` 找不到浏览器。
 
 ### 7. 理解小测（`check.html`）
 
-给一个班做前测、后测，比较正确率和「有把握却答错」的比例怎么变。地址 `check.html?m=pa|pe|m1|m2|cb|cc&t=pre|post`（缺 m 或 t 时页面让人选；模块名单是 `shared/quiz/check.js` 里的 `MODS`，新模块上线时加进去）。
+给一个班做前测、后测，比较正确率和「有把握却答错」的比例怎么变。地址 `check.html?m=pa|pe|m1|m2|cb|cc|bg|bd&t=pre|post`（缺 m 或 t 时页面让人选；模块名单是 `shared/quiz/check.js` 里的 `MODS`，新模块上线时加进去）。
 
 - 按题库顺序出这个模块全部 `retest: true` 的题（二段式、迁移、逆向；不出预测关卡），一屏一题，作答时不给反馈、不标对错；可以退回去改。
 - 不需要登录，不调 `api/quiz`、`api/mistakes`，不写错题本：只读题库，作答只存本机 `localStorage["abslab.check.v1"]`（`runs[模块][pre|post]`，另有没做完的草稿）。顶栏脚本带 `data-no-visit`，这一页不记「访问过」。
@@ -364,6 +373,21 @@ python3 tests/e2e_batch1b.py       # 第 1 批 B 的端到端（自己启动 dev
 - 变质探究的「核对」按「证据够了才算对」：`ABSLabChem.judgeSample` 把这份样品做过的每支试管按同样的试剂顺序套到三种情况上，只留下现象一致的；只剩一种且和选的相同才是 ✓，被现象排除时提示「和你看到的现象对不上」，还剩两三种时提示再设计一步实验。
 - 中和反应实验台的任务卡片下面有一张「下一步」卡片，链到溶质页。
 - 测试钩子：二次函数页 `window.__quad`，溶解度页 `window.__solub`，溶质页 `window.__solute`。
+
+### 10. 第 2 批 A 的模块
+
+| 模块 | 在哪里 | 模型 / 数据 | 题库（module） | 预测关卡（部件 id） |
+| --- | --- | --- | --- | --- |
+| L-E 理化实验操作考试清单 | `physics/lab-exam.html`、`chemistry/lab-exam.html`（共用 `shared/labexam.js`、`labexam.css`；进度键 `lab_exam_log`、`lab_exam_p_done`、`lab_exam_c_done`） | `shared/labexam-core.js`；数据 `shared/labexam/physics.json`、`chemistry.json` | 无 | 无 |
+| B-G 遗传概率实验室 | `biology/genetics.html`（情境 cross 遗传图解、sim 抽签模拟、sex 生男生女；进度键 `bio_gene_tasks`） | `biology/js/genetics-model.js` | `biology-bg.json`（bg） | 外部部件 `bg-sim` |
+| B-D 实验设计工作台 | `biology/inquiry.html`（情境 seed 种子萌发、pillbug 光对鼠妇分布的影响、saliva 唾液对淀粉的消化；进度键 `bio_inquiry_tasks`） | `biology/js/inquiry-model.js` | `biology-bd.json`（bd） | 外部部件 `bd-seed` |
+
+- **清单数据怎么更新**（2027 年练习题一般 2 月公布）：只改 `shared/labexam/physics.json`、`chemistry.json` 两份文件——`ops` 是基本操作卡（`steps`、`faults`、恰好 2 道 `judge`），`items` 是考试题目卡（`kind`：主实验 `main`、副实验 `sub`、2026 年考过但分值没查到 `unknown`、课标必做 `syllabus`；`score` 只在 main / sub 时填 16 / 6；`ops` 引用基本操作卡；`map` 是导图知识点键），改完把顶部的 `updated` 改成当天。卡片数变了要同时改 `shared/auth.js` 的 `LABEXAM_TOTAL`（账号窗同步读，不请求数据文件），`node --test tests/` 会核对。导图上的「动手」标签在 `shared/links.json`：卡片的 target 写成 `lx-<卡片 id>`，`page` 是「清单页#卡片 id」，`done` 是 `["lab_exam_p_done" 或 "lab_exam_c_done", 卡片 id]`；`build-index.py` 到数据文件里核对卡片 id。
+- 清单不是官方评分表原文：步骤和扣分点按课本和公开的操作规范整理，页面上写明「考试以学校发的评分表为准」。不要照抄网上流传的评分表。
+- 「会了」= 排序自测在至少 2 个不同的日期（巴黎时间）全对过；排对过一次就记进 `lab_exam_*_done`（导图标签上的 ✓）。卡片锚点：`lab-exam.html#<卡片 id>` 直接打开这张卡。打印样式只留标题、步骤、扣分点。
+- 两个生物页的结构照溶解度页（标签页 `section[data-task]`、`?task=`、`#qz-<题目 id>`、练一练、「做小测」），共同部分在 `biology/js/bio-lab-common.js`（`window.ABSBioLab.setup`）。界面上只用初中课本的说法；高中的说法只在抽签模拟底部默认收起、标「高中」的小框里出现一句。
+- 随机数（抽签、生男生女、鼠妇）都用固定种子（mulberry32），同样的操作得到同样的结果。
+- 测试钩子：清单页 `window.__labexam`，遗传页 `window.__gene`，探究页 `window.__inquiry`。
 
 ---
 

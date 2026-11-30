@@ -1,0 +1,101 @@
+/* 生物的两个新实验页（遗传概率实验室 genetics.html、实验设计工作台 inquiry.html）共用的排版。类名一律 bl- 开头。
+   视觉沿用显微镜实验台和溶解度页（卡片、标签页、绿色为生物的强调色）。
+   间距：flex 容器不用 gap（iOS 14.5、Chrome 84 以前不支持），改用子项外边距 + 容器负外边距；grid 的 gap 照用 */
+.bl-page { max-width: 980px; }
+.bl-hero .hero-pill-btn { min-height: 44px; }
+
+/* ---------- 标签页：三个情境，一次只显示一个 ---------- */
+.bl-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+.bl-tab {
+  position: relative; min-width: 0; min-height: 52px; margin: 0; padding: 6px 6px 7px;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink);
+  font: inherit; line-height: 1.3; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.bl-tab b { display: block; font-size: 0.94rem; }
+.bl-tab small { display: block; margin-top: 1px; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+.bl-tab[aria-selected="true"] { border-color: var(--green); background: var(--green-soft); color: var(--green); box-shadow: inset 0 -3px 0 var(--green); }
+.bl-tab[aria-selected="true"] small { color: var(--green); }
+.bl-tab:hover { border-color: var(--green); }
+.bl-ok {
+  display: none; position: absolute; top: -7px; right: -4px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--green); color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 20px; text-align: center;
+}
+.bl-tab.is-done .bl-ok { display: block; }
+.bl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.bl-tab:not(.is-done) .bl-sr { display: none; }
+
+.bl-panel[hidden] { display: none !important; }
+.bl-lead { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+.bl-lead b { color: var(--ink); }
+.bl-qprompt:empty, .bl-qans:empty { display: none; }
+.bl-qans { margin-top: 12px; }
+.bl-stage { padding: 12px; }
+.bl-title { margin: 0 0 8px; font-size: 1rem; line-height: 1.4; }
+
+/* ---------- 选择组（三选一按钮） ---------- */
+.bl-pick { margin: 0 0 10px; }
+.bl-pick-h { display: block; margin: 0 0 4px; font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+.bl-seg { display: flex; margin: 0 0 0 -6px; }
+.bl-seg > button { flex: 1 1 0; min-width: 0; margin: 0 0 0 6px; }
+.bl-seg button, .bl-btn {
+  min-height: 44px; padding: 4px 10px; border: 1.5px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; line-height: 1.25; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bl-seg button small { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+.bl-seg button[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+.bl-seg button[aria-pressed="true"] small { color: var(--green); }
+.bl-seg button:disabled, .bl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.bl-btn:hover:not(:disabled), .bl-seg button:hover:not(:disabled) { border-color: var(--green); }
+.bl-btn-pri { border-color: var(--green); background: var(--green); color: #fff; }
+.bl-btn-pri:hover:not(:disabled) { background: #0e7d59; }
+.bl-acts { display: flex; flex-wrap: wrap; margin: 2px 0 0 -8px; }
+.bl-acts > * { margin: 8px 0 0 8px; flex: 1 1 auto; }
+.bl-note { margin: 8px 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.bl-demo { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 8px; background: var(--sun-soft); color: #7a4a00; font-size: 0.74rem; font-weight: 700; }
+
+/* ---------- 进阶、高中小框 ---------- */
+.bl-adv { margin-top: 10px; }
+.bl-adv-body { padding: 0 2px 6px; }
+.bl-hs { margin-top: 12px; border: 1.5px dashed #d9cdf3; border-radius: 12px; background: #f6f2fd; }
+.bl-hs > summary { display: flex; align-items: center; min-height: 44px; padding: 0 12px; cursor: pointer; font-weight: 700; color: #4c2f8f; }
+.bl-hs > summary .lk-lv { margin-right: 8px; }
+.bl-hs-tag { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 10px; background: #6b46c1; color: #fff; font-size: 12px; line-height: 1.55; }
+.bl-hs p { margin: 0; padding: 0 12px 12px; font-size: 0.9rem; line-height: 1.6; color: #4c2f8f; }
+
+/* ---------- 检查方案 ---------- */
+.bl-issues { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; font-size: 0.9rem; line-height: 1.55; }
+.bl-issues:empty { display: none; }
+.bl-issues.is-bad { background: var(--coral-soft); color: #b23a16; }
+.bl-issues.is-ok { background: var(--green-soft); color: var(--green); font-weight: 700; }
+.bl-issues ul { margin: 4px 0 0; padding-left: 1.2em; }
+.bl-result { margin-top: 10px; }
+.bl-result:empty { display: none; }
+
+/* ---------- 练一练 ---------- */
+.bl-sec { margin-top: 28px; }
+.bl-sec .section-head h2 { font-size: 1.12rem; }
+.bl-practice { border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.bl-practice > summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; cursor: pointer; list-style: none; font-weight: 700; color: var(--green); }
+.bl-practice > summary::-webkit-details-marker { display: none; }
+.bl-practice > summary::before { content: "▸"; margin-right: 8px; }
+.bl-practice[open] > summary::before { content: "▾"; }
+.bl-more { padding: 4px 12px 12px; min-width: 0; }
+.bl-load { margin: 0; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: 0.9rem; }
+.bl-check-row { margin: 12px 0 0; }
+.bl-check {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
+  border-radius: 10px; border: 1.5px solid var(--green); background: var(--green-soft); color: var(--green); font-weight: 700; text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .bl-more { padding: 4px 6px 10px; }
+  .bl-hero { padding-top: 8px; padding-bottom: 8px; }
+  .bl-hero p { display: none; }
+  .bl-hero h1 { font-size: 1.15rem; }
+  .bl-page { padding-top: 8px; }
+  .bl-stage { padding: 10px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-page * { transition: none !important; animation: none !important; }
+}
