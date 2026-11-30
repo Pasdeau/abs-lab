@@ -1,0 +1,538 @@
+{
+  "v": 1,
+  "items": [
+    {
+      "id": "b-bd-poe",
+      "subject": "biology",
+      "module": "bd",
+      "kp": [
+        "biology:u1-c1-k4",
+        "biology:u3-c1-k1"
+      ],
+      "type": "predict",
+      "level": "junior",
+      "context": "四个瓶子选对照",
+      "retest": false,
+      "page": "biology/inquiry.html",
+      "widget": "bd-seed",
+      "stem": "四个瓶子各放 10 粒同样的种子：① 不加水，25℃；② 加适量水，25℃；③ 加水淹没种子，25℃；④ 加适量水，放进冰箱（约 5℃）。先预测：要探究「水分对种子萌发的影响」，应该比较哪两瓶？",
+      "ask": "选出你的预测",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "① 和 ③",
+            "mc": "multivariable"
+          },
+          {
+            "id": "b",
+            "text": "② 和 ③"
+          },
+          {
+            "id": "c",
+            "text": "① 和 ②"
+          },
+          {
+            "id": "d",
+            "text": "① 和 ④",
+            "mc": "multivariable"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": null,
+      "confidence": true,
+      "explain": {
+        "prompt": "用一句话说一说：为什么不能比较 ① 和 ③？",
+        "min": 6
+      },
+      "feedback": {
+        "ref": "① 和 ③ 既差在水的多少，也差在种子能不能接触到空气，两个条件都不同，分不清是谁的影响。① 和 ② 只有水分不同，其他条件都相同。"
+      }
+    },
+    {
+      "id": "b-bd-tt-pillbug",
+      "subject": "biology",
+      "module": "bd",
+      "kp": [
+        "biology:u5-c1-k5",
+        "biology:u1-c1-k4"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "两侧放什么土",
+      "retest": true,
+      "page": "biology/inquiry.html",
+      "widget": null,
+      "stem": "探究「光对鼠妇分布的影响」，纸盒一侧盖透光板，一侧盖不透光板。下面哪种做法对？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "两侧都放同样的湿土"
+          },
+          {
+            "id": "b",
+            "text": "明亮一侧放干土，阴暗一侧放湿土，更接近鼠妇的生活环境",
+            "mc": "multivariable"
+          },
+          {
+            "id": "c",
+            "text": "只用阴暗的一侧，看鼠妇会不会聚到那里",
+            "mc": "nocontrol"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "除了光，其他条件都要相同，鼠妇分布的不同才能说明是光引起的"
+          },
+          {
+            "id": "r2",
+            "text": "越接近鼠妇的生活环境越好，两侧条件不同也没关系",
+            "mc": "multivariable"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "这个实验的变量是光。土的干湿也会影响鼠妇的分布，所以两侧要放同样的湿土。"
+      }
+    },
+    {
+      "id": "b-bd-tt-sample",
+      "subject": "biology",
+      "module": "bd",
+      "kp": [
+        "biology:u5-c1-k5",
+        "biology:u1-c1-k4"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "用几只鼠妇",
+      "retest": true,
+      "page": "biology/inquiry.html",
+      "widget": null,
+      "stem": "做「光对鼠妇分布的影响」的实验，只用 1 只鼠妇行不行？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "行，只要认真观察",
+            "mc": "smallsample"
+          },
+          {
+            "id": "b",
+            "text": "不行，要用 10 只左右，并多次统计"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "看这一只最后停在哪一边，就能下结论",
+            "mc": "smallsample"
+          },
+          {
+            "id": "r2",
+            "text": "一只鼠妇的行为有偶然性，数量多一些、多次统计取平均值，结果才可靠"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "只用 1 只，结果可能因为偶然因素出错。课本的做法是用 10 只左右，每分钟统计一次，统计 10 次，取平均值。"
+      }
+    },
+    {
+      "id": "b-bd-tt-saliva",
+      "subject": "biology",
+      "module": "bd",
+      "kp": [
+        "biology:u1-c1-k4"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "对照组为什么加清水",
+      "retest": true,
+      "page": "biology/inquiry.html",
+      "widget": null,
+      "stem": "探究唾液对淀粉的消化：1 号试管加馒头碎屑和 2 mL 唾液，2 号试管加馒头碎屑和 2 mL 清水，都放在 37℃ 的水中。2 号试管为什么要加 2 mL 清水，而不是什么都不加？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "让两支试管只有「有没有唾液」这一个条件不同"
+          },
+          {
+            "id": "b",
+            "text": "清水也能消化淀粉"
+          },
+          {
+            "id": "c",
+            "text": "不加也行，2 号试管本来就是对照",
+            "mc": "multivariable"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "对照组只要不加唾液就行，其他条件不用管",
+            "mc": "multivariable"
+          },
+          {
+            "id": "r2",
+            "text": "除了研究的条件，液体的量、温度等其他条件都要相同"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "两支试管液体的量也要相同。不加清水，两支试管就有两处不同：有没有唾液、液体多少。"
+      }
+    },
+    {
+      "id": "b-bd-tt-control",
+      "subject": "biology",
+      "module": "bd",
+      "kp": [
+        "biology:u1-c1-k4",
+        "biology:u3-c1-k1"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "没有对照的结论",
+      "retest": true,
+      "page": "biology/inquiry.html",
+      "widget": null,
+      "stem": "小明把 10 粒种子放在湿润的纱布上、25℃ 的环境中，几天后都萌发了。他得出结论：「种子萌发需要水分。」这个结论可靠吗？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "可靠，种子确实萌发了",
+            "mc": "nocontrol"
+          },
+          {
+            "id": "b",
+            "text": "不可靠"
+          },
+          {
+            "id": "c",
+            "text": "可靠，还能说明种子萌发需要适宜的温度",
+            "mc": "overgeneralize"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "没有设置「没有水分」的一组作比较，不能说明萌发是水分引起的"
+          },
+          {
+            "id": "r2",
+            "text": "种子萌发了，满足的条件就都是必需的",
+            "mc": "nocontrol"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "要说明水分的作用，需要一组只缺水分、其他条件都相同的种子作对照。"
+      }
+    },
+    {
+      "id": "b-bd-tt-repeat",
+      "subject": "biology",
+      "module": "bd",
+      "kp": [
+        "biology:u1-c1-k4"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "测定发芽率",
+      "retest": true,
+      "page": "biology/inquiry.html",
+      "widget": null,
+      "stem": "测定一批种子的发芽率，下面哪种做法最合理？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "挑 10 粒最饱满的种子，测 1 次",
+            "mc": "smallsample"
+          },
+          {
+            "id": "b",
+            "text": "随机取 1 粒，看它发不发芽",
+            "mc": "smallsample"
+          },
+          {
+            "id": "c",
+            "text": "随机取 100 粒，重复测 3 次，取平均值"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "随机抽取足够多的种子，重复几次取平均值，结果才能代表这批种子"
+          },
+          {
+            "id": "r2",
+            "text": "认真做的话，测一次、用几粒就能代表整批种子",
+            "mc": "smallsample"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "发芽率 = 萌发的种子数 ÷ 供检测的种子数 × 100%。挑饱满的种子会让结果偏高；数量少、只测一次，偶然性大。"
+      }
+    },
+    {
+      "id": "b-bd-tt-conclude",
+      "subject": "biology",
+      "module": "bd",
+      "kp": [
+        "biology:u5-c1-k5",
+        "biology:u1-c1-k4"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "鼠妇实验的结论",
+      "retest": true,
+      "page": "biology/inquiry.html",
+      "widget": null,
+      "stem": "鼠妇实验中，阴暗处平均有 8 只，明亮处平均有 2 只。下面哪个结论最恰当？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "光会影响鼠妇的分布，鼠妇适于生活在阴暗的环境中"
+          },
+          {
+            "id": "b",
+            "text": "所有动物都喜欢阴暗的环境",
+            "mc": "overgeneralize"
+          },
+          {
+            "id": "c",
+            "text": "鼠妇喜欢阴暗、潮湿、温暖的地方",
+            "mc": "overgeneralize"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "实验结果说明了一个规律，可以推广到相似的情况",
+            "mc": "overgeneralize"
+          },
+          {
+            "id": "r2",
+            "text": "结论只回答实验研究的问题，不推到没有研究的生物和条件上"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "这个实验只研究了光，也只研究了鼠妇。潮湿、温度、其他动物都没有研究，不能写进结论。"
+      }
+    },
+    {
+      "id": "b-bd-tr-temp",
+      "subject": "biology",
+      "module": "bd",
+      "kp": [
+        "biology:u1-c1-k4",
+        "biology:u3-c1-k1"
+      ],
+      "type": "transfer",
+      "level": "junior",
+      "context": "换成温度",
+      "retest": true,
+      "page": "biology/inquiry.html",
+      "widget": null,
+      "stem": "还是那四个瓶子（① 不加水 25℃，② 适量水 25℃，③ 水淹没 25℃，④ 适量水 5℃）。要探究「温度对种子萌发的影响」，应该比较哪两瓶？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "① 和 ④",
+            "mc": "multivariable"
+          },
+          {
+            "id": "b",
+            "text": "③ 和 ④",
+            "mc": "multivariable"
+          },
+          {
+            "id": "c",
+            "text": "② 和 ④"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "只有温度不同、其他条件都相同的两瓶才能比较"
+          },
+          {
+            "id": "r2",
+            "text": "只要两瓶的温度不同，就能比较",
+            "mc": "multivariable"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "② 和 ④ 只有温度不同；① 和 ④ 水分也不同；③ 和 ④ 空气（水的多少）也不同。"
+      }
+    },
+    {
+      "id": "b-bd-tr-warm",
+      "subject": "biology",
+      "module": "bd",
+      "kp": [
+        "biology:u5-c1-k5",
+        "biology:u1-c1-k4"
+      ],
+      "type": "transfer",
+      "level": "junior",
+      "context": "温度对鼠妇分布的影响",
+      "retest": true,
+      "page": "biology/inquiry.html",
+      "widget": null,
+      "stem": "把实验改成探究「温度对鼠妇分布的影响」。下面哪个方案最合理？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "一侧放冰袋并盖透光板，另一侧不放冰袋、盖不透光板",
+            "mc": "multivariable"
+          },
+          {
+            "id": "b",
+            "text": "一侧放冰袋、一侧不放；两侧都盖不透光板、放同样的湿土；用 10 只鼠妇，多次统计"
+          },
+          {
+            "id": "c",
+            "text": "整个盒子都放冰袋，看鼠妇动不动",
+            "mc": "nocontrol"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "条件差别越大，对比越明显",
+            "mc": "multivariable"
+          },
+          {
+            "id": "r2",
+            "text": "只改变温度，光照、湿度等其他条件都相同，鼠妇数量要足够"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "变量换成了温度，光照就要和湿度一样保持相同。"
+      }
+    },
+    {
+      "id": "b-bd-inv",
+      "subject": "biology",
+      "module": "bd",
+      "kp": [
+        "biology:u1-c1-k4"
+      ],
+      "type": "inverse",
+      "level": "junior",
+      "context": "由方案反推问题",
+      "retest": true,
+      "page": "biology/inquiry.html",
+      "widget": null,
+      "stem": "某同学的方案：1 号试管加馒头碎屑和 2 mL 唾液，放在 37℃ 的水中；2 号试管加馒头碎屑和 2 mL 唾液，放在 0℃ 的冰水中；10 分钟后都滴加碘液。他想探究的问题是？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "唾液能不能消化淀粉"
+          },
+          {
+            "id": "b",
+            "text": "温度对唾液消化淀粉有没有影响"
+          },
+          {
+            "id": "c",
+            "text": "馒头碎屑的大小有没有影响"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "实验用了唾液，研究的就是唾液的作用"
+          },
+          {
+            "id": "r2",
+            "text": "先找出两支试管唯一不同的条件，这个条件就是变量"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "两支试管只有温度不同。结果：37℃ 的不变蓝，0℃ 的变蓝。"
+      }
+    }
+  ]
+}

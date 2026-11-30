@@ -1,6 +1,8 @@
 {
  "v": 1,
  "files": [
+  "items/biology-bd.json",
+  "items/biology-bg.json",
   "items/chemistry-cb.json",
   "items/chemistry-cc.json",
   "items/math-demo.json",
@@ -10,6 +12,258 @@
   "items/physics-pe.json"
  ],
  "kps": {
+  "biology:u1-c1-k4": [
+   {
+    "id": "b-bd-poe",
+    "type": "predict",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tt-pillbug",
+    "type": "twotier",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tt-sample",
+    "type": "twotier",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tt-saliva",
+    "type": "twotier",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tt-control",
+    "type": "twotier",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tt-repeat",
+    "type": "twotier",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tt-conclude",
+    "type": "twotier",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tr-temp",
+    "type": "transfer",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tr-warm",
+    "type": "transfer",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-inv",
+    "type": "inverse",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   }
+  ],
+  "biology:u3-c1-k1": [
+   {
+    "id": "b-bd-poe",
+    "type": "predict",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tt-control",
+    "type": "twotier",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tr-temp",
+    "type": "transfer",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   }
+  ],
+  "biology:u5-c1-k5": [
+   {
+    "id": "b-bd-tt-pillbug",
+    "type": "twotier",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tt-sample",
+    "type": "twotier",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tt-conclude",
+    "type": "twotier",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bd-tr-warm",
+    "type": "transfer",
+    "page": "biology/inquiry.html",
+    "level": "junior"
+   }
+  ],
+  "biology:u6-c2-k10": [
+   {
+    "id": "b-bg-poe",
+    "type": "predict",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tt-earlobe",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tt-cross",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tt-gamete",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tr-boy",
+    "type": "transfer",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tr-mendel",
+    "type": "transfer",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-inv",
+    "type": "inverse",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   }
+  ],
+  "biology:u6-c2-k11": [
+   {
+    "id": "b-bg-tt-earlobe",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tr-boy",
+    "type": "transfer",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-inv",
+    "type": "inverse",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   }
+  ],
+  "biology:u6-c2-k14": [
+   {
+    "id": "b-bg-tt-girls",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tt-sex",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tr-boy",
+    "type": "transfer",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   }
+  ],
+  "biology:u6-c2-k15": [
+   {
+    "id": "b-bg-tt-girls",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tt-sex",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tr-boy",
+    "type": "transfer",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   }
+  ],
+  "biology:u6-c2-k8": [
+   {
+    "id": "b-bg-tt-hidden",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tr-mendel",
+    "type": "transfer",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   }
+  ],
+  "biology:u6-c2-k9": [
+   {
+    "id": "b-bg-poe",
+    "type": "predict",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tt-hidden",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tt-gamete",
+    "type": "twotier",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   },
+   {
+    "id": "b-bg-tr-boy",
+    "type": "transfer",
+    "page": "biology/genetics.html",
+    "level": "junior"
+   }
+  ],
   "chemistry:u10-k10": [
    {
     "id": "c-cc-poe",
@@ -694,6 +948,265 @@
   ]
  },
  "items": {
+  "b-bd-poe": {
+   "subject": "biology",
+   "type": "predict",
+   "kp": [
+    "biology:u1-c1-k4",
+    "biology:u3-c1-k1"
+   ],
+   "page": "biology/inquiry.html",
+   "level": "junior",
+   "retest": false,
+   "context": "四个瓶子选对照",
+   "module": "bd"
+  },
+  "b-bd-tt-pillbug": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u5-c1-k5",
+    "biology:u1-c1-k4"
+   ],
+   "page": "biology/inquiry.html",
+   "level": "junior",
+   "retest": true,
+   "context": "两侧放什么土",
+   "module": "bd"
+  },
+  "b-bd-tt-sample": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u5-c1-k5",
+    "biology:u1-c1-k4"
+   ],
+   "page": "biology/inquiry.html",
+   "level": "junior",
+   "retest": true,
+   "context": "用几只鼠妇",
+   "module": "bd"
+  },
+  "b-bd-tt-saliva": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u1-c1-k4"
+   ],
+   "page": "biology/inquiry.html",
+   "level": "junior",
+   "retest": true,
+   "context": "对照组为什么加清水",
+   "module": "bd"
+  },
+  "b-bd-tt-control": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u1-c1-k4",
+    "biology:u3-c1-k1"
+   ],
+   "page": "biology/inquiry.html",
+   "level": "junior",
+   "retest": true,
+   "context": "没有对照的结论",
+   "module": "bd"
+  },
+  "b-bd-tt-repeat": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u1-c1-k4"
+   ],
+   "page": "biology/inquiry.html",
+   "level": "junior",
+   "retest": true,
+   "context": "测定发芽率",
+   "module": "bd"
+  },
+  "b-bd-tt-conclude": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u5-c1-k5",
+    "biology:u1-c1-k4"
+   ],
+   "page": "biology/inquiry.html",
+   "level": "junior",
+   "retest": true,
+   "context": "鼠妇实验的结论",
+   "module": "bd"
+  },
+  "b-bd-tr-temp": {
+   "subject": "biology",
+   "type": "transfer",
+   "kp": [
+    "biology:u1-c1-k4",
+    "biology:u3-c1-k1"
+   ],
+   "page": "biology/inquiry.html",
+   "level": "junior",
+   "retest": true,
+   "context": "换成温度",
+   "module": "bd"
+  },
+  "b-bd-tr-warm": {
+   "subject": "biology",
+   "type": "transfer",
+   "kp": [
+    "biology:u5-c1-k5",
+    "biology:u1-c1-k4"
+   ],
+   "page": "biology/inquiry.html",
+   "level": "junior",
+   "retest": true,
+   "context": "温度对鼠妇分布的影响",
+   "module": "bd"
+  },
+  "b-bd-inv": {
+   "subject": "biology",
+   "type": "inverse",
+   "kp": [
+    "biology:u1-c1-k4"
+   ],
+   "page": "biology/inquiry.html",
+   "level": "junior",
+   "retest": true,
+   "context": "由方案反推问题",
+   "module": "bd"
+  },
+  "b-bg-poe": {
+   "subject": "biology",
+   "type": "predict",
+   "kp": [
+    "biology:u6-c2-k10",
+    "biology:u6-c2-k9"
+   ],
+   "page": "biology/genetics.html",
+   "level": "junior",
+   "retest": false,
+   "context": "前 3 粒都是高茎",
+   "module": "bg"
+  },
+  "b-bg-tt-earlobe": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u6-c2-k11",
+    "biology:u6-c2-k10"
+   ],
+   "page": "biology/genetics.html",
+   "level": "junior",
+   "retest": true,
+   "context": "父母有耳垂，孩子无耳垂",
+   "module": "bg"
+  },
+  "b-bg-tt-cross": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u6-c2-k10"
+   ],
+   "page": "biology/genetics.html",
+   "level": "junior",
+   "retest": true,
+   "context": "Aa 与矮茎杂交",
+   "module": "bg"
+  },
+  "b-bg-tt-hidden": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u6-c2-k8",
+    "biology:u6-c2-k9"
+   ],
+   "page": "biology/genetics.html",
+   "level": "junior",
+   "retest": true,
+   "context": "子一代都是高茎",
+   "module": "bg"
+  },
+  "b-bg-tt-girls": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u6-c2-k15",
+    "biology:u6-c2-k14"
+   ],
+   "page": "biology/genetics.html",
+   "level": "junior",
+   "retest": true,
+   "context": "已经生了两个女孩",
+   "module": "bg"
+  },
+  "b-bg-tt-sex": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u6-c2-k14",
+    "biology:u6-c2-k15"
+   ],
+   "page": "biology/genetics.html",
+   "level": "junior",
+   "retest": true,
+   "context": "谁决定生男生女",
+   "module": "bg"
+  },
+  "b-bg-tt-gamete": {
+   "subject": "biology",
+   "type": "twotier",
+   "kp": [
+    "biology:u6-c2-k10",
+    "biology:u6-c2-k9"
+   ],
+   "page": "biology/genetics.html",
+   "level": "junior",
+   "retest": true,
+   "context": "Aa 产生的生殖细胞",
+   "module": "bg"
+  },
+  "b-bg-tr-boy": {
+   "subject": "biology",
+   "type": "transfer",
+   "kp": [
+    "biology:u6-c2-k10",
+    "biology:u6-c2-k11",
+    "biology:u6-c2-k15",
+    "biology:u6-c2-k14",
+    "biology:u6-c2-k9"
+   ],
+   "page": "biology/genetics.html",
+   "level": "junior",
+   "retest": true,
+   "context": "再生一个无耳垂男孩",
+   "module": "bg"
+  },
+  "b-bg-tr-mendel": {
+   "subject": "biology",
+   "type": "transfer",
+   "kp": [
+    "biology:u6-c2-k8",
+    "biology:u6-c2-k10"
+   ],
+   "page": "biology/genetics.html",
+   "level": "junior",
+   "retest": true,
+   "context": "787∶277",
+   "module": "bg"
+  },
+  "b-bg-inv": {
+   "subject": "biology",
+   "type": "inverse",
+   "kp": [
+    "biology:u6-c2-k10",
+    "biology:u6-c2-k11"
+   ],
+   "page": "biology/genetics.html",
+   "level": "junior",
+   "retest": true,
+   "context": "由子代反推亲本",
+   "module": "bg"
+  },
   "c-cb-poe": {
    "subject": "chemistry",
    "type": "predict",

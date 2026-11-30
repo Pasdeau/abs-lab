@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实验设计工作台 · ABS-LAB</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="../shared/quiz/quiz.css" />
+  <link rel="stylesheet" href="bio-lab.css" />
+  <script src="../shared/auth.js"></script>
+  <style>
+    /* 只管这一页特有的图：四个瓶子、纸盒两侧、两支试管。类名一律 iq- 开头 */
+    .iq-bottles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 820px) { .iq-bottles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .iq-bottle {
+      display: block; width: 100%; min-height: 44px; margin: 0; padding: 8px 8px 6px; border: 1.5px solid var(--line); border-radius: 12px;
+      background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .iq-bottle[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green); }
+    .iq-bottle:disabled { cursor: not-allowed; opacity: 0.6; }
+    .iq-bottle b { font-size: 1.05rem; }
+    .iq-bottle .iq-bt { display: block; margin: 2px 0 4px; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+    .iq-conds { margin: 0; padding: 0; list-style: none; font-size: 0.8rem; line-height: 1.5; }
+    .iq-conds li { display: flex; justify-content: space-between; padding: 1px 4px; border-radius: 6px; }
+    .iq-conds li span { color: var(--muted); }
+    .iq-conds li.is-diff { background: var(--sun-soft); color: #7a4a00; font-weight: 700; }
+    .iq-sprout { display: block; margin-top: 4px; font-size: 0.82rem; font-weight: 700; color: var(--green); }
+    .iq-sprout:empty { display: none; }
+    .iq-solved { margin: 8px 0 0; font-size: 0.84rem; color: var(--muted); }
+    .iq-solved b { color: var(--green); }
+
+    /* 纸盒：左右两侧的条件表（点一下格子换一个取值） */
+    .iq-box { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; }
+    .iq-box th { font-size: 0.82rem; color: var(--muted); font-weight: 700; text-align: center; }
+    .iq-box th[scope="row"] { width: 22%; text-align: left; }
+    .iq-cell {
+      width: 100%; min-height: 44px; padding: 4px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface);
+      color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .iq-cell[data-v="阴暗"] { background: #3f4357; color: #fff; border-color: #3f4357; }
+    .iq-cell[data-v="明亮"] { background: #fff6d6; border-color: var(--sun); }
+    .iq-cell[data-v="干土"] { background: #f3eadb; }
+    .iq-cell[data-v="湿土"] { background: #d9c6a5; }
+    .iq-cell[data-v="放冰袋"] { background: #e0f5fb; border-color: var(--cyan); }
+    .iq-cell.is-diff { box-shadow: 0 0 0 3px var(--sun); }
+    .iq-dots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; margin-top: 8px; }
+    .iq-side { min-height: 54px; padding: 6px; border-radius: 10px; border: 1.5px solid var(--line); text-align: center; }
+    .iq-side.is-dark { background: #3f4357; color: #fff; }
+    .iq-side.is-light { background: #fff6d6; }
+    .iq-side b { display: block; font-size: 0.8rem; }
+    .iq-bug { display: inline-block; width: 12px; height: 8px; margin: 2px; border-radius: 6px 6px 4px 4px; background: #6b6f80; }
+    .iq-side.is-dark .iq-bug { background: #cfd3e6; }
+    .iq-tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+    .iq-tbl th, .iq-tbl td { padding: 3px 4px; border-bottom: 1px dashed var(--line); text-align: center; }
+    .iq-tbl tfoot td, .iq-tbl tfoot th { font-weight: 700; border-bottom: 0; }
+    .iq-tbl-wrap { max-height: 220px; overflow-y: auto; margin-top: 8px; }
+
+    /* 试管 */
+    .iq-tubes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    .iq-tube { padding: 8px; border: 1.5px solid var(--line); border-radius: 12px; }
+    .iq-tube-h { display: block; margin-bottom: 4px; font-weight: 700; }
+    .iq-tube .bl-seg { margin-top: 4px; flex-wrap: wrap; }
+    .iq-tube .bl-seg > button { flex: 1 1 40%; margin-top: 6px; padding: 2px 4px; font-size: 0.86rem; }
+    .iq-glass { display: block; width: 34px; height: 70px; margin: 8px auto 0; border: 2px solid var(--ink); border-top: 0; border-radius: 0 0 17px 17px; background: #fbf6ea; }
+    .iq-glass[data-blue="true"] { background: #2f3f9e; }
+    .iq-glass[data-blue="false"] { background: #f3e7c7; }
+    .iq-concl { margin: 8px 0 0; font-size: 0.92rem; font-weight: 700; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <script src="../shared/topbar.js" data-root=".." data-page="biology"></script>
+
+  <header class="hero-banner bl-hero">
+    <div class="hero-inner">
+      <div>
+        <h1>实验设计工作台</h1>
+        <p>先设计对照实验，检查方案：两组之间只能有一个条件不同、数量够、多做几次。方案没问题才能做实验。</p>
+      </div>
+      <a class="hero-pill-btn" href="index.html">← 返回生物</a>
+    </div>
+  </header>
+
+  <main class="container bl-page">
+    <div class="bl-tabs" role="tablist" aria-label="三个情境">
+      <button type="button" class="bl-tab" role="tab" id="iq-tab-seed" data-tab="seed" aria-controls="iq-seed" aria-selected="true">
+        <b>种子萌发</b><small>选对照</small><span class="bl-ok" aria-hidden="true">✓</span><span class="bl-sr">（已完成）</span>
+      </button>
+      <button type="button" class="bl-tab" role="tab" id="iq-tab-pillbug" data-tab="pillbug" aria-controls="iq-pillbug" aria-selected="false" tabindex="-1">
+        <b>鼠妇与光</b><small>数量和次数</small><span class="bl-ok" aria-hidden="true">✓</span><span class="bl-sr">（已完成）</span>
+      </button>
+      <button type="button" class="bl-tab" role="tab" id="iq-tab-saliva" data-tab="saliva" aria-controls="iq-saliva" aria-selected="false" tabindex="-1">
+        <b>唾液与淀粉</b><small>对照组</small><span class="bl-ok" aria-hidden="true">✓</span><span class="bl-sr">（已完成）</span>
+      </button>
+    </div>
+
+    <!-- 情境 seed：种子萌发的条件，挂预测关卡 b-bd-poe（部件 bd-seed） -->
+    <section class="bl-panel" id="iq-seed" data-task="seed" role="tabpanel" aria-labelledby="iq-tab-seed">
+      <div class="bl-qprompt" id="qz-seed-prompt"></div>
+      <p class="bl-lead">先选要研究的<b>问题</b>，再点<b>两个瓶子</b>组成对照，然后检查方案。</p>
+      <div class="card bl-stage" id="iq-seed-stage">
+        <div class="bl-pick"><span class="bl-pick-h">要研究哪个条件对种子萌发的影响？</span>
+          <div class="bl-seg" role="group" aria-label="问题">
+            <button type="button" data-iq-q="水分" aria-pressed="true">水分</button>
+            <button type="button" data-iq-q="空气" aria-pressed="false">空气</button>
+            <button type="button" data-iq-q="温度" aria-pressed="false">温度</button>
+          </div>
+        </div>
+        <div class="iq-bottles" id="iq-bottles"></div>
+        <div class="bl-acts">
+          <button type="button" class="bl-btn" data-iq-check="seed">检查我的方案</button>
+          <button type="button" class="bl-btn bl-btn-pri" data-iq-run="seed" disabled>做实验</button>
+        </div>
+        <div class="bl-issues" id="iq-seed-issues" aria-live="polite"></div>
+        <div class="bl-result" id="iq-seed-result"></div>
+        <p class="iq-solved" id="iq-seed-solved"></p>
+      </div>
+      <div class="bl-qans" id="qz-seed-ans"></div>
+    </section>
+
+    <!-- 情境 pillbug：光对鼠妇分布的影响 -->
+    <section class="bl-panel" id="iq-pillbug" data-task="pillbug" role="tabpanel" aria-labelledby="iq-tab-pillbug" hidden>
+      <p class="bl-lead">点格子换纸盒两侧的条件，再选鼠妇的<b>数量</b>和<b>统计次数</b>。研究的问题：光对鼠妇分布的影响。</p>
+      <div class="card bl-stage">
+        <table class="iq-box" aria-label="纸盒两侧的条件">
+          <thead><tr><th scope="col"></th><th scope="col">左侧</th><th scope="col">右侧</th></tr></thead>
+          <tbody id="iq-box"></tbody>
+        </table>
+        <div class="bl-pick"><span class="bl-pick-h">鼠妇数量</span>
+          <div class="bl-seg" role="group" data-iq-n>
+            <button type="button" data-iq-nv="1" aria-pressed="true">1 只</button>
+            <button type="button" data-iq-nv="5" aria-pressed="false">5 只</button>
+            <button type="button" data-iq-nv="10" aria-pressed="false">10 只</button>
+          </div>
+        </div>
+        <div class="bl-pick"><span class="bl-pick-h">统计次数（每分钟一次）</span>
+          <div class="bl-seg" role="group" data-iq-r>
+            <button type="button" data-iq-rv="1" aria-pressed="true">1 次</button>
+            <button type="button" data-iq-rv="5" aria-pressed="false">5 次</button>
+            <button type="button" data-iq-rv="10" aria-pressed="false">10 次</button>
+          </div>
+        </div>
+        <div class="bl-acts">
+          <button type="button" class="bl-btn" data-iq-check="pillbug">检查我的方案</button>
+          <button type="button" class="bl-btn bl-btn-pri" data-iq-run="pillbug" disabled>做实验</button>
+        </div>
+        <div class="bl-issues" id="iq-pillbug-issues" aria-live="polite"></div>
+        <div class="bl-result" id="iq-pillbug-result"></div>
+      </div>
+    </section>
+
+    <!-- 情境 saliva：唾液对淀粉的消化 -->
+    <section class="bl-panel" id="iq-saliva" data-task="saliva" role="tabpanel" aria-labelledby="iq-tab-saliva" hidden>
+      <p class="bl-lead">两支试管都放等量馒头碎屑，10 分钟后滴加碘液。先选<b>问题</b>，再设计两支试管。</p>
+      <div class="card bl-stage">
+        <div class="bl-pick"><span class="bl-pick-h">要研究的问题</span>
+          <div class="bl-seg" role="group" aria-label="问题">
+            <button type="button" data-iq-sq="唾液" aria-pressed="true">唾液对淀粉的消化</button>
+            <button type="button" data-iq-sq="温度" aria-pressed="false">温度对唾液消化淀粉的影响</button>
+          </div>
+        </div>
+        <div class="iq-tubes" id="iq-tubes"></div>
+        <div class="bl-acts">
+          <button type="button" class="bl-btn" data-iq-check="saliva">检查我的方案</button>
+          <button type="button" class="bl-btn bl-btn-pri" data-iq-run="saliva" disabled>做实验</button>
+        </div>
+        <div class="bl-issues" id="iq-saliva-issues" aria-live="polite"></div>
+        <div class="bl-result" id="iq-saliva-result"></div>
+        <p class="iq-solved" id="iq-saliva-solved"></p>
+      </div>
+    </section>
+
+    <section class="bl-sec" aria-labelledby="iq-h-more">
+      <div class="section-head">
+        <h2 id="iq-h-more">练一练</h2>
+        <span class="section-note">换几个情境，检验同样的想法</span>
+      </div>
+      <details class="qz-practice bl-practice" id="iq-practice">
+        <summary>理解测试（9 题）</summary>
+        <div class="bl-more" id="iq-more"></div>
+      </details>
+      <p class="bl-check-row"><a class="qz-check-link bl-check" href="../check.html?m=bd&amp;t=pre">做小测（前测 / 后测）→</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">ABS-LAB · Authors: Wenzheng Wang · Hang Li</footer>
+
+  <script src="../shared/svgkit.js"></script>
+  <script src="../shared/quiz/core.js"></script>
+  <script src="../shared/quiz/engine.js"></script>
+  <script src="js/inquiry-model.js"></script>
+  <script src="js/bio-lab-common.js"></script>
+  <script src="js/inquiry.js"></script>
+  <script src="../shared/linker.js" data-mode="lab" data-lab="inquiry"></script>
+</body>
+</html>

@@ -54,6 +54,13 @@
         <div data-lk-lab="gene"></div>
         <div class="portal-foot"><span id="hub-gene">图解 · 预测 · 模拟</span><span>进入 →</span></div>
       </a>
+      <a class="portal-card" href="inquiry.html">
+        <div class="portal-top"><div class="portal-icon coral">🧪</div><span class="badge badge-live">初中</span></div>
+        <h3>实验设计工作台</h3>
+        <p>种子萌发、鼠妇与光、唾液与淀粉：先设计对照实验、检查方案，方案没问题才能做实验。</p>
+        <div data-lk-lab="inquiry"></div>
+        <div class="portal-foot"><span id="hub-inquiry">设计 · 检查 · 实验</span><span>进入 →</span></div>
+      </a>
       <div class="portal-card is-soon">
         <div class="portal-top"><div class="portal-icon">🧫</div><span class="badge badge-soon">规划中 · 高中</span></div>
         <h3>渗透作用与质壁分离 <span class="en-sub">Osmosis &amp; Plasmolysis</span></h3>
@@ -80,6 +87,8 @@
         if (n && s.bioDone) n.textContent = "已完成 " + s.bioDone + " / " + s.bioTotal;
         var g = document.getElementById("hub-gene");
         if (g) g.textContent = s.geneDone ? "已完成 " + s.geneDone + " / " + (s.geneTotal || 3) : "图解 · 预测 · 模拟";
+        var q = document.getElementById("hub-inquiry");
+        if (q) q.textContent = s.inquiryDone ? "已完成 " + s.inquiryDone + " / " + (s.inquiryTotal || 3) : "设计 · 检查 · 实验";
       }
       window.addEventListener("abs-auth-changed", render);
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
