@@ -178,8 +178,10 @@
     }, 600);
   }
 
-  function saveActiveBucket(bucket, skipCloud) {
-    bucket.data.updatedAt = new Date().toISOString();
+  // keepTs 为真时不改 updatedAt：从云端拉下来的数据保留云端的时间。
+  // 否则本机时间会比云端新，下次打开页面时又把同一份数据推回云端（多发一次 POST api/progress）
+  function saveActiveBucket(bucket, skipCloud, keepTs) {
+    if (!keepTs || !bucket.data.updatedAt) bucket.data.updatedAt = new Date().toISOString();
     if (bucket.username && bucket.accounts) {
       bucket.accounts[bucket.username].data = bucket.data;
       bucket.accounts[bucket.username].updatedAt = bucket.data.updatedAt;
@@ -290,7 +292,8 @@
             var cloudTs = pJson.updatedAt ? Date.parse(pJson.updatedAt) : 0;
             if (cloudTs > localTs) {
               bucket.data = Object.assign(createEmptyData(), pJson.data);
-              saveActiveBucket(bucket, true);
+              bucket.data.updatedAt = pJson.updatedAt;
+              saveActiveBucket(bucket, true, true);
               hydrateBridgedToStorage(bucket.data);
               notifyChange();
             } else if (localTs > cloudTs) {
