@@ -87,11 +87,13 @@ NEW_PAGES = ("math/demo-poe.html", "math/svgkit-demo.html", "review.html")
 # 第 0 批时物理 47 / 48、数学 7。其余学科不变。
 # 第 1 批 B 又新增了 15 条关联（任务书 1B 第 7.2 节）：数学 +4（c26-2-2、c26-2-4、c26-4-1、c26-2-5 → quad-*），
 # 化学 +11（u9-k3～k6 → solub-*、u10-k6～k10 → solute-*）；第 1 批 A 之后是化学 4 / 7、数学 12
+# 第 2 批 A 又新增了 49 条关联（任务书 2A 第 7.2 节）：物理 +18（操作清单卡片）、化学 +17（操作清单卡片）、
+# 生物 +14（gene-*、inquiry-*）；第 1 批 B 之后是物理 49 / 50、化学 15 / 18、生物 13
 BASELINE = {
-    "physics": {"default": 49, "hs": 50},
-    "chemistry": {"default": 15, "hs": 18},
+    "physics": {"default": 67, "hs": 68},
+    "chemistry": {"default": 32, "hs": 35},
     "math": {"default": 16, "hs": None},
-    "biology": {"default": 13, "hs": None},
+    "biology": {"default": 27, "hs": None},
 }
 # 有测试题的知识点（第 1 批 A 起物理也有：physics-pa.json、physics-pe.json）
 QUIZ_CHIPS = {
@@ -102,7 +104,9 @@ QUIZ_CHIPS = {
     # 第 1 批 B：chemistry-cb.json、chemistry-cc.json
     "chemistry": ["chemistry:u9-k3", "chemistry:u9-k4", "chemistry:u9-k5", "chemistry:u9-k6",
                   "chemistry:u10-k6", "chemistry:u10-k7", "chemistry:u10-k8", "chemistry:u10-k9", "chemistry:u10-k10"],
-    "biology": [],
+    # 第 2 批 A：biology-bg.json、biology-bd.json
+    "biology": ["biology:u1-c1-k4", "biology:u3-c1-k1", "biology:u5-c1-k5", "biology:u6-c2-k10", "biology:u6-c2-k11",
+                "biology:u6-c2-k14", "biology:u6-c2-k15", "biology:u6-c2-k8", "biology:u6-c2-k9"],
 }
 # 测试标签链到这个知识点在题库里的第一道题所在的页面（题库文件按文件名排序：math-demo.json 在 math-m1.json 前面）
 QUIZ_PAGES = {"math:c22-2-2": "math/demo-poe.html", "math:c23-4-2": "math/demo-poe.html", "math:c26-1-1": "math/moving-point.html",

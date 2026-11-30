@@ -94,11 +94,13 @@ PROG = {
 }
 
 # 导图标签数（1280×900、游客、只数可见的、不含 data-kind="quiz"）：第 1 批 B 之后物理 49 / 50、化学 15 / 18、数学 16、生物 13
+# 第 2 批 A 又新增了 49 条关联（任务书 2A 第 7.2 节）：物理 +18（操作清单卡片）、化学 +17（操作清单卡片）、
+# 生物 +14（gene-*、inquiry-*）；第 1 批 B 之后是物理 49 / 50、化学 15 / 18、生物 13
 BASELINE = {
-    "physics": {"default": 49, "hs": 50},
-    "chemistry": {"default": 15, "hs": 18},
+    "physics": {"default": 67, "hs": 68},
+    "chemistry": {"default": 32, "hs": 35},
     "math": {"default": 16, "hs": None},
-    "biology": {"default": 13, "hs": None},
+    "biology": {"default": 27, "hs": None},
 }
 # 任务书 7.2 节新增的关联：知识点 → 实验 target
 NEW_LINKS = {
