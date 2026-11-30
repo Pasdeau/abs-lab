@@ -61,6 +61,13 @@
         <div data-lk-lab="solute"></div>
         <div class="portal-foot"><span id="hub-solute">取样 · 预测 · 探究</span><span>进入 →</span></div>
       </a>
+      <a class="portal-card" href="lab-exam.html">
+        <div class="portal-top"><div class="portal-icon sun">📋</div><span class="badge badge-live">初中</span></div>
+        <h3>实验操作考试清单</h3>
+        <p>中招理化实验操作考试：基本操作卡和考试题目卡，每张写步骤和常见扣分点，打乱顺序排一排；能打印出来到实验室对着练。</p>
+        <div data-lk-lab="labexam-c"></div>
+        <div class="portal-foot"><span id="hub-lx">会了 0 / 23</span><span>进入 →</span></div>
+      </a>
       <div class="portal-card is-soon">
         <div class="portal-top"><div class="portal-icon">🔋</div><span class="badge badge-soon">规划中 · 高中</span></div>
         <h3>原电池与电子转移 <span class="en-sub">Galvanic Cell (Zn-Cu)</span></h3>
@@ -89,6 +96,8 @@
         if (sb) sb.textContent = s.solubDone ? "已完成 " + s.solubDone + " / " + (s.solubTotal || 3) : "拖动 · 预测 · 看析出";
         var su = document.getElementById("hub-solute");
         if (su) su.textContent = s.soluteDone ? "已完成 " + s.soluteDone + " / " + (s.soluteTotal || 2) : "取样 · 预测 · 探究";
+        var lx = document.getElementById("hub-lx");
+        if (lx) lx.textContent = "会了 " + (s.labCDone || 0) + " / " + (s.labCTotal || 0);
       }
       window.addEventListener("abs-auth-changed", render);
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();

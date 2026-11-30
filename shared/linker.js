@@ -519,7 +519,9 @@
         var lead = host.querySelector(":scope > p.lead") || host.querySelector(":scope > h2");
         if (lead) lead.insertAdjacentElement("afterend", box); else host.insertBefore(box, host.firstChild);
       } else {
-        host.appendChild(box);
+        // 清单卡片：反向链接放进卡片详情里（data-lk-slot），收起时不占列表的地方
+        var slot = card ? host.querySelector("[data-lk-slot]") : null;
+        (slot || host).appendChild(box);
       }
     });
   }

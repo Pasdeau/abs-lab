@@ -1,0 +1,136 @@
+/* ABS-LAB 实验操作考试清单（physics/lab-exam.html、chemistry/lab-exam.html）。类名一律 lx- 开头。
+   间距：flex 容器不用 gap（iOS 14.5、Chrome 84 以前不支持），改用子项外边距 + 容器负外边距；grid 的 gap 照用 */
+.lx-page { max-width: 860px; }
+.lx-hero .hero-pill-btn { min-height: 44px; }
+
+.lx-intro { padding: 12px 14px; margin-bottom: 14px; }
+.lx-intro-lead { margin: 0; line-height: 1.6; font-size: 0.94rem; }
+.lx-more { margin-top: 6px; font-size: 0.88rem; color: var(--muted); }
+.lx-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--blue); }
+.lx-more ul { margin: 0 0 4px; padding-left: 1.2em; line-height: 1.6; }
+.lx-disclaim { margin: 6px 0 0; padding: 6px 10px; border-radius: 10px; background: var(--sun-soft); color: #7a4a00; font-size: 0.86rem; line-height: 1.5; }
+
+.lx-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lx-tab {
+  min-height: 52px; margin: 0; padding: 6px; border: 1.5px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--ink); font: inherit; text-align: center; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lx-tab b { display: block; font-size: 0.96rem; }
+.lx-tab small { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+.lx-tab[aria-selected="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue); }
+.lx-tab[aria-selected="true"] small { color: var(--blue); }
+
+.lx-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 4px 0 0 -8px; }
+.lx-tools > * { margin: 8px 0 0 8px; }
+.lx-count { font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+.lx-print, .lx-btn, .lx-filter {
+  min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lx-print:hover, .lx-btn:hover, .lx-filter:hover { border-color: var(--blue); color: var(--blue); }
+.lx-btn:disabled, .lx-btn:disabled:hover { opacity: 0.5; cursor: not-allowed; border-color: var(--line); color: var(--muted); }
+.lx-filters { display: flex; flex-wrap: wrap; margin: 2px 0 0 -8px; }
+.lx-filters[hidden] { display: none; }
+.lx-filters > * { margin: 8px 0 0 8px; }
+.lx-filter { font-size: 0.86rem; padding: 0 10px; }
+.lx-filter[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+
+.lx-list { margin-top: 12px; }
+.lx-list[hidden] { display: none; }
+.lx-print-h { display: none; }
+.lx-card { margin: 0 0 8px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.lx-card.lx-off { display: none; }
+.lx-card.is-open { border-color: var(--blue); }
+.lx-h { margin: 0; font-size: 1rem; }
+.lx-row {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; margin: 0;
+  padding: 8px 12px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lx-title { min-width: 0; margin-right: 8px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.lx-tags { flex: none; display: flex; flex-direction: column; align-items: flex-end; }
+.lx-tags > * + * { margin-top: 3px; }
+.lx-score { font-size: 0.74rem; font-weight: 700; padding: 1px 8px; border-radius: 10px; background: var(--surface-soft); color: var(--muted); white-space: nowrap; }
+.lx-score[data-kind="main"] { background: var(--coral-soft); color: #b23a16; }
+.lx-score[data-kind="sub"] { background: var(--blue-soft); color: var(--blue); }
+.lx-score[data-kind="syllabus"] { background: var(--green-soft); color: var(--green); }
+.lx-st { font-size: 0.74rem; font-weight: 700; padding: 1px 8px; border-radius: 10px; white-space: nowrap; background: var(--surface-soft); color: var(--light); }
+.lx-st[data-lv="1"] { color: var(--muted); }
+.lx-st[data-lv="2"] { background: var(--blue-soft); color: var(--blue); }
+.lx-st[data-lv="3"] { background: var(--green-soft); color: var(--green); }
+
+.lx-body { padding: 0 14px 14px; border-top: 1px dashed var(--line); }
+.lx-body[hidden] { display: none; }
+.lx-note { margin: 10px 0 0; font-size: 0.86rem; color: var(--muted); }
+.lx-ops { display: flex; flex-wrap: wrap; align-items: center; margin: 6px 0 0 -6px; }
+.lx-ops > * { margin: 6px 0 0 6px; }
+.lx-lbl { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.lx-op {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 18px;
+  border: 1px solid #99d5cb; background: #effaf7; color: #0f5f56; font-size: 0.84rem; text-decoration: none;
+}
+.lx-sub { margin: 12px 0 4px; font-size: 0.92rem; color: var(--ink); }
+.lx-steps { margin: 0; padding-left: 1.5em; line-height: 1.6; }
+.lx-steps li + li { margin-top: 3px; }
+.lx-faults { margin: 8px 0 0; padding: 6px 10px; border-left: 4px solid var(--red); border-radius: 6px; background: #fff0f2; color: #9f1239; line-height: 1.55; font-size: 0.92rem; }
+.lx-concl { margin: 8px 0 0; line-height: 1.55; font-size: 0.92rem; }
+.lx-extra { margin: 8px 0 0; font-size: 0.9rem; }
+.lx-extra a { font-weight: 700; color: var(--blue); }
+.lx-kps:empty { display: none; }
+
+.lx-test { margin-top: 6px; padding-top: 2px; border-top: 1px dashed var(--line); }
+.lx-picked { min-height: 24px; margin: 4px 0 0; padding-left: 1.5em; line-height: 1.5; }
+.lx-picked li { margin-top: 3px; padding: 2px 6px; border-radius: 6px; }
+.lx-picked li.is-wrong { background: var(--coral-soft); color: #b23a16; font-weight: 700; }
+.lx-picked li.is-ok { background: var(--green-soft); }
+.lx-pool { margin-top: 4px; }
+.lx-step {
+  display: block; width: 100%; min-height: 44px; margin: 6px 0 0; padding: 8px 10px; border: 1.5px dashed var(--line); border-radius: 10px;
+  background: var(--surface-soft); color: var(--ink); font: inherit; font-size: 0.9rem; line-height: 1.45; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lx-step:hover { border-color: var(--blue); }
+.lx-msg { margin: 8px 0 0; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+.lx-msg.is-ok { color: var(--green); }
+.lx-msg.is-wrong { color: #b23a16; }
+.lx-acts { display: flex; flex-wrap: wrap; margin: 0 0 0 -8px; }
+.lx-acts > * { margin: 8px 0 0 8px; }
+.lx-judge { margin-top: 8px; }
+.lx-jq { margin: 0; line-height: 1.5; font-size: 0.92rem; }
+.lx-jbtns { display: flex; margin: 0 0 0 -8px; }
+.lx-jbtns > * { margin: 6px 0 0 8px; min-width: 88px; }
+.lx-jbtns .lx-btn[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+.lx-why { margin: 6px 0 0; font-size: 0.88rem; line-height: 1.5; }
+.lx-why.is-ok { color: var(--green); }
+.lx-why.is-wrong { color: #b23a16; }
+.lx-load { padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .lx-hero { padding-top: 8px; padding-bottom: 8px; }
+  .lx-hero p { display: none; }
+  .lx-hero h1 { font-size: 1.15rem; }
+  .lx-page { padding-top: 8px; }
+  .lx-body { padding: 0 10px 12px; }
+}
+
+/* 打印：只留标题、步骤、扣分点。两个分区的卡都印，详情全部展开；A4，黑白也看得清 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { background: #fff !important; color: #000 !important; }
+  .abs-shell-bar, .abs-shell, .footer, .lx-hero p, .lx-hero .hero-pill-btn, .lx-intro, .lx-head, .lx-tags,
+  .lx-note, .lx-concl, .no-print, .lk-lab, .lk-pill, .lk-pop { display: none !important; }
+  .lx-hero { padding: 0 !important; background: none !important; color: #000 !important; }
+  .lx-hero h1 { color: #000 !important; font-size: 16pt; }
+  .lx-list[hidden], .lx-body[hidden], .lx-card.lx-off { display: block !important; }
+  .lx-print-h { display: block; margin: 10pt 0 4pt; font-size: 13pt; border-bottom: 1.5pt solid #000; }
+  .lx-card { border: 0; border-bottom: 0.75pt solid #999; border-radius: 0; box-shadow: none; margin: 0; padding: 4pt 0; break-inside: avoid; page-break-inside: avoid; }
+  .lx-row { min-height: 0; padding: 0; color: #000; }
+  .lx-title { font-size: 11.5pt; }
+  .lx-body { border: 0; padding: 2pt 0 0; }
+  .lx-sub { display: none; }
+  .lx-steps { font-size: 10pt; line-height: 1.45; color: #000; }
+  .lx-faults { border: 0; border-left: 2pt solid #000; background: none; color: #000; font-size: 10pt; padding: 2pt 6pt; }
+  a { color: #000 !important; text-decoration: none !important; }
+}
