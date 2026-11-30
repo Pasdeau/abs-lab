@@ -291,8 +291,15 @@
             var localTs = bucket.data.updatedAt ? Date.parse(bucket.data.updatedAt) : 0;
             var cloudTs = pJson.updatedAt ? Date.parse(pJson.updatedAt) : 0;
             if (cloudTs > localTs) {
+              var localVisited = bucket.data.visited || {};
               bucket.data = Object.assign(createEmptyData(), pJson.data);
               bucket.data.updatedAt = pJson.updatedAt;
+              // 本机还没推上去的「访问过」不丢：同一页取较晚的时间
+              var mergedVisited = Object.assign({}, bucket.data.visited || {});
+              Object.keys(localVisited).forEach(function (k) {
+                if (!mergedVisited[k] || String(localVisited[k]) > String(mergedVisited[k])) mergedVisited[k] = localVisited[k];
+              });
+              bucket.data.visited = mergedVisited;
               saveActiveBucket(bucket, true, true);
               hydrateBridgedToStorage(bucket.data);
               notifyChange();
@@ -494,7 +501,10 @@
       var bucket = getActiveBucket();
       if (!bucket.data.visited) bucket.data.visited = {};
       bucket.data.visited[moduleId] = new Date().toISOString();
-      saveActiveBucket(bucket);
+      // 「访问过」只记在本机，不改 updatedAt、不单独推送：顶栏每打开一页都调这里，
+      // 改了 updatedAt 就会让本机永远比云端新，每次打开页面都 POST 一次 api/progress。
+      // visited 跟着下一次真正的进度改动一起推上去；从云端拉数据时两边合并（见 initCloud）
+      saveActiveBucket(bucket, true, true);
     },
 
     getSummary: function () {
