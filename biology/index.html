@@ -47,6 +47,13 @@
         <div data-lk-lab="micro"></div>
         <div class="portal-foot"><span id="hub-micro">4 个实操任务</span><span>进入 →</span></div>
       </a>
+      <a class="portal-card" href="genetics.html">
+        <div class="portal-top"><div class="portal-icon">🌱</div><span class="badge badge-live">初中</span></div>
+        <h3>遗传概率实验室</h3>
+        <p>画遗传图解、抽签模拟生后代、看生男生女：为什么前面生了几个，下一个的可能性还是不变。</p>
+        <div data-lk-lab="gene"></div>
+        <div class="portal-foot"><span id="hub-gene">图解 · 预测 · 模拟</span><span>进入 →</span></div>
+      </a>
       <div class="portal-card is-soon">
         <div class="portal-top"><div class="portal-icon">🧫</div><span class="badge badge-soon">规划中 · 高中</span></div>
         <h3>渗透作用与质壁分离 <span class="en-sub">Osmosis &amp; Plasmolysis</span></h3>
@@ -71,6 +78,8 @@
         if (el) el.textContent = m.marked ? "已掌握 " + (m.mastered || 0) + " · 已标 " + m.marked : "查看知识体系";
         var n = document.getElementById("hub-micro");
         if (n && s.bioDone) n.textContent = "已完成 " + s.bioDone + " / " + s.bioTotal;
+        var g = document.getElementById("hub-gene");
+        if (g) g.textContent = s.geneDone ? "已完成 " + s.geneDone + " / " + (s.geneTotal || 3) : "图解 · 预测 · 模拟";
       }
       window.addEventListener("abs-auth-changed", render);
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();

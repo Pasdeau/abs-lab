@@ -1,0 +1,542 @@
+{
+  "v": 1,
+  "items": [
+    {
+      "id": "b-bg-poe",
+      "subject": "biology",
+      "module": "bg",
+      "kp": [
+        "biology:u6-c2-k10",
+        "biology:u6-c2-k9"
+      ],
+      "type": "predict",
+      "level": "junior",
+      "context": "前 3 粒都是高茎",
+      "retest": false,
+      "page": "biology/genetics.html",
+      "widget": "bg-sim",
+      "stem": "豌豆的高茎（A）对矮茎（a）是显性。两株基因组成都是 Aa 的豌豆杂交，先种下 3 粒种子，都长成了高茎。先预测：第 4 粒种子长成矮茎的可能性是多少？",
+      "ask": "选出你的预测",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "一定是矮茎：3∶1 就是每 4 粒里有 1 粒矮茎",
+            "mc": "exactratio"
+          },
+          {
+            "id": "b",
+            "text": "1/4"
+          },
+          {
+            "id": "c",
+            "text": "比 1/4 大：前面都是高茎，该轮到矮茎了",
+            "mc": "gamblerheredity"
+          },
+          {
+            "id": "d",
+            "text": "0：前 3 粒都是高茎，说明亲本不产生含 a 的生殖细胞"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": null,
+      "confidence": true,
+      "explain": {
+        "prompt": "用一句话说一说：为什么前面 3 粒都是高茎，第 4 粒是矮茎的可能性还是 1/4？",
+        "min": 6
+      },
+      "feedback": {
+        "ref": "每一粒种子都是一次独立的组合：两个亲本产生含 A 和含 a 的生殖细胞的机会各占一半，组合成 aa 的可能性每次都是 1/2 × 1/2 = 1/4，和前面长出了什么无关。3∶1 是大量后代统计出来的比例。"
+      }
+    },
+    {
+      "id": "b-bg-tt-earlobe",
+      "subject": "biology",
+      "module": "bg",
+      "kp": [
+        "biology:u6-c2-k11",
+        "biology:u6-c2-k10"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "父母有耳垂，孩子无耳垂",
+      "retest": true,
+      "page": "biology/genetics.html",
+      "widget": null,
+      "stem": "父母都有耳垂，生了一个无耳垂的孩子（用 A、a 表示控制耳垂的基因）。哪个是显性性状？父母的基因组成是？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "无耳垂是显性；父母都是 aa"
+          },
+          {
+            "id": "b",
+            "text": "有耳垂是显性；父母都是 AA",
+            "mc": "recessivelost"
+          },
+          {
+            "id": "c",
+            "text": "有耳垂是显性；父母都是 Aa"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "父母都没有无耳垂这个性状，所以他们都不带 a",
+            "mc": "recessivelost"
+          },
+          {
+            "id": "r2",
+            "text": "父母都没有表现的性状在孩子身上出现，说明父母都带有控制它的基因，只是没有表现出来"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "孩子无耳垂（aa），两个 a 分别来自父亲和母亲；父母又都有耳垂，所以都是 Aa。新出现的性状是隐性性状。"
+      }
+    },
+    {
+      "id": "b-bg-tt-cross",
+      "subject": "biology",
+      "module": "bg",
+      "kp": [
+        "biology:u6-c2-k10"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "Aa 与矮茎杂交",
+      "retest": true,
+      "page": "biology/genetics.html",
+      "widget": null,
+      "stem": "基因组成为 Aa 的高茎豌豆与矮茎豌豆杂交，后代中高茎约占多少？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "1/2"
+          },
+          {
+            "id": "b",
+            "text": "3/4",
+            "mc": "threeoneeverywhere"
+          },
+          {
+            "id": "c",
+            "text": "1/4"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "先写出两个亲本各产生哪几种生殖细胞，再一一组合"
+          },
+          {
+            "id": "r2",
+            "text": "显性和隐性的个体杂交，后代总是 3∶1",
+            "mc": "threeoneeverywhere"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "Aa 产生含 A、含 a 的生殖细胞各一半，aa 只产生含 a 的；后代 Aa∶aa = 1∶1，高茎占 1/2。"
+      }
+    },
+    {
+      "id": "b-bg-tt-hidden",
+      "subject": "biology",
+      "module": "bg",
+      "kp": [
+        "biology:u6-c2-k8",
+        "biology:u6-c2-k9"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "子一代都是高茎",
+      "retest": true,
+      "page": "biology/genetics.html",
+      "widget": null,
+      "stem": "纯种高茎豌豆和纯种矮茎豌豆杂交，子一代都是高茎。子一代体内还有控制矮茎的基因吗？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "没有了，所以子一代都是高茎",
+            "mc": "recessivelost"
+          },
+          {
+            "id": "b",
+            "text": "有，只是没有表现出来"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "让子一代之间杂交，子二代又出现了矮茎"
+          },
+          {
+            "id": "r2",
+            "text": "性状没有表现出来，控制它的基因也就没有了",
+            "mc": "recessivelost"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "子一代都是 Aa，a 和 A 一起存在，只是表现出显性性状；子二代中 aa 的个体又表现出矮茎。"
+      }
+    },
+    {
+      "id": "b-bg-tt-girls",
+      "subject": "biology",
+      "module": "bg",
+      "kp": [
+        "biology:u6-c2-k15",
+        "biology:u6-c2-k14"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "已经生了两个女孩",
+      "retest": true,
+      "page": "biology/genetics.html",
+      "widget": null,
+      "stem": "一对夫妇已经生了两个女孩。如果再生一个孩子，是男孩的可能性是？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "1/2"
+          },
+          {
+            "id": "b",
+            "text": "大于 1/2：前面都是女孩，该轮到男孩了",
+            "mc": "gamblerheredity"
+          },
+          {
+            "id": "c",
+            "text": "小于 1/2：这位母亲容易生女孩",
+            "mc": "sexmother"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "生男生女要平衡，前面女孩多，后面男孩的机会就大",
+            "mc": "gamblerheredity"
+          },
+          {
+            "id": "r2",
+            "text": "每次生育都是一次独立的受精，含 X 和含 Y 的精子与卵细胞结合的机会相等"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "每一胎是男孩的可能性都是 1/2，和前面生了几个女孩无关。"
+      }
+    },
+    {
+      "id": "b-bg-tt-sex",
+      "subject": "biology",
+      "module": "bg",
+      "kp": [
+        "biology:u6-c2-k14",
+        "biology:u6-c2-k15"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "谁决定生男生女",
+      "retest": true,
+      "page": "biology/genetics.html",
+      "widget": null,
+      "stem": "生男生女主要取决于什么？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "母亲的卵细胞",
+            "mc": "sexmother"
+          },
+          {
+            "id": "b",
+            "text": "与卵细胞结合的是含 X 还是含 Y 的精子"
+          },
+          {
+            "id": "c",
+            "text": "父母双方的身体状况"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "孩子在母亲体内发育，所以由母亲决定",
+            "mc": "sexmother"
+          },
+          {
+            "id": "r2",
+            "text": "卵细胞都含 X，精子有含 X 和含 Y 两种"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "含 X 的精子与卵细胞结合发育成女孩（XX），含 Y 的精子与卵细胞结合发育成男孩（XY）。"
+      }
+    },
+    {
+      "id": "b-bg-tt-gamete",
+      "subject": "biology",
+      "module": "bg",
+      "kp": [
+        "biology:u6-c2-k10",
+        "biology:u6-c2-k9"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "Aa 产生的生殖细胞",
+      "retest": true,
+      "page": "biology/genetics.html",
+      "widget": null,
+      "stem": "基因组成为 Aa 的高茎豌豆产生的生殖细胞中，含 a 的约占多少？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "0",
+            "mc": "recessivelost"
+          },
+          {
+            "id": "b",
+            "text": "1/2"
+          },
+          {
+            "id": "c",
+            "text": "1/4"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "生殖细胞中基因成单存在，A 和 a 分别进入不同的生殖细胞，机会相等"
+          },
+          {
+            "id": "r2",
+            "text": "a 被 A 盖住了，不会进入生殖细胞",
+            "mc": "recessivelost"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "体细胞中基因成对，生殖细胞中成单；Aa 产生含 A、含 a 的生殖细胞各占一半。"
+      }
+    },
+    {
+      "id": "b-bg-tr-boy",
+      "subject": "biology",
+      "module": "bg",
+      "kp": [
+        "biology:u6-c2-k10",
+        "biology:u6-c2-k11",
+        "biology:u6-c2-k15",
+        "biology:u6-c2-k14",
+        "biology:u6-c2-k9"
+      ],
+      "type": "transfer",
+      "level": "junior",
+      "context": "再生一个无耳垂男孩",
+      "retest": true,
+      "page": "biology/genetics.html",
+      "widget": null,
+      "stem": "父母都有耳垂，基因组成都是 Aa。他们再生一个无耳垂男孩的可能性是多少？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "1/4"
+          },
+          {
+            "id": "b",
+            "text": "1/2"
+          },
+          {
+            "id": "c",
+            "text": "1/8"
+          },
+          {
+            "id": "d",
+            "text": "3/8"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "只要算出无耳垂的可能性就行，是男孩还是女孩不影响"
+          },
+          {
+            "id": "r2",
+            "text": "「无耳垂」和「是男孩」要同时满足，两个可能性相乘"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "无耳垂（aa）的可能性是 1/4，是男孩的可能性是 1/2，同时满足是 1/4 × 1/2 = 1/8。"
+      }
+    },
+    {
+      "id": "b-bg-tr-mendel",
+      "subject": "biology",
+      "module": "bg",
+      "kp": [
+        "biology:u6-c2-k8",
+        "biology:u6-c2-k10"
+      ],
+      "type": "transfer",
+      "level": "junior",
+      "context": "787∶277",
+      "retest": true,
+      "page": "biology/genetics.html",
+      "widget": null,
+      "stem": "孟德尔的子二代中，高茎 787 株、矮茎 277 株，比例约是 2.84∶1，不正好是 3∶1。这说明什么？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "3∶1 的规律不对，因为没有正好得到 3∶1",
+            "mc": "exactratio"
+          },
+          {
+            "id": "b",
+            "text": "每一株是哪种组合有偶然性，统计的数量越多，比例越接近 3∶1"
+          },
+          {
+            "id": "c",
+            "text": "有些矮茎的种子没有萌发"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "每一粒种子是哪种组合有偶然性，数量越多，比例越接近 3∶1"
+          },
+          {
+            "id": "r2",
+            "text": "规律就应该在每一次实验中准确出现",
+            "mc": "exactratio"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "787 ÷ 277 ≈ 2.84。3∶1 是统计规律，后代数量越多，实际比例越接近它；数量少时可能偏差很大。"
+      }
+    },
+    {
+      "id": "b-bg-inv",
+      "subject": "biology",
+      "module": "bg",
+      "kp": [
+        "biology:u6-c2-k10",
+        "biology:u6-c2-k11"
+      ],
+      "type": "inverse",
+      "level": "junior",
+      "context": "由子代反推亲本",
+      "retest": true,
+      "page": "biology/genetics.html",
+      "widget": null,
+      "stem": "一株高茎豌豆和一株矮茎豌豆杂交，后代中高茎和矮茎大约各占一半。亲本的基因组成是？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "AA × aa"
+          },
+          {
+            "id": "b",
+            "text": "Aa × Aa",
+            "mc": "threeoneeverywhere"
+          },
+          {
+            "id": "c",
+            "text": "Aa × aa"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "后代有高有矮，亲本一定都是 Aa",
+            "mc": "threeoneeverywhere"
+          },
+          {
+            "id": "r2",
+            "text": "后代出现矮茎（aa），说明高茎亲本也带 a；矮茎亲本只能产生含 a 的生殖细胞"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "Aa × aa 的后代 Aa∶aa = 1∶1；AA × aa 的后代全是高茎；Aa × Aa 的后代高茎∶矮茎 = 3∶1。"
+      }
+    }
+  ]
+}
