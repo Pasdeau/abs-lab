@@ -85,10 +85,25 @@ EXTRACT_JS = r"""
   const T = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
   const strip = (el, sel) => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll(sel).forEach(x => x.remove()); return T(c); };
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
-  // 公式排版拍平成一行文字：分数写成 a/b，化学方程式的等号写成「=」
-  const TX = el => {
+  // 上下标转成 Unicode（Na₂CO₃、SO₄²⁻、x²）：只用在 link-names.json 的摘要（知识点弹窗）里。
+  // search-index.json 仍用拍平的 ASCII（Na2CO3），因为站内搜索不做 Unicode 归一化，手机上输入的 Na2CO3 要能搜到。
+  // 里面有对不上的字（如 V<sub>排</sub>）就原样保留
+  const SUBS = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
+                 '+': '₊', '-': '₋', '−': '₋', '=': '₌', '(': '₍', ')': '₎', 'x': 'ₓ' };
+  const SUPS = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+                 '+': '⁺', '-': '⁻', '−': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', 'n': 'ⁿ' };
+  const uni = c => {
+    c.querySelectorAll('sub,sup').forEach(s => {
+      const m = s.tagName === 'SUB' ? SUBS : SUPS, t = s.textContent;
+      if (t && [...t].every(ch => m[ch])) s.replaceWith([...t].map(ch => m[ch]).join(''));
+    });
+    return c;
+  };
+  // 公式排版拍平成一行文字：分数写成 a/b，化学方程式的等号写成「=」；u 为真时上下标写成 Unicode
+  const TX = (el, u) => {
     if (!el) return '';
     const c = el.cloneNode(true);
+    if (u) uni(c);
     c.querySelectorAll('.frac').forEach(f => { const s = [...f.children].map(T); f.replaceWith(s.length === 2 ? s[0] + '/' + s[1] : T(f)); });
     c.querySelectorAll('.eqs').forEach(e => e.replaceWith(' = '));
     return T(c);
@@ -96,12 +111,19 @@ EXTRACT_JS = r"""
   const out = [];
   if (subject === 'physics' || subject === 'chemistry') {
     const chapOf = el => {
-      if (subject === 'physics') { const ch = window.CH17; return ch ? '第十七章 ' + ch.name : ''; }
+      if (subject === 'physics') {
+        const sec = el.closest('section.chapter');
+        if (sec && sec.dataset.chap) return sec.dataset.chap;
+        const ch = window.CH17; return ch ? '第十七章 ' + ch.name : '';
+      }
       const u = el.closest('section.unit'); return u ? T(u.querySelector('.unit-head h2')) : '';
     };
     document.querySelectorAll('article.kp[id]').forEach(el => {
       const name = strip(el.querySelector('.kp-head h4'), '.st,.mk-kp');
-      out.push({ k: el.id, a: el.id, n: name, c: chapOf(el), x: cut(TX(el.querySelector('.core')), 60), t: 'kp' });
+      const o = { k: el.id, a: el.id, n: name, c: chapOf(el), x: cut(TX(el.querySelector('.core')), 60), t: 'kp' };
+      const xu = cut(TX(el.querySelector('.core'), true), 60);
+      if (xu !== o.x) o.xu = xu;
+      out.push(o);
     });
     document.querySelectorAll('.exp[id]').forEach(el => {
       out.push({ k: el.id, a: el.id, n: strip(el.querySelector('h4'), '.tag,.lk-row'), c: chapOf(el), x: '课本必做实验', t: 'exp' });
@@ -126,10 +148,16 @@ EXTRACT_JS = r"""
       const oc = el.closest('li.oc'), os = el.closest('li.os');
       const chap = oc ? T(oc.querySelector('summary .chap')) : '';
       const sec = os ? T(os.querySelector(':scope > details > summary')) : '';
-      let name, x;
-      if (subject === 'math') { name = T(el.querySelector('.kn')); x = TX(el.querySelector('.kt')); }
-      else { name = T(el.querySelector('.okt b')); x = strip(el.querySelector('.okt'), 'b'); }
-      out.push({ k: el.getAttribute(keyAttr), a: el.id, n: name, c: chap, sc: sec, x: cut(x, 60), t: 'kp' });
+      let name, x, xu;
+      if (subject === 'math') { name = T(el.querySelector('.kn')); x = TX(el.querySelector('.kt')); xu = TX(el.querySelector('.kt'), true); }
+      else {
+        name = T(el.querySelector('.okt b')); x = strip(el.querySelector('.okt'), 'b');
+        const okt = el.querySelector('.okt');
+        if (okt) { const c = okt.cloneNode(true); c.querySelectorAll('b').forEach(b => b.remove()); xu = T(uni(c)); } else xu = x;
+      }
+      const o = { k: el.getAttribute(keyAttr), a: el.id, n: name, c: chap, sc: sec, x: cut(x, 60), t: 'kp' };
+      if (cut(xu, 60) !== o.x) o.xu = cut(xu, 60);
+      out.push(o);
     });
   }
   return out;
@@ -605,13 +633,17 @@ def main():
         ref = it["s"] + ":" + it["k"]
         if ref in refs:
             names[ref] = {k: it[k] for k in ("n", "c", "sc", "x", "t", "a") if k in it}
+            if "xu" in it:
+                names[ref]["x"] = it["xu"]  # 弹窗里的摘要：上下标用 Unicode
 
     path = ROOT / "shared/search-index.json"
     npath = ROOT / "shared/link-names.json"
     old_index = read_json(path)
     old_names = read_json(npath)
     # 内容没变就沿用原来的 built 日期，保证导图没变时文件一个字节都不变（git 里没有无意义的改动）
-    same_index = isinstance(old_index, dict) and old_index.get("items") == items and bool(old_index.get("built"))
+    # 搜索索引不带 xu（Unicode 上下标版的摘要只给 link-names 用）
+    index_items = [{k: v for k, v in it.items() if k != "xu"} for it in items]
+    same_index = isinstance(old_index, dict) and old_index.get("items") == index_items and bool(old_index.get("built"))
     same_names = isinstance(old_names, dict) and old_names.get("kps") == names and bool(old_names.get("built"))
     built = old_index["built"] if same_index else date.today().isoformat()
     nbuilt = old_names["built"] if same_names else date.today().isoformat()
@@ -623,7 +655,7 @@ def main():
         if quiz_ok and not same_names:
             print("提示：shared/link-names.json 与关联表或题库不一致，需要重新运行 python3 tools/build-index.py", file=sys.stderr)
     else:
-        out = {"v": 1, "built": built, "items": items}
+        out = {"v": 1, "built": built, "items": index_items}
         path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
         print(f"已写入 {path.relative_to(ROOT)}（{len(items)} 条，{path.stat().st_size // 1024} KB" + (f"；导图没变，保留原日期 {built}" if same_index else "") + "）", file=sys.stderr)
         if quiz_ok:

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>初中物理知识体系 · 第十七章 欧姆定律（样板）</title>
+<title>初中物理知识体系 · 人教版新版 · 河南中招</title>
 <style>
 :root{
   --ink:#17233a; --ink-2:#47556b; --ink-3:#6b7a90;
@@ -205,7 +205,13 @@ body.show-hs .hs-hint{display:none}
 .mm-full .mm-stage{flex:1;min-height:0}
 .mm-full .mm-stage svg{height:100%}
 html.mm-lock{overflow:hidden}
-#ch17mm{margin:6px 0 4px}
+#ch17mm,.chmm{margin:6px 0 4px}
+.sidenav .nav-parts{display:none;margin:2px 0 8px 12px;font-size:14px}
+.sidenav li.on>.nav-parts{display:block}
+.sidenav .nav-parts a{padding:2px 8px}
+.ch-hero figure{margin:0}.ch-hero figure svg{width:100%;height:auto;background:#fff;border:1px solid #c9d1da;border-radius:6px}
+.ch-hero figcaption{font-size:14px;color:var(--ink-2);margin-top:4px}
+.ch-hero .law2{display:block;font-size:.62em;margin-top:2px}
 .mm-zoom{display:inline-flex;flex-wrap:wrap;gap:6px 8px}
 .mm.is-list .map-only,.mm.is-list .mm-stage{display:none}
 .mm:not(.is-list) .vm-stage{display:none}
@@ -308,6 +314,7 @@ kbd.g-k{font:inherit;font-size:14px;border:1px solid var(--rule);border-bottom-w
 figure{margin:12px 0}
 figure svg{width:100%;height:auto}
 .fig-ui,.fig-iu{max-width:360px}
+.fig-sink{max-width:540px}.fig-float{max-width:580px}
 .fig-sensor{max-width:470px}
 .fig-sp{max-width:580px}
 figcaption{font-size:14px;color:var(--ink-3)}
@@ -537,7 +544,7 @@ body{background-color:#e5e9ee;background-image:repeating-linear-gradient(90deg,r
   .vm-stage,.toc-fab,.toc-mask,.filt-btn{display:none!important}
   .sec-h,.part>h3{break-after:avoid}
   .atlas .mm-stage svg{max-height:178mm}
-  #ch17mm{break-inside:avoid}
+  #ch17mm,.chmm{break-inside:avoid}
 }
 </style>
 <script src="../shared/auth.js"></script>
@@ -546,7 +553,7 @@ body{background-color:#e5e9ee;background-image:repeating-linear-gradient(90deg,r
 <script src="../shared/topbar.js" data-root=".." data-page="knowledge-map" data-mode="compact"></script>
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand">初中物理知识体系<small>人教版新版，河南中招，第十七章样板</small></div>
+    <div class="brand">初中物理知识体系<small>人教版新版，河南中招</small></div>
     <button class="btn guide-btn" id="guideBtn" type="button" aria-haspopup="dialog"><span class="lg">使用</span>指南</button>
     <button class="btn filt-btn" id="filtBtn" type="button" aria-expanded="false" aria-controls="tools">筛选与进度</button>
     <div class="tools" id="tools" role="search">
@@ -710,6 +717,219 @@ body{background-color:#e5e9ee;background-image:repeating-linear-gradient(90deg,r
   </g>
 </svg>
 </template>
+<template id="fig-st">
+<svg viewBox="0 0 560 270" role="img" aria-label="左图是路程—时间图像：两条过原点的直线，甲比乙陡，甲的速度大；右图是速度—时间图像：一条平行于时间轴的直线，表示匀速直线运动">
+  <g stroke="#e3eaf3" stroke-width="1"><path d="M60 30V220M100 30V220M140 30V220M180 30V220M220 30V220M60 30H240M60 70H240M60 110H240M60 150H240M60 190H240"/>
+    <path d="M330 30V220M370 30V220M410 30V220M450 30V220M490 30V220M330 70H510M330 110H510M330 150H510M330 190H510"/></g>
+  <g stroke="#17233a" stroke-width="1.8" fill="none"><path d="M60 220H250M60 220V20M244 215l8 5-8 5M55 26l5-10 5 10"/><path d="M330 220H520M330 220V20M514 215l8 5-8 5M325 26l5-10 5 10"/></g>
+  <path d="M60 220L180 70" stroke="#b42318" stroke-width="2.6"/><path d="M60 220L230 110" stroke="#1d4ed8" stroke-width="2.6"/>
+  <path d="M330 130H505" stroke="#b42318" stroke-width="2.6"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700">
+    <text x="150" y="78" fill="#b42318">甲</text><text x="210" y="104" fill="#1d4ed8">乙</text><text x="440" y="122" fill="#b42318">匀速直线运动</text>
+  </g>
+  <g font-family="'Times New Roman',serif" font-size="16" fill="#17233a">
+    <text x="46" y="238">O</text><text x="254" y="238" font-style="italic">t</text><text x="40" y="22" font-style="italic">s</text>
+    <text x="316" y="238">O</text><text x="524" y="238" font-style="italic">t</text><text x="310" y="22" font-style="italic">v</text>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" fill="#47556b" text-anchor="middle"><text x="150" y="262">s–t 图像：越陡，速度越大</text><text x="420" y="262">v–t 图像：水平线表示速度不变</text></g>
+</svg>
+</template>
+<template id="fig-reflect">
+<svg viewBox="0 0 580 260" role="img" aria-label="左图：光的反射，入射光线 AO 射到平面镜上，ON 是法线，反射光线 OB，反射角等于入射角；右图：平面镜成像，物体 A 和它的像 A′ 关于镜面对称，连线垂直于镜面">
+  <g stroke="#17233a" stroke-width="2.2"><path d="M30 200H270"/></g>
+  <g stroke="#6b7a90" stroke-width="1.2"><path d="M40 200l-8 10M60 200l-8 10M80 200l-8 10M100 200l-8 10M120 200l-8 10M140 200l-8 10M160 200l-8 10M180 200l-8 10M200 200l-8 10M220 200l-8 10M240 200l-8 10M260 200l-8 10"/></g>
+  <path d="M150 200V50" stroke="#47556b" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <g stroke="#b42318" stroke-width="2.6" fill="#b42318"><path d="M60 80L150 200"/><path d="M108 144L98 139L106 133Z"/><path d="M150 200L240 80"/><path d="M198 136L196 147L188 141Z"/></g>
+  <g fill="none" stroke="#1d4ed8" stroke-width="1.6"><path d="M150 160A40 40 0 0 0 126 168"/><path d="M150 160A40 40 0 0 1 174 168"/></g>
+  <g font-family="'Times New Roman',serif" font-size="17" fill="#17233a">
+    <text x="48" y="76">A</text><text x="244" y="76">B</text><text x="146" y="222">O</text><text x="156" y="48">N</text>
+    <text x="124" y="156" font-style="italic" fill="#1d4ed8">i</text><text x="168" y="156" font-style="italic" fill="#1d4ed8">r</text>
+  </g>
+  <g stroke="#17233a" stroke-width="2.4"><path d="M430 40V220"/></g>
+  <g stroke="#6b7a90" stroke-width="1.2"><path d="M430 50l10 -8M430 70l10 -8M430 90l10 -8M430 110l10 -8M430 130l10 -8M430 150l10 -8M430 170l10 -8M430 190l10 -8M430 210l10 -8"/></g>
+  <g><rect x="352" y="120" width="12" height="60" fill="#f2c46d" stroke="#17233a" stroke-width="1.6"/><path d="M358 120q-6 -10 0 -20q6 10 0 20z" fill="#f08c00"/></g>
+  <g opacity=".45"><rect x="496" y="120" width="12" height="60" fill="#f2c46d" stroke="#17233a" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M502 120q-6 -10 0 -20q6 10 0 20z" fill="#f08c00"/></g>
+  <path d="M364 150H496" stroke="#47556b" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <path d="M430 150h-9v9h9" fill="none" stroke="#47556b" stroke-width="1.2"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" fill="#17233a" text-anchor="middle">
+    <text x="150" y="250">反射角 r = 入射角 i</text><text x="358" y="200">物</text><text x="502" y="200">像（虚像）</text><text x="430" y="250">像与物关于镜面对称</text>
+  </g>
+</svg>
+</template>
+<template id="fig-lens">
+<svg viewBox="0 0 540 240" role="img" aria-label="凸透镜成像光路：物体在二倍焦距以外，三条特殊光线交于透镜另一侧一倍焦距和二倍焦距之间，成倒立缩小的实像">
+  <path d="M30 130H520" stroke="#47556b" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <path d="M280 48Q300 130 280 212Q260 130 280 48Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <g fill="#17233a"><circle cx="220" cy="130" r="3.5"/><circle cx="340" cy="130" r="3.5"/><circle cx="160" cy="130" r="3.5"/><circle cx="400" cy="130" r="3.5"/><circle cx="280" cy="130" r="2.5"/></g>
+  <g stroke="#17233a" stroke-width="3" fill="#17233a"><path d="M130 130V84"/><path d="M124 90L130 78L136 90Z"/></g>
+  <g stroke="#b42318" stroke-width="3" fill="#b42318"><path d="M380 130V157"/><path d="M374 152L380 164L386 152Z"/></g>
+  <g fill="none" stroke-width="1.8">
+    <path d="M130 80H280L380 163.3" stroke="#c2410c"/>
+    <path d="M130 80L380 163.3" stroke="#0e7f7a"/>
+    <path d="M130 80L280 163.3H380" stroke="#6b46c1"/>
+  </g>
+  <g font-family="'Times New Roman',serif" font-size="16" fill="#17233a" text-anchor="middle">
+    <text x="220" y="152" font-style="italic">F</text><text x="340" y="152" font-style="italic">F</text><text x="160" y="152">2<tspan font-style="italic">F</tspan></text><text x="400" y="152">2<tspan font-style="italic">F</tspan></text><text x="276" y="148">O</text>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" text-anchor="middle">
+    <text x="130" y="70" fill="#17233a">物体</text><text x="430" y="186" fill="#b42318">倒立、缩小的实像</text>
+    <text x="270" y="232" fill="#47556b">三条特殊光线：平行主光轴 → 过焦点；过光心 → 不偏折；过焦点 → 平行主光轴</text>
+  </g>
+</svg>
+</template>
+<template id="fig-mv">
+<svg viewBox="0 0 560 260" role="img" aria-label="左图：甲、乙两种物质的质量—体积图像，都是过原点的直线，甲更陡，密度更大；右图：量筒读数时视线与凹液面的底部相平">
+  <g stroke="#e3eaf3" stroke-width="1"><path d="M60 30V210M100 30V210M140 30V210M180 30V210M220 30V210M260 30V210M60 30H280M60 75H280M60 120H280M60 165H280"/></g>
+  <g stroke="#17233a" stroke-width="1.8" fill="none"><path d="M60 210H290M60 210V20M284 205l8 5-8 5M55 26l5-10 5 10"/></g>
+  <path d="M60 210L180 30" stroke="#b42318" stroke-width="2.6"/><path d="M60 210L270 75" stroke="#1d4ed8" stroke-width="2.6"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700"><text x="150" y="44" fill="#b42318">甲</text><text x="246" y="72" fill="#1d4ed8">乙</text></g>
+  <g font-family="'Times New Roman',serif" font-size="15" fill="#17233a"><text x="46" y="228">O</text><text x="268" y="230" font-style="italic">V</text><text x="276" y="230" font-size="12">/cm³</text><text x="26" y="20" font-style="italic">m</text><text x="38" y="20" font-size="12">/g</text></g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#47556b" text-anchor="middle"><text x="170" y="252">体积相同时，甲的质量大，甲的密度大</text></g>
+  <g stroke="#17233a" stroke-width="2" fill="none"><path d="M400 30V210H470V30"/></g>
+  <rect x="401" y="110" width="68" height="99" fill="#dbeafe"/>
+  <path d="M401 104Q435 116 469 104" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <g stroke="#6b7a90" stroke-width="1"><path d="M400 50h12M400 70h12M400 90h12M400 110h18M400 130h12M400 150h12M400 170h12M400 190h12"/></g>
+  <g fill="none" stroke="#b42318" stroke-width="1.6"><path d="M330 110H520" stroke-dasharray="5 4"/><circle cx="510" cy="110" r="7"/><circle cx="512" cy="110" r="2.5" fill="#b42318"/></g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#17233a" text-anchor="middle"><text x="435" y="252">视线与凹液面的底部相平</text></g>
+</svg>
+</template>
+<template id="fig-force">
+<svg viewBox="0 0 560 250" role="img" aria-label="力的示意图：左边吊灯受竖直向下的重力和竖直向上的拉力；右边书放在水平桌面上，受竖直向下的重力和桌面竖直向上的支持力">
+  <path d="M60 20H200" stroke="#17233a" stroke-width="2.4"/><g stroke="#6b7a90" stroke-width="1.2"><path d="M70 20l-8 -8M90 20l-8 -8M110 20l-8 -8M130 20l-8 -8M150 20l-8 -8M170 20l-8 -8M190 20l-8 -8"/></g>
+  <path d="M130 20V90" stroke="#17233a" stroke-width="2"/>
+  <path d="M100 120Q130 84 160 120Z" fill="#f2c46d" stroke="#17233a" stroke-width="2"/>
+  <circle cx="130" cy="110" r="3.5" fill="#17233a"/>
+  <g stroke="#1d4ed8" stroke-width="2.6" fill="#1d4ed8"><path d="M124 110V52"/><path d="M119 58L124 46L129 58Z"/></g>
+  <g stroke="#b42318" stroke-width="2.6" fill="#b42318"><path d="M136 110V168"/><path d="M131 162L136 174L141 162Z"/></g>
+  <g font-family="'Times New Roman',serif" font-size="17" font-style="italic"><text x="94" y="62" fill="#1d4ed8">F<tspan font-size="12" font-style="normal" dy="4">拉</tspan></text><text x="146" y="166" fill="#b42318">G</text></g>
+  <path d="M320 180H520" stroke="#17233a" stroke-width="2.4"/><path d="M340 180V230M500 180V230" stroke="#17233a" stroke-width="2.4"/>
+  <rect x="380" y="150" width="80" height="30" fill="#c9d1da" stroke="#17233a" stroke-width="2"/>
+  <circle cx="420" cy="165" r="3.5" fill="#17233a"/>
+  <g stroke="#1d4ed8" stroke-width="2.6" fill="#1d4ed8"><path d="M414 165V107"/><path d="M409 113L414 101L419 113Z"/></g>
+  <g stroke="#b42318" stroke-width="2.6" fill="#b42318"><path d="M426 165V223"/><path d="M421 217L426 229L431 217Z"/></g>
+  <g font-family="'Times New Roman',serif" font-size="17" font-style="italic"><text x="378" y="112" fill="#1d4ed8">F<tspan font-size="12" font-style="normal" dy="4">支</tspan></text><text x="436" y="224" fill="#b42318">G</text></g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" fill="#47556b" text-anchor="middle"><text x="130" y="200">吊灯静止：拉力与重力</text><text x="420" y="248">书静止在桌面上：支持力与重力</text></g>
+</svg>
+</template>
+<template id="fig-pairs">
+<svg viewBox="0 0 560 250" role="img" aria-label="书静止在水平桌面上：书受到的重力和桌面对书的支持力是一对平衡力；书对桌面的压力和桌面对书的支持力是一对相互作用力">
+  <path d="M120 170H440" stroke="#17233a" stroke-width="2.6"/><path d="M150 170V240M410 170V240" stroke="#17233a" stroke-width="2.6"/>
+  <rect x="230" y="130" width="100" height="40" fill="#c9d1da" stroke="#17233a" stroke-width="2"/>
+  <circle cx="280" cy="150" r="3.5" fill="#17233a"/>
+  <g stroke="#1d4ed8" stroke-width="2.6" fill="#1d4ed8"><path d="M270 150V82"/><path d="M265 88L270 76L275 88Z"/></g>
+  <g stroke="#b42318" stroke-width="2.6" fill="#b42318"><path d="M290 150V218"/><path d="M285 212L290 224L295 212Z"/></g>
+  <g stroke="#0e7f7a" stroke-width="2.6" fill="#0e7f7a"><path d="M350 170V226"/><path d="M345 220L350 232L355 220Z"/></g>
+  <circle cx="350" cy="170" r="3.5" fill="#0e7f7a"/>
+  <g font-family="'Times New Roman',serif" font-size="17" font-style="italic"><text x="234" y="86" fill="#1d4ed8">F<tspan font-size="12" font-style="normal" dy="4">支</tspan></text><text x="298" y="226" fill="#b42318">G</text><text x="358" y="228" fill="#0e7f7a">F<tspan font-size="12" font-style="normal" dy="4">压</tspan></text></g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" text-anchor="start">
+    <text x="20" y="36" fill="#17233a" font-weight="700">平衡力：</text><text x="84" y="36" fill="#47556b">G 和 F支，都作用在书上</text>
+    <text x="20" y="60" fill="#17233a" font-weight="700">相互作用力：</text><text x="112" y="60" fill="#47556b">F压（作用在桌面上）和 F支（作用在书上）</text>
+  </g>
+</svg>
+</template>
+<template id="fig-depth">
+<svg viewBox="0 0 560 250" role="img" aria-label="液体压强：深度 h 是从自由液面竖直向下量到该点的距离；左边柱形容器中 A 点较浅、B 点较深，B 点压强大；右边形状不规则的容器中，同一深度的点压强相同">
+  <g fill="none" stroke="#17233a" stroke-width="2.2"><path d="M60 40V220H220V40"/><path d="M330 220H520L490 120H470V60H420V120H360Z"/></g>
+  <rect x="61" y="70" width="158" height="149" fill="#dbeafe"/>
+  <path d="M331.5 219L361 121.5H421.5V70H468.5V121.5H489L518.5 219Z" fill="#dbeafe"/>
+  <path d="M61 70H219M421 70H469" stroke="#1d4ed8" stroke-width="1.6"/>
+  <g fill="#b42318"><circle cx="110" cy="120" r="5"/><circle cx="170" cy="190" r="5"/><circle cx="380" cy="190" r="5"/><circle cx="480" cy="190" r="5"/></g>
+  <g stroke="#47556b" stroke-width="1.3" fill="#47556b"><path d="M110 70V114" stroke-dasharray="4 3"/><path d="M170 70V184" stroke-dasharray="4 3"/><path d="M545 70V190"/><path d="M540 76L545 66L550 76Z"/><path d="M540 184L545 194L550 184Z"/><path d="M469 70H552M485 190H552" stroke-dasharray="3 3"/></g>
+  <g font-family="'Times New Roman',serif" font-size="16" fill="#17233a">
+    <text x="88" y="126">A</text><text x="178" y="196">B</text><text x="115" y="98" font-style="italic">h</text><text x="115" y="106" font-size="11">A</text><text x="175" y="140" font-style="italic">h</text><text x="183" y="148" font-size="11">B</text><text x="530" y="136" font-style="italic">h</text>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#47556b" text-anchor="middle">
+    <text x="140" y="244">B 比 A 深，压强更大</text><text x="425" y="244">深度从自由液面量起；同一深度压强相等</text>
+  </g>
+</svg>
+</template>
+<template id="fig-float">
+<svg viewBox="0 0 580 300" role="img" aria-label="称重法测浮力：左边金属块挂在弹簧测力计下，在空气中示数 2.7 牛；中间金属块浸没在水中，示数 1.7 牛；右边是浸没时金属块的受力：向上的拉力和浮力，向下的重力">
+  <g fill="none" stroke="#17233a" stroke-width="2" stroke-linecap="round">
+    <path d="M60 14H180M300 14H420"/>
+    <path d="M120 14V30M360 14V30"/>
+    <rect x="103" y="30" width="34" height="108" rx="6" fill="#fff"/><rect x="343" y="30" width="34" height="108" rx="6" fill="#fff"/>
+    <path d="M120 138V168M360 138V196"/>
+  </g>
+  <g stroke="#6b7a90" stroke-width="1"><path d="M110 46h8M110 58h8M110 70h8M110 82h8M110 94h8M110 106h8M110 118h8M350 46h8M350 58h8M350 70h8M350 82h8M350 94h8M350 106h8M350 118h8"/></g>
+  <g fill="#b42318"><path d="M121 100l12 -5v10z"/><path d="M361 76l12 -5v10z"/></g>
+  <rect x="98" y="168" width="44" height="40" rx="3" fill="#c9d1da" stroke="#17233a" stroke-width="2"/>
+  <path d="M290 150V272H430V150" fill="none" stroke="#17233a" stroke-width="2"/>
+  <rect x="291.5" y="176" width="137" height="94.5" fill="#dbeafe"/>
+  <path d="M291 176H429" stroke="#1d4ed8" stroke-width="1.6"/>
+  <rect x="338" y="196" width="44" height="40" rx="3" fill="#c9d1da" stroke="#17233a" stroke-width="2"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14.5" fill="#17233a" text-anchor="middle">
+    <text x="120" y="232">在空气中</text><text x="120" y="252">示数 G = 2.7 N</text>
+    <text x="360" y="292">浸没在水中：示数 F = 1.7 N</text>
+    <text x="510" y="292">浸没时的受力</text>
+  </g>
+  <g transform="translate(510 170)">
+    <rect x="-18" y="-18" width="36" height="36" rx="3" fill="#c9d1da" stroke="#17233a" stroke-width="2"/>
+    <g stroke="#1d4ed8" stroke-width="2.4" fill="#1d4ed8"><path d="M-7 0V-74"/><path d="M-12 -68L-7 -80L-2 -68Z"/></g>
+    <g stroke="#0e7f7a" stroke-width="2.4" fill="#0e7f7a"><path d="M7 0V-43"/><path d="M2 -37L7 -49L12 -37Z"/></g>
+    <g stroke="#b42318" stroke-width="2.4" fill="#b42318"><path d="M0 0V96"/><path d="M-5 90L0 102L5 90Z"/></g>
+    <circle r="3" fill="#17233a"/>
+    <g font-family="'Times New Roman',serif" font-size="16" font-style="italic">
+      <text x="-50" y="-70" fill="#1d4ed8">F<tspan font-size="12" font-style="normal" dy="4">拉</tspan></text>
+      <text x="16" y="-40" fill="#0e7f7a">F<tspan font-size="12" font-style="normal" dy="4">浮</tspan></text>
+      <text x="10" y="92" fill="#b42318">G</text>
+    </g>
+  </g>
+</svg>
+</template>
+
+<template id="fig-sink">
+<svg viewBox="0 0 540 250" role="img" aria-label="浸在水中的三个物体：漂浮时浮力等于重力，一部分露出水面；悬浮时浮力等于重力，停在水中；沉底时浮力小于重力，还受容器底的支持力">
+  <g fill="none" stroke="#17233a" stroke-width="2"><path d="M20 40V200H160V40M200 40V200H340V40M380 40V200H520V40"/></g>
+  <g fill="#dbeafe"><rect x="21" y="80" width="138" height="119"/><rect x="201" y="80" width="138" height="119"/><rect x="381" y="80" width="138" height="119"/></g>
+  <g stroke="#1d4ed8" stroke-width="1.5"><path d="M21 80H159M201 80H339M381 80H519"/></g>
+  <g stroke="#17233a" stroke-width="2" fill="#f2c46d"><circle cx="90" cy="76" r="18"/><circle cx="270" cy="138" r="18"/><circle cx="450" cy="181" r="18"/></g>
+  <g stroke-width="2.4" stroke-linecap="round">
+    <g stroke="#0e7f7a" fill="#0e7f7a"><path d="M84 76V36"/><path d="M79 42L84 30L89 42Z"/><path d="M264 138V98"/><path d="M259 104L264 92L269 104Z"/><path d="M444 181V158"/><path d="M439 164L444 152L449 164Z"/></g>
+    <g stroke="#b42318" fill="#b42318"><path d="M96 76V116"/><path d="M91 110L96 122L101 110Z"/><path d="M276 138V178"/><path d="M271 172L276 184L281 172Z"/><path d="M456 181V221"/><path d="M451 215L456 227L461 215Z"/></g>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" fill="#17233a" text-anchor="middle">
+    <text x="90" y="24">漂浮</text><text x="270" y="24">悬浮</text><text x="450" y="24">沉底</text>
+    <text x="90" y="246">F浮 = G，一部分露出</text><text x="270" y="246">F浮 = G，全部浸没</text><text x="450" y="246">F浮 &lt; G，还受支持力</text>
+  </g>
+</svg>
+</template>
+<template id="fig-work">
+<svg viewBox="0 0 560 230" role="img" aria-label="左图：用力 F 推箱子在力的方向上移动距离 s，推力做功 W 等于 F 乘 s；右图：提着水桶在水平路面上走，提力竖直向上，移动方向水平，提力不做功">
+  <path d="M20 160H260" stroke="#17233a" stroke-width="2.4"/>
+  <rect x="50" y="110" width="50" height="50" fill="#c9d1da" stroke="#17233a" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/>
+  <rect x="180" y="110" width="50" height="50" fill="#c9d1da" stroke="#17233a" stroke-width="2"/>
+  <g stroke="#1d4ed8" stroke-width="2.6" fill="#1d4ed8"><path d="M130 135H176"/><path d="M170 130L182 135L170 140Z"/></g>
+  <g stroke="#b42318" stroke-width="1.8" fill="#b42318"><path d="M75 185H205"/><path d="M199 180L210 185L199 190Z"/><path d="M75 179V191M205 179V191"/></g>
+  <g font-family="'Times New Roman',serif" font-size="17" font-style="italic"><text x="140" y="126" fill="#1d4ed8">F</text><text x="136" y="208" fill="#b42318">s</text></g>
+  <path d="M310 160H540" stroke="#17233a" stroke-width="2.4"/>
+  <circle cx="380" cy="60" r="11" fill="none" stroke="#17233a" stroke-width="2"/><path d="M380 71V120M380 120l-10 40M380 120l10 40M380 84l20 22" fill="none" stroke="#17233a" stroke-width="2"/>
+  <path d="M392 108h20l-3 30h-14z" fill="#f2c46d" stroke="#17233a" stroke-width="1.8"/>
+  <g stroke="#1d4ed8" stroke-width="2.6" fill="#1d4ed8"><path d="M402 104V62"/><path d="M397 68L402 56L407 68Z"/></g>
+  <g stroke="#b42318" stroke-width="1.8" fill="#b42318"><path d="M420 185H520"/><path d="M514 180L525 185L514 190Z"/></g>
+  <g font-family="'Times New Roman',serif" font-size="17" font-style="italic"><text x="410" y="66" fill="#1d4ed8">F</text><text x="466" y="208" fill="#b42318">s</text></g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" fill="#17233a" text-anchor="middle"><text x="140" y="30" font-weight="700">推力做功：W = Fs</text><text x="430" y="30" font-weight="700">提力不做功</text><text x="430" y="48" fill="#47556b" font-size="12.5">力竖直向上，移动方向水平</text></g>
+</svg>
+</template>
+<template id="fig-lever">
+<svg viewBox="0 0 560 230" role="img" aria-label="杠杆示意图：O 为支点，左边动力 F1 竖直向下，右边阻力 F2 竖直向下，动力臂 l1 和阻力臂 l2 是支点到力的作用线的距离">
+  <path d="M60 100H500" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round"/>
+  <path d="M220 104L200 150H240Z" fill="#c9d1da" stroke="#17233a" stroke-width="2"/>
+  <circle cx="220" cy="100" r="4.5" fill="#17233a"/>
+  <g stroke="#1d4ed8" stroke-width="2.6" fill="#1d4ed8"><path d="M460 104V164"/><path d="M455 158L460 170L465 158Z"/></g>
+  <g stroke="#b42318" stroke-width="2.6" fill="#b42318"><path d="M100 104V184"/><path d="M95 178L100 190L105 178Z"/></g>
+  <rect x="84" y="186" width="32" height="26" fill="#f2c46d" stroke="#17233a" stroke-width="1.6"/>
+  <g stroke="#47556b" stroke-width="1.4" fill="#47556b"><path d="M220 60H460M220 52V68M460 52V68"/><path d="M100 60H220M100 52V68"/></g>
+  <g font-family="'Times New Roman',serif" font-size="17">
+    <text x="214" y="170">O</text>
+    <text x="470" y="166" font-style="italic" fill="#1d4ed8">F<tspan font-size="12" dy="4">1</tspan></text>
+    <text x="110" y="180" font-style="italic" fill="#b42318">F<tspan font-size="12" dy="4">2</tspan></text>
+    <text x="330" y="50" font-style="italic" fill="#47556b">l<tspan font-size="12" dy="4">1</tspan></text>
+    <text x="152" y="50" font-style="italic" fill="#47556b">l<tspan font-size="12" dy="4">2</tspan></text>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#47556b" text-anchor="middle"><text x="280" y="225">动力臂 l₁ 比阻力臂 l₂ 长：省力杠杆（力竖直、杠杆水平时，力臂就沿着杠杆量）</text></g>
+</svg>
+</template>
 </div>
 
 <!-- ============ 数据层 0：排版小工具（供下面的数据层使用） ============ -->
@@ -759,6 +979,12 @@ window.BOOK=[
 <script>
 window.CH17={
  no:17,name:'欧姆定律',book:'九年级全一册',
+ law:`<i>I</i> = ${fr(v('U'),v('R'))}`,
+ lawSVG:'<tspan font-style="italic">I</tspan> = <tspan font-style="italic">U</tspan> / <tspan font-style="italic">R</tspan>',
+ lawTxt:'<i>I</i> = <i>U</i> / <i>R</i>',
+ expNote:'电路图见右（两个实验用同一个电路）。',
+ formulaNote:'带 ⓘ 的两块：新版课本是否直接给出该式，待核对。',
+ bridgeNote:'依据：人教版高中物理（2019 版）必修第三册。',
  intro:'第十五、十六章分别学了电流、电压和电阻。这一章把三者连起来：知道其中两个，就能求出第三个。中招的电学实验题和第 21 题，几乎都要用到这一章。',
  sections:[
   {no:1,name:'电流与电压、电阻的关系',cards:['k1']},
@@ -1117,6 +1343,1829 @@ window.BRIDGE=[
 ];
 </script>
 
+<!-- ============ 数据层：第 1 章（正文、考频、高中衔接） ============ -->
+<script>
+/* ============ 第一章 机械运动（八上）：正文、考频、高中衔接 ============ */
+(function(){
+const s=v('s'), t=v('t'), V=v('v');
+window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===1)c.ready=true;}));
+window.CH1={
+ no:1,name:'机械运动',book:'八年级上册',
+ law:`${V} = ${fr(s,t)}`,
+ lawSVG:'<tspan font-style="italic">v</tspan> = <tspan font-style="italic">s</tspan> / <tspan font-style="italic">t</tspan>',
+ lawTxt:'<i>v</i> = <i>s</i> / <i>t</i>',
+ heroFig:'st',heroCap:'两种运动图像（示意图）。读图先看两条坐标轴各是什么量。',
+ intro:'物理从测量开始：先学会用刻度尺和停表测长度和时间，再用速度描述运动的快慢。速度的计算几乎每年都出现在河南卷的综合应用题里（无人机、蜜蜂、机器人、拖拉机），通常是题目的第一步。',
+ expNote:'',
+ formulaNote:'计算时先统一单位：要么都用 m、s，要么都用 km、h。',
+ bridgeNote:'依据：人教版高中物理（2019 版）必修第一册。',
+ sections:[
+  {no:1,name:'长度和时间的测量',cards:['k1-1','k1-2']},
+  {no:2,name:'运动的描述',cards:['k1-3']},
+  {no:3,name:'运动的快慢',cards:['k1-4','k1-5']},
+  {no:4,name:'速度的测量',cards:['k1-6']}
+ ],
+ secNote:'知识点归到哪一节，是按课标和教材通行内容排的；新版课本正文还没拿到，以课本为准 ⓘ。第 4 节由旧版的「测量平均速度」改名。',
+ scores:[
+  ['2022','第 8 题（选择）：两个机器人的路程—时间图像；第 14 题（双选）选项：运动的相对性','2 + 2 分（第 14 题其余选项属别章）'],
+  ['2023','第 20 题（综合应用）：无人机喷洒农药，其中一问求速度或时间','一问，分值未逐问取得'],
+  ['2024','第 13 题（双选）选项：对接后相对空间站静止；第 20 题（综合应用）：由路程和速度求蜜蜂飞行时间','一个选项 + 一问'],
+  ['2025','第 2 题（填空）：参照物；第 10 题（选择）选项：估测长度；第 20 题（综合应用）：求机器人的平均速度','一空 + 一个选项 + 一问'],
+  ['2026','第 6 题（题干未取得）；第 20 题（综合应用）：由速度和时间求拖拉机前进的距离','一问（第 6 题待核实）']
+ ],
+ scoreNote:'本章很少单独成题，多是综合应用题的第一问或选择题的一个选项，所以按题写出，不合计分数。',
+ cards:[
+ {id:'k1-1',name:'长度和时间的测量',star:3,diff:'易',
+  std:{verb:'会',ref:'2.2.1；必做实验 4.1.4',text:'2.2.1「会选用适当的工具测量长度和时间，会根据生活经验估测长度和时间。」4.1.4「用刻度尺测量长度，用表测量时间。」'},
+  core:`长度的国际单位是米（m），时间的国际单位是秒（s）。用刻度尺测长度：先看量程和分度值；尺要放正、有刻度的一边紧贴被测物体；视线与尺面垂直；读数要<b>估读到分度值的下一位</b>，并写上单位。例如分度值是 1 mm 的尺，读成 2.36 cm，最后一位 6 是估读的。用停表测时间时，先读小表盘的分，再读大表盘的秒。还要会估测：一支铅笔长约 18 cm，课桌高约 0.8 m，正常人脉搏 1 min 约 70 次。`,
+  starWhy:'必做测量实验；近 5 年只在 2025 年第 10 题以「估测长度」的选项出现，中频，评 ★3。',
+  types:'选择（估测选项）、实验探究（嵌入读数）',pts:'选择题中的一个选项',
+  ex:{q:'用分度值为 1 mm 的刻度尺测一块橡皮的长度，左端对准 1.00 cm，右端在 3.3 cm 和 3.4 cm 之间、更接近 3.4 cm 的地方。',
+   steps:['右端读数：估读一位，记为 3.38 cm（最后一位 8 是估读）。','长度 = 3.38 cm − 1.00 cm = 2.38 cm。','左端没对零刻度线时，要用两端读数相减。']},
+  pitfalls:['不估读或多估读都算错：分度值 1 mm 的尺，以 cm 为单位时小数点后要有两位。','结果必须带单位。','停表读秒时，看小表盘的指针有没有过半格，决定大表盘读 0–30 s 还是 30–60 s。']},
+
+ {id:'k1-2',name:'误差',star:2,diff:'易',
+  std:{verb:'（无单列条目）',ref:'2.2.1 与测量实验的内容',text:'课标无单列条目，属 2.2.1 和测量类实验中的内容。'},
+  core:`测量值和真实值之间的差别叫误差。误差不能消除，只能减小：<b>多次测量取平均值</b>、选用更精密的测量工具、改进测量方法。错误则是不遵守仪器的使用规则、读数时粗心造成的，是可以避免的。取平均值时，先去掉明显错误的数据，结果保留到与原数据相同的位数。`,
+  starWhy:'近 5 年已核对的河南卷未单独考；测密度、测电阻等实验的「误差分析」用到这个概念，评 ★2。',
+  types:'实验探究（嵌入）',pts:'—',
+  ex:{q:'四次测量一本书的宽度：12.34 cm、12.36 cm、12.63 cm、12.35 cm。',
+   steps:['12.63 cm 与其他三次差得多，是错误数据，去掉。','平均值：(12.34 + 12.36 + 12.35) cm ÷ 3 = 12.35 cm。']},
+  pitfalls:['误差不是错误：误差不可避免，错误可以避免。','平均值保留的位数和原测量数据一样，不能多写。']},
+
+ {id:'k1-3',name:'参照物与运动的相对性',star:4,diff:'易',
+  std:{verb:'知道',ref:'2.1.1',text:'2.1.1「知道机械运动，举例说明机械运动的相对性。」'},
+  core:`物体位置随时间的变化叫机械运动。判断一个物体是运动还是静止，先要选一个物体作为标准，这个物体叫参照物。被研究的物体相对于参照物的位置变了，它就是运动的；没变，就是静止的。选的参照物不同，结论可能不同，这就是运动和静止的<b>相对性</b>。例如坐在行驶的车里，以车为参照物你是静止的，以路边的树为参照物你是运动的。`,
+  starWhy:'近 5 年有 3 年考到（2022、2024 年选项，2025 年填空），多在选择、填空中，评 ★4。',
+  types:'填空、选择（选项）',pts:'填空每空 1 分；选择题中的一个选项',
+  ex:{q:'飞船与空间站对接后一起绕地球飞行。',
+   steps:['以空间站为参照物：飞船的位置不变，是静止的。','以地球为参照物：飞船的位置在变，是运动的。','所以说一个物体运动还是静止，一定要说清「相对于谁」。']},
+  pitfalls:['不能选被研究的物体自己做参照物。','题目没说参照物时，通常以地面为参照物。','「相对静止」要求两个物体速度大小和方向都相同。']},
+
+ {id:'k1-4',name:'速度及其计算',star:5,diff:'中',
+  std:{verb:'能用',ref:'2.2.2',text:'2.2.2「能用速度描述物体运动的快慢，并能进行简单计算。会测量物体运动的速度。」'},
+  core:`速度表示物体运动的快慢，等于路程与时间之比：${M(`${V} = ${fr(s,t)}`)}。单位是 m/s 或 km/h，${M('1 m/s = 3.6 km/h')}。物体沿直线且速度不变的运动叫匀速直线运动。生活中的运动多是变速的，用<b>平均速度</b>描述某段路程或某段时间内的快慢：平均速度 = 总路程 ÷ 总时间（中间停下的时间也要算进总时间）。计算时先统一单位，再代入公式，写出变形 ${M(`${s} = ${V}${t}`)} 或 ${M(`${t} = ${fr(s,V)}`)}。`,
+  starWhy:'近 5 年每年都考，其中 4 年（2023–2026）出现在综合应用题里，评 ★5。',
+  types:'综合应用（第一问）、选择',pts:'综合应用题中的一问（分值未逐问取得）',
+  ex:{q:'某机器人沿直线跑步，先用 0.5 h 跑了 4 km，休息 0.1 h 后又用 0.4 h 跑了 3.2 km。',
+   steps:['总路程：4 km + 3.2 km = 7.2 km。','总时间：0.5 h + 0.1 h + 0.4 h = 1 h（休息的时间也算）。',`平均速度：${M(`${V} = ${fr('7.2 km','1 h')} = 7.2 km/h = 2 m/s`)}。`]},
+  pitfalls:['单位不统一就代入：km 和 s 混在一起算出来的数没有意义。','平均速度不是速度的平均值，要用总路程除以总时间。','km/h 换成 m/s 要除以 3.6，不是乘。']},
+
+ {id:'k1-5',name:'运动的图像（s–t、v–t）',star:3,diff:'中',
+  std:{verb:'能用',ref:'2.2.2 的应用',text:'课标无单列条目，属 2.2.2「能用速度描述物体运动的快慢」的应用。'},
+  core:`路程—时间（s–t）图像中，过原点的倾斜直线表示匀速直线运动，<b>直线越陡，速度越大</b>；平行于时间轴的直线表示物体静止。速度—时间（v–t）图像中，平行于时间轴的直线表示匀速直线运动。读图时：先看清两条坐标轴各是什么量、什么单位；再在图线上找一个点，读出同一时刻的路程和时间，代入 ${M(`${V} = ${fr(s,t)}`)}。${FIG('st')}`,
+  starWhy:'2022 年第 8 题以两个机器人的 s–t 图像出题，中频，评 ★3。',
+  types:'选择',pts:'选择题 2 分',
+  ex:{q:'甲、乙同时同地出发做匀速直线运动，s–t 图像上甲经过 (4 s, 10 m)，乙经过 (5 s, 10 m)。',
+   steps:[`甲：${M('10 m ÷ 4 s = 2.5 m/s')}；乙：${M('10 m ÷ 5 s = 2 m/s')}。`,'都跑 10 m，甲比乙少用 1 s。','甲的图线比乙陡，也能看出甲快。']},
+  pitfalls:['先看纵轴是 s 还是 v：同样一条水平线，在 s–t 图像中表示静止，在 v–t 图像中表示匀速。','读数要读同一个点的横、纵坐标。']},
+
+ {id:'k1-6',name:'测量物体运动的速度',star:3,diff:'中',
+  std:{verb:'会',ref:'2.2.2；必做实验 4.1.5',text:'2.2.2「……会测量物体运动的速度。」4.1.5「测量物体运动的速度。」'},
+  core:`原理是 ${M(`${V} = ${fr(s,t)}`)}：用刻度尺测路程，用停表测时间。课本常用小车沿斜面下滑：斜面的坡度要<b>小一些</b>，小车运动得慢，时间长，便于测量；在终点放金属片，听到撞击声就停止计时。小车通过全程的平均速度比通过上半段的大，说明小车下滑时越来越快。`,
+  starWhy:'必做测量实验；近 5 年已核对的河南笔试未考这个实验，按「课标有要求、考得少」评 ★3。',
+  types:'实验探究（河南近 5 年未考）',pts:'—',
+  ex:{q:'小车从斜面顶端由静止下滑，全程 1.2 m 用时 4 s，上半程用时 2.5 s。',
+   steps:[`全程平均速度：${M('1.2 m ÷ 4 s = 0.3 m/s')}。`,`上半程：${M('0.6 m ÷ 2.5 s = 0.24 m/s')}。`,'下半程：0.6 m ÷ (4 s − 2.5 s) = 0.4 m/s，比上半程大：小车越来越快。']},
+  pitfalls:['路程要量小车同一个位置（如车头到车头）。','小车过了终点才停表，测得的时间偏大，速度偏小。','下半程的时间要用全程时间减上半程时间，不能让小车从中点由静止出发去测。']}
+ ],
+ formulas:[
+  {cat:'运动',name:'速度',expr:`${V} = ${fr(s,t)}`,sym:`${V}：速度，m/s；${s}：路程，m；${t}：时间，s`,mean:'单位时间内通过的路程。',cond:'匀速直线运动；变速运动时求的是平均速度',var:`${s} = ${V}${t}；${t} = ${s} / ${V}`,unit:'1 m/s = 3.6 km/h；1 km = 1000 m；1 h = 3600 s',err:'单位不统一就代入'},
+  {cat:'运动',name:'平均速度',expr:`${v('v','平均')} = ${fr(v('s','总'),v('t','总'))}`,sym:'总路程、总时间（包括中间停留的时间）',mean:'某段路程或某段时间内运动的平均快慢。',cond:'变速运动',var:'—',unit:'—',err:'用速度的平均值代替平均速度'},
+  {cat:'测量',name:'长度单位',plain:true,expr:'1 m = 10 dm = 100 cm = 1000 mm',sym:'1 mm = 1000 μm；1 μm = 1000 nm',mean:'换算时先找两个单位相差几级。',cond:'—',var:'—',unit:'—',err:'—'}
+ ],
+ experiments:[
+  {id:'e1-1',title:'用刻度尺测量长度，用表测量时间',tag:'测量类必做实验 4.1.4',
+   std:'4.1.4「用刻度尺测量长度，用表测量时间。」2.2.1「会选用适当的工具测量长度和时间……」',
+   principle:'用测量工具直接读数；多次测量取平均值减小误差。',
+   gear:'刻度尺、停表（秒表）、被测物体。',
+   steps:['观察刻度尺的零刻度线、量程和分度值。','尺要放正，刻度线紧贴被测物体，视线与尺面垂直。','读数估读到分度值的下一位，记录数值和单位。','停表先读分，再读秒。'],
+   control:'—',
+   asks:'读刻度尺、停表；判断估读是否正确；选择合适的刻度尺；估测常见物体的长度和时间。',
+   loss:'不估读；漏写单位；左端没对零刻度线时没有相减；停表的秒针读错半圈。',
+   written:'2025 年第 10 题有一个选项考估测长度。',
+   op:'2026 年操作考试物理考题中没有这一项（据第三方整理的题单）。'},
+  {id:'e1-2',title:'测量物体运动的速度',tag:'测量类必做实验 4.1.5',fig:'st',
+   std:'4.1.5「测量物体运动的速度。」2.2.2「……会测量物体运动的速度。」',
+   principle:`${M(`${V} = ${fr(s,t)}`)}`,
+   gear:'斜面、小车、刻度尺、停表、金属片。',
+   steps:['把斜面调到较小的坡度。','测出小车将要通过的路程。','让小车从顶端由静止滑下，用停表测时间，听到撞击金属片声即停表。','再测上半段的路程和时间，比较上、下两段的平均速度。'],
+   control:'—',
+   asks:'实验原理；斜面坡度为什么要小；金属片的作用；计算平均速度；比较上、下半程；计时早了或晚了对结果的影响。',
+   loss:'路程量错（不是量同一位置）；时间读错；把下半程让小车从中点由静止释放。',
+   written:'近 5 年已核对的河南笔试未见此实验。',
+   op:'2026 年操作考试物理考题中没有这一项（据第三方整理的题单）。'}
+ ],
+ compares:[
+  {title:'误差 ／ 错误',cols:['','误差','错误'],rows:[['产生原因','测量工具、方法、人的估读','不遵守规则、粗心'],['能否避免','不能避免，只能减小','可以避免'],['怎么办','多次测量取平均值、换更精密的工具','改正']]},
+  {title:'s–t 图像 ／ v–t 图像',cols:['','s–t 图像','v–t 图像'],rows:[['水平直线','静止','匀速直线运动'],['过原点的倾斜直线','匀速直线运动（越陡越快）','速度均匀变大（初中不要求）'],['读什么','同一点的 s 和 t，求速度','直接读速度']]},
+  {title:'平均速度 ／ 速度的平均值',cols:['','平均速度','速度的平均值'],rows:[['算法','总路程 ÷ 总时间','几个速度相加再平均'],['对不对','描述变速运动用这个','一般不等于平均速度，不能用']]}
+ ],
+ pending:[
+  '新版课本正文未取得：各知识点归到哪一节、第 4 节实验的具体器材（斜面小车或其他）ⓘ。',
+  '2026 年第 6 题题干未取得（章级统计记在本章和第八章），可能涉及参照物或速度。',
+  '2023 年第 20 题只知道考了压强和速度，设问细节未取得。'
+ ],
+ sources:[
+  '课标条目原文：2.1.1、2.2.1、2.2.2（转录：mm.edrawsoft.cn/template/300860）；必做实验 4.1.4、4.1.5 名称据本项目《第1步_大纲与评级方案》5.1 表',
+  '2022 年第 8、14 题：七七文库 m.77wenku.com/p-216825.html',
+  '2023 年第 20 题：河南省教育考试院试题评价 web.chinamcloud.com/yszh32/APP/414xw/62698108.shtml',
+  '2024 年第 13、20 题：全品《河南省 2024 年初中学业水平考试物理试题》解析 ebook.canpoint.net',
+  '2025 年第 2、10、20 题：21 世纪教育网《河南省 2025 年中考物理真题》zy.21cnjy.com/23311309；试题评析 zizzs.com/gk/zhongkao/202474.html',
+  '2026 年第 20 题：21 世纪教育网扫描版答案 zy.21cnjy.com/26016752',
+  '高中教材：人教版 2019 必修第一册目录'
+ ],
+ blocks:{
+  'k1-3':[{t:'life',icon:'train',title:'坐在高铁上，为什么觉得窗外的树在往后跑？',rows:[
+    ['现象','高铁开动后，看窗外，树和电线杆一棵棵往后退。'],
+    ['谁在变','树相对于高铁的位置。'],
+    ['怎么变','你不知不觉以车厢（或自己）为参照物。以车厢为参照物，树的位置不断向后变，所以树是「运动」的；以地面为参照物，树是静止的。'],
+    ['对应规律','运动和静止是相对的，取决于选哪个物体作参照物。']]}],
+  'k1-4':[{t:'trap',wrong:'前一半路程速度 4 m/s，后一半路程速度 6 m/s，全程平均速度是 (4 + 6) ÷ 2 = 5 m/s。',
+    why:'平均速度是总路程除以总时间。前一半路程速度慢，用的时间更长，慢的那段「占的时间多」，所以平均速度比 5 m/s 小。设全程 24 m：前 12 m 用 3 s，后 12 m 用 2 s，平均速度 = 24 m ÷ 5 s = 4.8 m/s。',
+    right:'平均速度 = 总路程 ÷ 总时间，一般不等于几个速度的平均值。'}]
+ }
+};
+Object.assign(window.EXAM,{
+ 'k1-1':{tier:'中频',count:'1/5 + ?',hits:[['2025','10','选择','选项：用手的宽度估测杯子的高度']],none:'2022–2024 年未考',unk:'2026 年第 6 题题干未取得'},
+ 'k1-2':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未单独考',unk:'2026 年第 6 题题干未取得'},
+ 'k1-3':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2022','14','双选','选项：嫦娥五号、天问一号相对太阳都在运动'],
+   ['2024','13','双选','选项：飞船与空间站对接后，相对空间站是静止的'],
+   ['2025','2','填空','选择参照物判断运动和静止']],none:'2023 年未考',unk:'2026 年第 6 题题干未取得'},
+ 'k1-4':{tier:'必考',count:'5/5',hits:[
+   ['2022','8','选择','由图像求两个机器人的速度、比较所用时间'],
+   ['2023','20','综合应用','无人机：速度（设问细节未取得）'],
+   ['2024','20','综合应用','蜜蜂往返 15 次，由总路程和速度求一天的飞行时间'],
+   ['2025','20','综合应用','机器人 2.5 h 跑 18 km，求平均速度'],
+   ['2026','20','综合应用','由速度和时间求拖拉机前进的距离，再求功']],none:'',unk:''},
+ 'k1-5':{tier:'中频',count:'1/5 + ?',hits:[['2022','8','选择','两个机器人的路程—时间图像']],none:'2023–2025 年未考',unk:'2026 年第 6 题题干未取得'},
+ 'k1-6':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年实验题中没有这个实验',unk:'2026 年第 6 题题干未取得'}
+});
+window.BRIDGE.push(
+ {id:'b1-1',ch:1,level:'了解',fix:true,
+  junior:'速度只讲大小（快慢）；平均速度 = 总路程 ÷ 总时间。',
+  senior:'速度是有方向的量（矢量），用「位移」（从起点指向终点的有向线段）定义；路程除以时间叫平均速率。',
+  ref:'必修第一册 第一章 第 2、3 节（时间 位移；位置变化快慢的描述——速度）',
+  now:'知道以后会区分「位移」和「路程」。中招计算一律用路程。'},
+ {id:'b1-2',ch:1,level:'了解',fix:false,
+  junior:'只研究匀速直线运动，变速运动只求平均速度。',
+  senior:'引入加速度描述速度变化的快慢，研究速度均匀变化的运动（匀变速直线运动）。',
+  ref:'必修第一册 第一章 第 4 节；第二章 匀变速直线运动的研究',
+  now:'了解即可。'}
+);
+})();
+</script>
+
+<!-- ============ 数据层：第 4 章（正文、考频、高中衔接） ============ -->
+<script>
+/* ============ 第四章 光现象（八上）：正文、考频、高中衔接 ============ */
+(function(){
+window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===4)c.ready=true;}));
+window.CH4={
+ no:4,name:'光现象',book:'八年级上册',
+ law:`${v('r')} = ${v('i')}<span class="law2">反射角等于入射角</span>`,
+ lawSVG:'反射角 = 入射角',
+ lawTxt:'反射角 = 入射角',
+ heroFig:'reflect',heroCap:'左：光的反射；右：平面镜成像（示意图）。',
+ intro:'光在同种均匀介质中沿直线传播；遇到物体表面会反射，从一种介质斜射入另一种介质会折射；白光还能分解成各种色光。河南卷的光学题以作图题和实验题为主：平面镜成像、反射光路、折射光路，几乎每年至少出现一处。',
+ expNote:'',
+ formulaNote:'本章没有计算公式，下面是三条要背熟的规律。',
+ bridgeNote:'依据：人教版高中物理（2019 版）选择性必修第一册（超出必修范围）ⓘ。',
+ sections:[
+  {no:1,name:'光的直线传播',cards:['k4-1']},
+  {no:2,name:'光的反射',cards:['k4-2','k4-3']},
+  {no:3,name:'平面镜成像',cards:['k4-4']},
+  {no:4,name:'光的折射',cards:['k4-5']},
+  {no:5,name:'光的色散',cards:['k4-6']}
+ ],
+ secNote:'知识点归到哪一节，是按课标和教材通行内容排的；新版课本正文还没拿到，以课本为准 ⓘ。',
+ scores:[
+  ['2022','第 1 题（填空）：光的色散；第 15 题（作图）：平面镜成像和反射光路','1 + 2 分'],
+  ['2023','第 4 题（填空）：蜻蜓与水中倒影的距离（平面镜成像）','1 分'],
+  ['2024','第 15 题（作图）：光从水射入空气的折射；第 17 题（实验探究）：探究光的反射规律','2 + 4 = 6 分'],
+  ['2025','第 17 题（实验探究）：探究平面镜成像的特点','4 分'],
+  ['2026','第 12–16 题题干缺失；第 15、16 题可能是光学作图','—']
+ ],
+ scoreNote:'填空每空 1 分，作图每题 2 分；2022 年第 1 题另一空属第二十章。2026 年作图题题干缺失，本章 2026 年记「?」。',
+ cards:[
+ {id:'k4-1',name:'光的直线传播与光速',star:2,diff:'易',
+  std:{verb:'（无单列条目）',ref:'—',text:'两份课标转录（2.3 声和光）中都没有单列「光的直线传播」的条目，课本有这一节 ⓘ。'},
+  core:`能够发光的物体叫光源，如太阳、点燃的蜡烛（月亮不是光源，它反射太阳光）。光在<b>同种均匀介质</b>中沿直线传播，可以用带箭头的直线（光线）表示。影子、日食和月食、小孔成像都能用它解释；小孔成的是<b>倒立的实像</b>，像的形状与孔的形状无关。光在真空中的速度约为 ${M('3×10⁸ m/s')}，在水、玻璃中更慢。`,
+  starWhy:'近 5 年已核对的河南卷未考；它是后面反射、折射作图的基础，评 ★2。',
+  types:'选择（现象分类）',pts:'—',
+  ex:{q:'树荫下的地面上有许多圆形光斑，而树叶间的缝隙形状各不相同。',
+   steps:['光斑是太阳通过树叶缝隙成的像（小孔成像）。','小孔成像的像的形状由物体（太阳）决定，与孔的形状无关，所以是圆的。']},
+  pitfalls:['「光线」是为了研究方便画的模型，不是真实存在的线。','小孔成像是实像，倒立；像的形状和孔的形状无关。','光在不均匀的介质里（如密度不均匀的空气）会弯曲，不沿直线传播。']},
+
+ {id:'k4-2',name:'光的反射定律',star:3,diff:'中',
+  std:{verb:'探究',ref:'2.3.3；必做实验 4.2.6',text:'2.3.3「探究并了解光的反射定律。通过实验，了解光的折射现象及其特点。」4.2.6「探究光的反射定律。」'},
+  core:`光射到物体表面时，有一部分被反射回来。反射定律：反射光线、入射光线和法线在<b>同一平面内</b>；反射光线、入射光线分别位于法线两侧；<b>反射角等于入射角</b>。入射角是入射光线与<b>法线</b>的夹角，不是与镜面的夹角。在反射现象中，光路是可逆的。作图时：先在入射点画垂直于镜面的法线（虚线），再按「反射角等于入射角」画反射光线，标上箭头。`,
+  starWhy:'近 5 年有 2 年考到（2022 年作图、2024 年实验探究题），中频，评 ★3；平面镜作图也要用到它。',
+  types:'作图、实验探究',pts:'作图 2 分；2024 年实验题 4 分',
+  ex:{q:'一束光与镜面成 30° 角射到平面镜上。',
+   steps:['入射角是与法线的夹角：90° − 30° = 60°。','反射角等于入射角，也是 60°。','反射光线与入射光线的夹角是 60° + 60° = 120°。']},
+  pitfalls:['入射角、反射角是光线与法线的夹角，不是与镜面的夹角。','说结论时是「反射角等于入射角」，不能说成「入射角等于反射角」（先有入射，后有反射）。','法线画虚线；光线画实线并标箭头。']},
+
+ {id:'k4-3',name:'镜面反射与漫反射',star:2,diff:'易',
+  std:{verb:'（无单列条目）',ref:'2.3.3 的内容',text:'课标无单列条目，属 2.3.3「光的反射」的内容。'},
+  core:`光滑表面把平行光沿同一方向反射出去，叫镜面反射；粗糙表面把平行光向各个方向反射，叫漫反射。<b>两种反射都遵守反射定律</b>。我们能从各个方向看到本身不发光的物体（如黑板上的字、电影幕布），是因为发生了漫反射；黑板「反光」看不清字，是那一块发生了镜面反射。`,
+  starWhy:'近 5 年已核对的河南卷未考，评 ★2。',
+  types:'选择（选项）、填空',pts:'—',
+  ex:{q:'下雨后的夜晚，迎着月光走，地上发亮的是水还是地面？',
+   steps:['水面光滑，发生镜面反射，迎着月光走时，反射光正好射入眼睛，水面亮。','地面粗糙，发生漫反射，射入眼睛的光少，地面暗。','所以迎着月光走，应踩暗处。']},
+  pitfalls:['漫反射也遵守光的反射定律。','「从各个方向都能看到」是漫反射。']},
+
+ {id:'k4-4',name:'平面镜成像的特点与作图',star:4,diff:'中',
+  std:{verb:'探究',ref:'2.3.4；必做实验 4.2.7',text:'2.3.4「探究并了解平面镜成像时像与物的关系。知道平面镜成像的特点及应用。」4.2.7「探究平面镜成像的特点。」'},
+  core:`平面镜成像的特点：像与物<b>大小相等</b>；像到镜面的距离<b>等于</b>物到镜面的距离；像与物的连线与镜面<b>垂直</b>；成的是<b>虚像</b>（不能用光屏承接）。简单说，像与物关于镜面对称。像的大小只由物体大小决定，与物体离镜面多远无关。作图有两种方法：① 按对称找像点，像用虚线画；② 先画两条反射光线，把它们反向延长，交点就是像点。看到的「像」，是反射光线反向延长线的交点，所以是虚像。`,
+  starWhy:'近 5 年有 3 年考到（2022 年作图、2023 年填空、2025 年实验探究题），高频，评 ★4。',
+  types:'作图、填空、实验探究',pts:'作图 2 分；填空 1 分；2025 年实验题 4 分',
+  ex:{q:'小鸟在离湖面 6 m 的高处飞，湖水深 2 m。',
+   steps:['平静的湖面相当于平面镜。','像到水面的距离等于小鸟到水面的距离：6 m（与湖水深度无关）。','小鸟与它的像相距 6 m + 6 m = 12 m。']},
+  pitfalls:['像到镜面的距离等于物到镜面的距离，和水有多深没关系。','人走近平面镜，像的大小不变，只是看起来变大（视角变大）。','像要画成虚线；连线垂直于镜面，标出垂直符号。']},
+
+ {id:'k4-5',name:'光的折射规律与作图',star:3,diff:'中',
+  std:{verb:'了解',ref:'2.3.3',text:'2.3.3「……通过实验，了解光的折射现象及其特点。」'},
+  core:`光从一种介质斜射入另一种介质时，传播方向一般会发生改变，这叫光的折射。光从空气斜射入水或玻璃中时，折射光线<b>向法线偏折</b>，折射角小于入射角；入射角增大，折射角也增大；光垂直射入时，传播方向不变。光从水斜射入空气中，正好反过来：折射角大于入射角。在折射现象中光路也是可逆的。池水看起来比实际浅、插入水中的筷子看起来向上弯，都是折射造成的。作图口诀：空气中的角总是大的那个 <span class="mnem">记忆辅助 ⓘ</span>。`,
+  starWhy:'2024 年第 15 题考折射作图，中频，评 ★3。',
+  types:'作图、选择（现象分类）',pts:'作图 2 分',
+  ex:{q:'从水中射向空气的两束光，入射角分别为 30° 和 20°。',
+   steps:['光从水斜射入空气，折射角大于入射角。','入射角越小，折射角也越小：入射角 20° 的那束光，折射角比入射角 30° 那束的折射角小。','作图时，入射角小的那束，折射光线更靠近法线。']},
+  pitfalls:['判断偏折方向先看光从哪种介质射到哪种介质。','从岸上看水里的鱼，看到的是变浅的虚像；要叉到鱼，应往看到的位置下方叉。','垂直入射时不偏折，但仍有折射现象（速度改变）。']},
+
+ {id:'k4-6',name:'光的色散与物体的颜色',star:3,diff:'易',
+  std:{verb:'了解',ref:'2.3.6',text:'2.3.6「通过实验，了解白光的组成和不同色光混合的现象。」'},
+  core:`太阳光通过三棱镜后，分解成红、橙、黄、绿、蓝、靛、紫等色光，这叫光的色散，说明白光是由各种色光混合而成的。红、绿、蓝叫色光的三原色，按不同比例混合能得到各种色光。透明物体的颜色由它<b>透过</b>的色光决定；不透明物体的颜色由它<b>反射</b>的色光决定。白色物体反射所有色光，黑色物体吸收所有色光。红外线和紫外线是人眼看不见的光 ⓘ。`,
+  starWhy:'2022 年第 1 题考过色散（填空），中频，评 ★3。',
+  types:'填空',pts:'填空每空 1 分',
+  ex:{q:'在只有红光照射的暗室里，看白衬衫、绿裤子。',
+   steps:['白衬衫反射所有色光，在红光下反射红光，看起来是红色。','绿裤子只反射绿光，红光被吸收，没有光反射到眼睛，看起来是黑色。']},
+  pitfalls:['色光的三原色是红、绿、蓝，不是美术里颜料的「红、黄、蓝」。','不透明物体反射与它颜色相同的色光，其余的被吸收。']}
+ ],
+ formulas:[
+  {cat:'反射',name:'光的反射定律',plain:true,expr:'三线共面，两线分居，两角相等',sym:'入射角 i、反射角 r：光线与法线的夹角',mean:'反射光线、入射光线和法线在同一平面内；反射光线、入射光线分居法线两侧；反射角等于入射角。',cond:'镜面反射、漫反射都适用',var:'—',unit:'—',err:'把光线与镜面的夹角当成入射角',mnem:'三线共面、两线分居、两角相等'},
+  {cat:'反射',name:'平面镜成像的特点',plain:true,expr:'等大、等距、垂直、虚像',sym:'像距：像到镜面的距离；物距：物到镜面的距离',mean:'像与物关于镜面对称。',cond:'平面镜（包括平静的水面）',var:'—',unit:'—',err:'以为离镜子近像就大'},
+  {cat:'折射',name:'光的折射特点',plain:true,expr:'空气中的角大',sym:'入射角、折射角：光线与法线的夹角',mean:'光从空气斜射入水或玻璃，折射角小于入射角；反过来，折射角大于入射角；垂直射入时方向不变。',cond:'光斜射到两种介质的分界面',var:'—',unit:'—',err:'偏折方向判断反了',mnem:'空气中的角总是大的那个'}
+ ],
+ experiments:[
+  {id:'e4-1',title:'探究光的反射定律',tag:'探究类必做实验 4.2.6',fig:'reflect',
+   std:'4.2.6「探究光的反射定律。」例：用激光笔、平面镜、光屏及量角器等探究光的反射定律（课标转录）。',
+   principle:'改变入射角，测量对应的反射角；把显示反射光的那半块纸板向后折，看能不能看到反射光。',
+   gear:'激光笔、平面镜、可以绕中线折转的纸板（光屏）、量角器、笔。',
+   steps:['平面镜平放，纸板竖直立在镜面上，中线与镜面垂直。','让光贴着纸板射到入射点，在纸板上描出入射光和反射光的路径。','改变入射角，多做几次，用量角器量出每次的入射角和反射角。','把反射光那半块纸板向后折，观察还能不能看到反射光。','让光逆着反射光的方向射入，看光是否沿原入射光方向射出。'],
+   control:'—',
+   asks:'纸板为什么要竖直立在镜面上；怎样记录每次的光路；为什么要多次改变入射角；纸板向后折说明什么；光路可逆怎样验证。',
+   loss:'测量的是光线与镜面的夹角；只做一次就得结论；结论写成「入射角等于反射角」。',
+   written:'2024 年第 17 题（4 分）。',
+   op:'2026 年操作考试物理考题中没有这一项（据第三方整理的题单）。'},
+  {id:'e4-2',title:'探究平面镜成像的特点',tag:'探究类必做实验 4.2.7',fig:'reflect',
+   std:'4.2.7「探究平面镜成像的特点。」2.3.4「探究并了解平面镜成像时像与物的关系……」',
+   principle:'用薄玻璃板代替平面镜，既能看到像，又能看到玻璃板后面的蜡烛，便于确定像的位置；用两支相同的蜡烛比较像与物的大小（等效替代）。',
+   gear:'薄玻璃板、两支完全相同的蜡烛、刻度尺、白纸、光屏、火柴。',
+   steps:['在较暗的环境中进行，玻璃板竖直立在白纸上。','点燃蜡烛 A 放在玻璃板前，拿未点燃的蜡烛 B 在玻璃板后移动，直到从前面看 B 与 A 的像完全重合。','记下 A、B 的位置，量出它们到玻璃板的距离。','把光屏放在像的位置，从玻璃板后面直接看光屏上有没有像。','改变 A 的位置，多做几次。'],
+   control:'—',
+   asks:'为什么用玻璃板、为什么要薄；为什么在较暗的环境中做；两支蜡烛为什么要相同；眼睛在玻璃板哪一侧观察；光屏上没有像说明什么；玻璃板没竖直会怎样。',
+   loss:'在玻璃板后面观察光屏时又透过玻璃板去看；玻璃板太厚出现两个像；玻璃板不竖直，B 怎么移也不能与像重合。',
+   written:'2025 年第 17 题（4 分）。',
+   op:'2026 年操作考试物理考题中没有这一项（据第三方整理的题单）。'}
+ ],
+ compares:[
+  {title:'光的直线传播 ／ 反射 ／ 折射：常见现象',cols:['','光的直线传播','光的反射','光的折射'],rows:[
+   ['现象','影子、日食月食、小孔成像、激光准直','倒影、平面镜成像、看到不发光的物体','池水变浅、筷子「折断」、海市蜃楼、彩虹'],
+   ['判断方法','在同一种均匀介质中','光回到原来的介质中','光进入另一种介质（或不均匀介质）']]},
+  {title:'实像 ／ 虚像',cols:['','实像','虚像'],rows:[['怎么形成','实际光线会聚而成','光线反向延长线的交点'],['能否用光屏承接','能','不能'],['例子','小孔成像','平面镜成像、看水中的鱼']]},
+  {title:'镜面反射 ／ 漫反射',cols:['','镜面反射','漫反射'],rows:[['反射面','光滑','粗糙'],['平行光反射后','仍平行','射向各个方向'],['遵守反射定律吗','遵守','遵守']]}
+ ],
+ pending:[
+  '新版课本正文未取得：各知识点归到哪一节；「红外线、紫外线」是否在第 5 节 ⓘ。',
+  '课标「光的直线传播」是否有单列条目：两份转录都没有，待对照课标原文 ⓘ。',
+  '2026 年第 12–16 题题干缺失，本章 2026 年记「?」。'
+ ],
+ sources:[
+  '课标条目原文：2.3.3、2.3.4、2.3.6、4.2.6、4.2.7（转录：mm.edrawsoft.cn/template/300860、mm.edrawsoft.cn/template/402803）',
+  '2022 年第 1、15 题：七七文库 m.77wenku.com/p-216825.html',
+  '2023 年第 4 题：教育宝《2023 年河南中考物理真题及答案》jiaoyubao.cn/baike/6865.html',
+  '2024 年第 15、17 题：全品《河南省 2024 年初中学业水平考试物理试题》解析 ebook.canpoint.net',
+  '2025 年第 17 题：21 世纪教育网《河南省 2025 年中考物理真题》zy.21cnjy.com/23311309'
+ ],
+ blocks:{
+  'k4-4':[{t:'trap',wrong:'人走近平面镜时，镜中的像变大了。',
+    why:'像的大小只由物体本身的大小决定，人不变，像就不变。走近时觉得像变大，是因为像离眼睛近了，看它的视角变大，就像远处的人看起来小一样。',
+    right:'平面镜成像，像与物大小相等，与物体到镜面的距离无关。'}],
+  'k4-5':[{t:'life',icon:'eye',title:'游泳池的水为什么看起来比实际浅？',rows:[
+    ['现象','站在池边看，池底好像很浅，下水才发现深得多。'],
+    ['谁在变','池底反射的光从水中射入空气时的传播方向。'],
+    ['怎么变','光从水斜射入空气，折射光线偏离法线；人眼逆着折射光线看去，看到的是池底偏高的虚像，所以觉得池水浅。'],
+    ['对应规律','光的折射：光从水斜射入空气时，折射角大于入射角。']]}]
+ }
+};
+Object.assign(window.EXAM,{
+ 'k4-1':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k4-2':{tier:'中频',count:'2/5 + ?',hits:[
+   ['2022','15','作图','画出看到 A 点的反射光路'],
+   ['2024','17','实验探究，4 分','描光路、量反射角、纸板向后折说明三线共面、设计验证方法']],none:'2023、2025 年未考',unk:'2026 年第 15、16 题题干未取得'},
+ 'k4-3':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k4-4':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2022','15','作图','画出头饰弧线在平面镜中的像'],
+   ['2023','4','填空','蜻蜓距水面 0.8 m，求它与倒影的距离'],
+   ['2025','17','实验探究，4 分','较暗环境、在玻璃板前观察、像与物的大小关系等']],none:'2024 年未考',unk:'2026 年第 15、16 题题干未取得'},
+ 'k4-5':{tier:'中频',count:'1/5 + ?',hits:[['2024','15','作图','光从水射入空气：画另一束光的折射光线并标出折射角']],none:'2022、2023、2025 年未考',unk:'2026 年第 15、16 题题干未取得'},
+ 'k4-6':{tier:'中频',count:'1/5 + ?',hits:[['2022','1','填空','牛顿的色散实验：白光由多种色光组成']],none:'2023–2025 年未考',unk:'2026 年第 12–16 题题干未取得'}
+});
+window.BRIDGE.push(
+ {id:'b4-1',ch:4,level:'了解',fix:false,
+  junior:'光从空气斜射入水中，折射角小于入射角，只讲偏折方向。',
+  senior:'用折射率定量描述：入射角的正弦与折射角的正弦之比是定值；还会学到光从水射向空气时的全反射（光纤通信的原理）。',
+  ref:'选择性必修第一册 第四章 光（超出必修）ⓘ',
+  now:'了解即可。中招只考偏折方向和作图。'},
+ {id:'b4-2',ch:4,level:'了解',fix:false,
+  junior:'用「光线」研究光的传播，把光当成沿直线走的线。',
+  senior:'光也是一种波，会发生干涉、衍射；「光线」只是光的波长很小时的近似。',
+  ref:'选择性必修第一册 第四章 光（超出必修）ⓘ',
+  now:'了解即可。'}
+);
+})();
+</script>
+
+<!-- ============ 数据层：第 5 章（正文、考频、高中衔接） ============ -->
+<script>
+/* ============ 第五章 透镜及其应用（八上）：正文、考频、高中衔接 ============ */
+(function(){
+const u=v('u'), vv=v('v'), f=v('f');
+window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===5)c.ready=true;}));
+window.CH5={
+ no:5,name:'透镜及其应用',book:'八年级上册',
+ law:`${u} &gt; 2${f}<span class="law2">成倒立、缩小的实像</span>`,
+ lawSVG:'<tspan font-style="italic">u</tspan> 与 <tspan font-style="italic">f</tspan> 比大小',
+ lawTxt:'<i>u</i> 与 <i>f</i> 比大小',
+ heroFig:'lens',heroCap:'物距大于二倍焦距时的成像光路（示意图）。',
+ intro:'这一章的核心是一张表：物体离凸透镜多远（物距 u 和焦距 f 比大小），就成什么样的像。照相机、投影仪、放大镜、眼睛、望远镜，都是这张表的应用。河南卷近 5 年每年都考：实验探究题 2 年（2023、2026），其余年份在填空或选择里。',
+ expNote:'',
+ formulaNote:'u：物距（物体到透镜光心的距离）；v：像距；f：焦距。',
+ bridgeNote:'依据：人教版高中物理（2019 版）选择性必修第一册（超出必修范围）ⓘ。',
+ sections:[
+  {no:1,name:'透镜',cards:['k5-1']},
+  {no:2,name:'生活中的透镜',cards:['k5-2']},
+  {no:3,name:'凸透镜成像的规律',cards:['k5-3','k5-4']},
+  {no:4,name:'眼睛和眼镜',cards:['k5-5']},
+  {no:5,name:'跨学科实践：制作望远镜',cards:['k5-6']}
+ ],
+ secNote:'知识点归到哪一节，是按课标和教材通行内容排的；新版课本正文还没拿到，以课本为准 ⓘ。新版删去了旧版的「显微镜和望远镜」，改为跨学科实践「制作望远镜」。',
+ scores:[
+  ['2022','第 9 题（选择）：用凸透镜盒盖观察标本，要得到正立放大的像','2 分'],
+  ['2023','第 17 题（实验探究）：探究凸透镜成像的规律','整题 4 分（估计，2023 年分值未取得）'],
+  ['2024','第 9 题（选择）：水透镜模拟近视眼','2 分'],
+  ['2025','第 5 题（填空）：水凸透镜成像，蜡烛移动后怎样再次成清晰的像','2 空'],
+  ['2026','第 17 题（实验探究）：探究凸透镜成像的规律','4 分']
+ ],
+ scoreNote:'近 5 年每年都考，分值在 2–4 分之间。',
+ cards:[
+ {id:'k5-1',name:'透镜与三条特殊光线',star:2,diff:'中',
+  std:{verb:'了解',ref:'2.3.5',text:'2.3.5「了解凸透镜对光的会聚作用和凹透镜对光的发散作用。探究并了解凸透镜成像的规律。了解凸透镜成像规律的应用。」'},
+  core:`中间厚、边缘薄的叫凸透镜，对光有<b>会聚</b>作用；中间薄、边缘厚的叫凹透镜，对光有<b>发散</b>作用。平行于主光轴的光经过凸透镜后会聚于一点，叫焦点（F）；焦点到光心的距离叫焦距（f）。凸透镜的三条特殊光线：① 平行于主光轴的光线，折射后经过焦点；② 经过光心的光线，传播方向不变；③ 经过焦点的光线，折射后平行于主光轴。凹透镜：平行于主光轴的光线，折射后的反向延长线经过焦点。${FIG('lens')}`,
+  starWhy:'近 5 年已核对的河南卷未考透镜作图；它是成像规律的基础，评 ★2。',
+  types:'作图、填空',pts:'—',
+  ex:{q:'把凸透镜正对太阳光，在下面放一张白纸，上下移动，纸上出现最小、最亮的光斑时，光斑到透镜中心 10 cm。',
+   steps:['太阳光可看作平行于主光轴的光，会聚在焦点上。','所以这个凸透镜的焦距 f = 10 cm。']},
+  pitfalls:['「会聚」是指光线比原来更靠拢，不一定会聚到一点。','测焦距要让透镜正对太阳光，找最小、最亮的光斑。']},
+
+ {id:'k5-2',name:'生活中的透镜：照相机、投影仪、放大镜',star:3,diff:'易',
+  std:{verb:'了解',ref:'2.3.5',text:'2.3.5「……了解凸透镜成像规律的应用。」'},
+  core:`照相机：物距大于二倍焦距，成<b>倒立、缩小</b>的实像；投影仪：物距在一倍焦距和二倍焦距之间，成<b>倒立、放大</b>的实像（所以投影片要倒着放）；放大镜：物距小于一倍焦距，成<b>正立、放大</b>的虚像，像和物在透镜同侧。手机拍照、监控摄像头的原理和照相机相同。`,
+  starWhy:'2022 年第 9 题考放大镜的使用条件，中频，评 ★3。',
+  types:'选择、填空',pts:'选择题 2 分',
+  ex:{q:'用焦距为 10 cm 的凸透镜当放大镜看标本。',
+   steps:['放大镜要求物距小于焦距。','所以标本到透镜的距离要小于 10 cm，例如 6 cm。','看到的是正立、放大的虚像。']},
+  pitfalls:['放大镜成的是虚像，不能用光屏承接。','投影仪的像是倒立的，投影片要倒着插，屏幕上才是正的。']},
+
+ {id:'k5-3',name:'凸透镜成像的规律',star:4,diff:'中',
+  std:{verb:'探究',ref:'2.3.5；必做实验 4.2.8',text:'2.3.5「……探究并了解凸透镜成像的规律。……」4.2.8「探究凸透镜成像的规律。」'},
+  core:`成像情况由物距 ${u} 和焦距 ${f} 的关系决定：${M(`${u} &gt; 2${f}`)}，倒立、缩小的实像，${M(`${f} &lt; ${vv} &lt; 2${f}`)}；${M(`${u} = 2${f}`)}，倒立、等大的实像，${M(`${vv} = 2${f}`)}；${M(`${f} &lt; ${u} &lt; 2${f}`)}，倒立、放大的实像，${M(`${vv} &gt; 2${f}`)}；${M(`${u} &lt; ${f}`)}，正立、放大的虚像。两条分界线：<b>一倍焦距分虚实，二倍焦距分大小</b> <span class="mnem">记忆辅助</span>。成实像时，<b>物近像远像变大</b>：物体靠近透镜，像远离透镜，像变大。`,
+  starWhy:'近 5 年有 4 年考到（2022、2023、2025、2026），高频；其中实验探究题 2 年，评 ★4。',
+  types:'选择、填空、实验探究',pts:'选择题 2 分；填空每空 1 分；实验题中的设问',
+  ex:{q:'蜡烛在光屏上成倒立、缩小的清晰的像，此时物距 30 cm、像距 15 cm。',
+   steps:['成缩小的实像：u &gt; 2f，f &lt; v &lt; 2f。','即 30 cm &gt; 2f 且 f &lt; 15 cm &lt; 2f，解得 7.5 cm &lt; f &lt; 15 cm。','蜡烛向透镜移近一些（仍在 2f 外）：像距变大，光屏要远离透镜，像变大。']},
+  pitfalls:['物近像远像变大只适用于成实像；成虚像时（放大镜），物体越靠近焦点像越大。','「像距大于物距」时成放大的像，反过来成缩小的像。','用纸遮住透镜的一部分，像仍完整，只是变暗。']},
+
+ {id:'k5-4',name:'探究凸透镜成像的规律（实验）',star:4,diff:'中',
+  std:{verb:'探究',ref:'必做实验 4.2.8',text:'4.2.8「探究凸透镜成像的规律。」'},
+  core:`实验前把蜡烛、凸透镜、光屏依次放在光具座上，调节三者的中心大致在<b>同一高度</b>，使像成在光屏中央。先测焦距，再从远到近改变物距，移动光屏找到最清晰的像，记录物距、像距和像的性质。蜡烛燃烧变短，像会向上移；光屏上找不到像，可能是物距小于或等于焦距，或者三者中心不在同一高度。`,
+  starWhy:'2023、2026 年实验探究题，2025 年第 5 题也是这个实验的变形（水凸透镜），高频，评 ★4。',
+  types:'实验探究、填空',pts:'2026 年实验题 4 分',
+  ex:{q:'实验中，光屏上有清晰的像，过了一会儿像跑到了光屏上方。',
+   steps:['蜡烛燃烧变短，烛焰向下移。','经过光心的光线不偏折，烛焰下移，像就上移。','调整办法：蜡烛向上调，或透镜向下调，或光屏向上调。']},
+  pitfalls:['三心（烛焰、透镜、光屏中心）同高，是为了让像成在光屏中央。','在光屏上找像要来回移动，找到最清晰的位置再读数。','像不在光屏中央时，调整方向容易反：像偏上，蜡烛往上调。']},
+
+ {id:'k5-5',name:'眼睛和眼镜',star:3,diff:'中',
+  std:{verb:'了解',ref:'2.3.5 的应用',text:'课标无单列条目，属 2.3.5「了解凸透镜成像规律的应用」。'},
+  core:`眼球好像一架照相机：晶状体和角膜共同作用相当于凸透镜，视网膜相当于光屏，成倒立、缩小的实像。睫状体改变晶状体的厚薄，使远近物体都能看清。<b>近视眼</b>：晶状体太厚、折光能力太强（或眼球前后方向太长），远处物体的像成在视网膜<b>前方</b>，用<b>凹透镜</b>矫正。<b>远视眼</b>：晶状体太薄、折光能力太弱，近处物体的像成在视网膜<b>后方</b>，用<b>凸透镜</b>矫正。`,
+  starWhy:'2024 年第 9 题用水透镜模拟近视眼，中频，评 ★3。',
+  types:'选择',pts:'选择题 2 分',
+  ex:{q:'用注射器向水透镜里注水，使它变凸，模拟晶状体变厚。',
+   steps:['水透镜变凸，对光的会聚能力变强，焦距变短。','像成在光屏（视网膜）前面，即光屏的左侧（蜡烛在左）。','这模拟的是近视眼；在水透镜前放一个凹透镜，像又能落在光屏上。']},
+  pitfalls:['近视：像在视网膜前，戴凹透镜；远视：像在视网膜后，戴凸透镜。','「晶状体变厚」→ 会聚能力变强 → 焦距变短。']},
+
+ {id:'k5-6',name:'制作望远镜（跨学科实践）',star:1,diff:'中',
+  std:{verb:'（跨学科实践）',ref:'2.3.5 的应用',text:'课标无单列条目；新版课本把旧版的「显微镜和望远镜」改为跨学科实践「制作望远镜」ⓘ。'},
+  core:`用两个凸透镜可以做一个简单的望远镜：靠近物体的<b>物镜</b>把远处的物体成一个倒立、缩小的实像；靠近眼睛的<b>目镜</b>相当于放大镜，把这个像再放大成虚像。望远镜让我们看清远处物体，主要是增大了看物体的视角。物镜越大，进入的光越多，看到的像越亮。`,
+  starWhy:'新增的跨学科实践，近 5 年没有机会考到；按「新增，2026 年起可考」处理，评 ★1。',
+  types:'—',pts:'—',
+  ex:{q:'用焦距不同的两个凸透镜做望远镜。',
+   steps:['焦距长的做物镜，先成倒立缩小的实像。','焦距短的做目镜，把这个像放在目镜的一倍焦距以内，看到放大的虚像。','看到的像是倒的（这种简单望远镜）。']},
+  pitfalls:['物镜成实像，目镜成虚像。','望远镜看到的物体「变大」，是视角变大，不是物体本身变大。']}
+ ],
+ formulas:[
+  {cat:'成像',name:'实像：u &gt; 2f',expr:`${u} &gt; 2${f}，${f} &lt; ${vv} &lt; 2${f}`,sym:`${u}：物距；${vv}：像距；${f}：焦距`,mean:'倒立、缩小的实像。',cond:'凸透镜',var:'—',unit:'—',err:'—',mnem:'照相机'},
+  {cat:'成像',name:'实像：f &lt; u &lt; 2f',expr:`${f} &lt; ${u} &lt; 2${f}，${vv} &gt; 2${f}`,sym:'同上',mean:'倒立、放大的实像。',cond:'凸透镜',var:'—',unit:'—',err:'—',mnem:'投影仪'},
+  {cat:'成像',name:'虚像：u &lt; f',expr:`${u} &lt; ${f}`,sym:'同上',mean:'正立、放大的虚像，像和物在透镜同侧。',cond:'凸透镜',var:'—',unit:'—',err:'把虚像当成能用光屏承接',mnem:'放大镜'},
+  {cat:'成像',name:'两条分界线',plain:true,expr:'一倍焦距分虚实，二倍焦距分大小',sym:'u = f 时不成像；u = 2f 时成倒立等大的实像',mean:'物距和焦距、二倍焦距比大小，就知道成什么像。',cond:'凸透镜',var:'—',unit:'—',err:'—',mnem:'一倍焦距分虚实，二倍焦距分大小'}
+ ],
+ experiments:[
+  {id:'e5-1',title:'探究凸透镜成像的规律',tag:'探究类必做实验 4.2.8',fig:'lens',
+   std:'4.2.8「探究凸透镜成像的规律。」2.3.5「……探究并了解凸透镜成像的规律。……」',
+   principle:'改变物距，用光屏承接实像，记录物距、像距和像的性质，找出规律。',
+   gear:'光具座、凸透镜（焦距已知或先测）、蜡烛、光屏、火柴。',
+   steps:['测出凸透镜的焦距。','蜡烛、透镜、光屏依次放好，调节三者中心大致在同一高度。','把蜡烛放在 2f 以外，移动光屏找到清晰的像，记录物距、像距和像的性质。','依次把蜡烛放在 2f 处、f 和 2f 之间、f 以内，重复观察。','分析数据，得出规律。'],
+   control:'—',
+   asks:'怎样测焦距；为什么三心同高；由像的性质求焦距范围；移动蜡烛后光屏往哪移；像偏上怎么调；用纸遮住半个透镜像怎样变；蜡烛是否需要点燃。',
+   loss:'只说「像变大」不说清物距怎么变；把成虚像时的变化规律套到实像上；光屏没有来回移动就读数。',
+   written:'2023 年第 17 题；2026 年第 17 题（4 分）；2025 年第 5 题（水凸透镜，填空）。',
+   op:'2026 年实验操作考试主实验「探究凸透镜成缩小实像的规律」（16 分，据第三方整理的题单）。评分细则未取得。'}
+ ],
+ compares:[
+  {title:'照相机 ／ 投影仪 ／ 放大镜',cols:['','照相机','投影仪','放大镜'],rows:[
+   ['物距','u &gt; 2f','f &lt; u &lt; 2f','u &lt; f'],['像的性质','倒立、缩小、实像','倒立、放大、实像','正立、放大、虚像'],['像距','f &lt; v &lt; 2f','v &gt; 2f','像与物同侧']]},
+  {title:'近视眼 ／ 远视眼',cols:['','近视眼','远视眼'],rows:[
+   ['看不清','远处的物体','近处的物体'],['原因','晶状体太厚（折光能力太强）或眼球太长','晶状体太薄（折光能力太弱）或眼球太短'],['像成在','视网膜前方','视网膜后方'],['矫正','凹透镜','凸透镜']]},
+  {title:'凸透镜 ／ 凹透镜',cols:['','凸透镜','凹透镜'],rows:[
+   ['形状','中间厚、边缘薄','中间薄、边缘厚'],['对光的作用','会聚','发散'],['用途','照相机、投影仪、放大镜、远视镜','近视镜']]}
+ ],
+ pending:[
+  '新版课本正文未取得：各知识点归到哪一节；「制作望远镜」的具体要求 ⓘ。',
+  '2023 年第 17 题的具体设问只知道两问（由生活现象猜想、蜡烛是否点燃），其余待核对；2023 年分值未取得。',
+  '2026 年第 17 题只取得分值，设问待核对。'
+ ],
+ sources:[
+  '课标条目原文：2.3.5、4.2.8（转录：mm.edrawsoft.cn/template/300860；必做实验名称据《第1步_大纲与评级方案》5.1 表）',
+  '2022 年第 9 题：七七文库 m.77wenku.com/p-216825.html',
+  '2023 年第 17 题：河南省教育考试院试题评价 web.chinamcloud.com/yszh32/APP/414xw/62698108.shtml',
+  '2024 年第 9 题：全品《河南省 2024 年初中学业水平考试物理试题》解析 ebook.canpoint.net',
+  '2025 年第 5 题：21 世纪教育网《2025 年河南省中考真题物理试题》zy.21cnjy.com/23277070',
+  '2026 年第 17 题分值：本项目《第1步_核对记录》；操作考试题单：搜狐转载 sohu.com/a/1005110377_472787（第三方整理）'
+ ],
+ blocks:{
+  'k5-3':[{t:'trap',wrong:'用纸挡住凸透镜的上半部分，光屏上只剩下半个像。',
+    why:'烛焰上每一点发出的光，会穿过透镜的各个部分，会聚到像上对应的一点。挡住上半部分，下半部分的光仍然能会聚成完整的像，只是参与成像的光少了。',
+    right:'像仍然完整，只是变暗。'}],
+  'k5-2':[{t:'life',icon:'camera',title:'用手机拍远处的楼和近处的花，镜头里发生了什么？',rows:[
+    ['现象','拍远处的楼，画面里楼很小；凑近拍花，花占满了屏幕。'],
+    ['谁在变','物距：楼远，花近。'],
+    ['怎么变','都成倒立、缩小的实像；物体越近，像越大，像距也越大，手机镜头会自动前后微调对焦。'],
+    ['对应规律','照相机原理：u &gt; 2f 成倒立、缩小的实像；成实像时物近像远像变大。']]}]
+ }
+};
+Object.assign(window.EXAM,{
+ 'k5-1':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未考透镜作图',unk:'2026 年第 15、16 题题干未取得'},
+ 'k5-2':{tier:'中频',count:'1/5 + ?',hits:[['2022','9','选择','用凸透镜看标本要得到正立放大的像，物距要小于焦距（放大镜）']],none:'2023–2025 年未单独考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k5-3':{tier:'高频',count:'4/5',hits:[
+   ['2022','9','选择','物距小于焦距成正立放大的虚像'],
+   ['2023','17','实验探究','探究凸透镜成像的规律（设问未完整取得）'],
+   ['2025','5','填空','成倒立、缩小的实像；蜡烛远离后，光屏靠近透镜或改变水透镜的焦距'],
+   ['2026','17','实验探究，4 分','探究凸透镜成像的规律（设问未取得）']],none:'2024 年考的是眼睛（计入第 4 节）',unk:''},
+ 'k5-4':{tier:'高频',count:'3/5',hits:[
+   ['2023','17','实验探究','由生活现象提出猜想；蜡烛是否需要点燃'],
+   ['2025','5','填空','自制水凸透镜做实验：怎样让光屏上再次成清晰的像'],
+   ['2026','17','实验探究，4 分','探究凸透镜成像的规律']],none:'2022、2024 年未考',unk:''},
+ 'k5-5':{tier:'中频',count:'1/5 + ?',hits:[['2024','9','选择','向水透镜注水，像成在光屏左侧，模拟近视眼']],none:'2022、2023、2025 年未考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k5-6':{tier:'低频',count:'0/5',hits:[],none:'新增的跨学科实践，2022–2026 年未考（新增，2026 年起可考）',unk:''}
+});
+window.BRIDGE.push(
+ {id:'b5-1',ch:5,level:'了解',fix:false,
+  junior:'用「物距与焦距比大小」定性判断成什么像。',
+  senior:'高中物理的光学转向光的折射率、全反射和光的波动性；透镜成像的定量公式在高中课本中一般不再展开 ⓘ。',
+  ref:'选择性必修第一册 第四章 光（超出必修）ⓘ',
+  now:'了解即可。中招只考成像规律表和实验。'}
+);
+})();
+</script>
+
+<!-- ============ 数据层：第 6 章（正文、考频、高中衔接） ============ -->
+<script>
+/* ============ 第六章 质量与密度（八上）：正文、考频、高中衔接 ============ */
+(function(){
+const r=v('ρ'), m=v('m'), V=v('V'), rw=v('ρ','水');
+window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===6)c.ready=true;}));
+window.CH6={
+ no:6,name:'质量与密度',book:'八年级上册',
+ law:`${r} = ${fr(m,V)}`,
+ lawSVG:'<tspan font-style="italic">ρ</tspan> = <tspan font-style="italic">m</tspan> / <tspan font-style="italic">V</tspan>',
+ lawTxt:'<i>ρ</i> = <i>m</i> / <i>V</i>',
+ heroFig:'mv',heroCap:'质量—体积图像与量筒读数（示意图）。',
+ intro:'密度是课标里用「理解」要求的三个概念之一。测密度近 5 年每年都以某种形式出现：2022 年选择题（溢水法测金牌）、2023 年实验题（测土豆）、2024 年综合题（测蜂蜜方案）、2025 年电学综合题（测液体密度的装置）、2026 年实验题（测香油）。',
+ expNote:'',
+ formulaNote:'水的密度 1.0×10³ kg/m³ = 1.0 g/cm³，要记住。',
+ bridgeNote:'依据：人教版高中物理（2019 版）必修第一册。',
+ sections:[
+  {no:1,name:'质量',cards:['k6-1','k6-2']},
+  {no:2,name:'密度',cards:['k6-3','k6-4']},
+  {no:3,name:'测量液体和固体的密度',cards:['k6-5','k6-6']},
+  {no:4,name:'密度的应用',cards:['k6-7','k6-8']}
+ ],
+ secNote:'知识点归到哪一节，是按课标和教材通行内容排的；新版课本正文还没拿到，以课本为准 ⓘ。第 3、4 节由旧版「测量物质的密度」「密度与社会生活」改名。',
+ scores:[
+  ['2022','第 11 题（选择）：溢水法测金牌的密度','2 分'],
+  ['2023','第 19 题（实验探究）：测土豆的密度（天平使用、误差分析、用家中物品测）；第 14 题选项：岩石到海面后质量是否变化','整题 8 分（估计）+ 一个选项'],
+  ['2024','第 20 题（综合应用）第 (3) 问：用空瓶、水和天平测蜂蜜密度，推导表达式','一问'],
+  ['2025','第 21 题（综合应用）：电学装置测液体密度','一问（其余属第十七章）'],
+  ['2026','第 19 题（实验探究）：测香油的密度、误差分析','8 分']
+ ],
+ scoreNote:'2023 年各题分值未取得，第 19 题按 2026 年同位置题估计。',
+ cards:[
+ {id:'k6-1',name:'质量是物体的属性',star:3,diff:'易',
+  std:{verb:'知道',ref:'1.2.2',text:'1.2.2「知道质量的含义。会测量固体和液体的质量。」'},
+  core:`物体所含物质的多少叫质量，国际单位是千克（kg），常用单位还有吨（t）、克（g）、毫克（mg）：${M('1 t = 10³ kg，1 kg = 10³ g，1 g = 10³ mg')}。质量是物体本身的一种<b>属性</b>：物体的形状、物态、位置、温度改变时，质量都不变。例如冰熔化成水、宇航员把东西带到太空，质量都不变。`,
+  starWhy:'2023 年第 14 题有一个选项考「岩石带到海面后质量是否变化」，中频，评 ★3。',
+  types:'选择（选项）',pts:'选择题中的一个选项',
+  ex:{q:'下列情况中，物体的质量变不变？① 一块铁压成铁片；② 冰熔化成水；③ 把矿石从月球带回地球；④ 用锉刀锉铁块。',
+   steps:['①②③ 只改变了形状、物态、位置，质量不变。','④ 锉掉了一部分铁，所含物质变少，质量变小。']},
+  pitfalls:['「位置变了重力会变，质量不变」：别把质量和重力混为一谈（重力见第七章）。','只有物质的多少变了，质量才变。']},
+
+ {id:'k6-2',name:'托盘天平的使用',star:4,diff:'中',
+  std:{verb:'会',ref:'1.2.2；必做实验 4.1.1',text:'1.2.2「……会测量固体和液体的质量。」4.1.1「用托盘天平测量物体的质量。」'},
+  core:`使用天平分三步：① <b>放</b>：天平放在水平台上，游码移到标尺左端的零刻度线处；② <b>调</b>：调节平衡螺母，使指针指在分度盘中央（指针偏左，螺母向右调）；③ <b>称</b>：左盘放物体，右盘用镊子加砝码，从大到小，最后移动游码，直到横梁平衡。物体质量 = 砝码总质量 + 游码对应的刻度值（读游码<b>左边缘</b>）。称量过程中不能再调平衡螺母。`,
+  starWhy:'必做测量实验；2023、2026 年测密度的实验题都用到天平，是大题里的支撑知识，评 ★4。',
+  types:'实验探究（嵌入）',pts:'实验题中的一问',
+  ex:{q:'调节天平时，指针偏向分度盘中线的左侧；称量时，右盘有 50 g、20 g、5 g 砝码各一个，游码在 2.4 g 处平衡。',
+   steps:['调节时指针偏左，平衡螺母向右调。','物体质量 = 50 g + 20 g + 5 g + 2.4 g = 77.4 g。']},
+  pitfalls:['调平衡时动平衡螺母；称量时只能加减砝码、移游码。','游码读左边缘对应的刻度。','物体和砝码放反了：物体质量 = 砝码质量 − 游码示数。']},
+
+ {id:'k6-3',name:'密度',star:5,diff:'中',
+  std:{verb:'理解',ref:'1.2.3',text:'1.2.3「通过实验，理解密度。会测量固体和液体的密度。能解释生活中与密度有关的一些物理现象。」'},
+  core:`某种物质组成的物体，质量与体积之比叫这种物质的密度：${M(`${r} = ${fr(m,V)}`)}。同种物质，质量和体积成正比，比值一定；不同物质，比值一般不同。所以密度是<b>物质的一种特性</b>，与物体的质量、体积无关，但与物质的种类、状态和温度有关（如水结成冰，密度变小）。单位：${M('1 g/cm³ = 10³ kg/m³')}；水的密度是 ${M('1.0×10³ kg/m³')}。`,
+  starWhy:'课标原文用「理解」的三处之一；近 5 年每年都考，评 ★5。',
+  types:'选择、实验探究、综合应用',pts:'实验题、综合题中的计算步骤',
+  ex:{q:'一块体积为 20 cm³ 的金属，质量为 54 g。',
+   steps:[`${M(`${r} = ${fr('54 g','20 cm³')} = 2.7 g/cm³ = 2.7×10³ kg/m³`)}，可能是铝。`,'把它切去一半，质量、体积都减半，密度不变，仍是 2.7 g/cm³。']},
+  pitfalls:['不能说「密度与质量成正比、与体积成反比」。','g/cm³ 换成 kg/m³ 要乘 10³，不是除。','同一种物质状态变了，密度可能变（水和冰）。']},
+
+ {id:'k6-4',name:'质量—体积图像',star:2,diff:'中',
+  std:{verb:'理解',ref:'1.2.3 的应用',text:'课标无单列条目，属 1.2.3「理解密度」的应用。'},
+  core:`以体积为横轴、质量为纵轴，同种物质的图像是一条过原点的直线。直线<b>越陡</b>，同样体积下质量越大，<b>密度越大</b>。读图时，在直线上找一个容易读的点，读出同一点的质量和体积，再算密度。${FIG('mv')}`,
+  starWhy:'近 5 年已核对的河南卷未考，评 ★2。',
+  types:'选择、填空',pts:'—',
+  ex:{q:'m–V 图像中，甲的直线经过 (10 cm³, 20 g)，乙的直线经过 (20 cm³, 10 g)。',
+   steps:['甲：20 g ÷ 10 cm³ = 2 g/cm³。','乙：10 g ÷ 20 cm³ = 0.5 g/cm³。','甲的密度是乙的 4 倍；质量相同时，乙的体积是甲的 4 倍。']},
+  pitfalls:['先看横轴、纵轴分别是什么量，别把 m–V 当成 V–m。','读数用同一个点的两个坐标。']},
+
+ {id:'k6-5',name:'用天平和量筒测密度及误差分析',star:4,diff:'难',
+  std:{verb:'会',ref:'1.2.3；必做实验 4.1.2',text:'1.2.3「……会测量固体和液体的密度。……」4.1.2「测量固体和液体的密度。」'},
+  core:`原理 ${M(`${r} = ${fr(m,V)}`)}：天平测质量，量筒测体积（${M('1 mL = 1 cm³')}，读数时视线与凹液面的底部相平）。<b>测固体</b>：先用天平测质量，再用「排水法」测体积（体积 = 放入后的读数 − 放入前的读数）。如果先测体积，固体沾水，再测质量就偏大，密度偏大。<b>测液体</b>（剩余法）：先测烧杯和液体的总质量，倒一部分到量筒里读体积，再测烧杯和剩余液体的质量，两次质量之差就是量筒里液体的质量。这样烧杯内壁沾的液体不影响结果。`,
+  starWhy:'2023、2026 年都以实验探究大题出现（整题 8 分左右），并考误差分析，评 ★4。',
+  types:'实验探究',pts:'2026 年整题 8 分',
+  ex:{q:'测牛奶密度：先测空烧杯质量 20 g，倒入牛奶后测总质量 76 g，再把牛奶全部倒入量筒，读出 50 mL。',
+   steps:['牛奶质量 = 76 g − 20 g = 56 g；算得密度 = 56 g ÷ 50 cm³ = 1.12 g/cm³。','误差：烧杯内壁残留了牛奶，量筒里的体积偏小，所以算出的密度偏大。','改进：用剩余法，先测总质量，倒入量筒一部分，再测剩余部分的质量。']},
+  pitfalls:['分析误差先找「哪个量测偏了、偏大还是偏小」，再代入公式判断密度偏大还是偏小。','量筒读数看凹液面的底部；视线俯视读数偏大。','固体吸水（如土豆、木块）也会影响体积测量。']},
+
+ {id:'k6-6',name:'特殊方法测密度',star:5,diff:'难',
+  std:{verb:'会',ref:'1.2.3 的应用',text:'课标无单列条目，属 1.2.3「会测量固体和液体的密度」的应用。'},
+  core:`缺天平或缺量筒时，想办法「借」出缺的量。<b>缺量筒，用水借体积</b>：① 等体积法：同一个瓶子先装满水、再装满待测液体，两次液体体积相等，${M(`${v('ρ','液')} = ${fr(`${v('m','液')}`,`${v('m','水')}`)}${rw}`)}；② 溢水法：固体浸没在装满水的溢水杯中，溢出水的体积等于固体体积。<b>缺天平，用浮力借质量</b>：物体漂浮时 ${M(`${v('m','物')} = ${v('m','排')}`)}。写表达式时，只能用测得的量和已知的 ${rw} 表示。`,
+  starWhy:'近 5 年 4 年考到（2022 溢水法、2023 用家中物品测、2024 等体积法、2025 电学装置测），其中 3 年在实验或综合大题中，评 ★5。',
+  types:'选择、实验探究、综合应用',pts:'选择 2 分；大题中的一问',
+  ex:{q:'测酱油密度：空瓶 m₁ = 100 g；装满水后 m₂ = 300 g；倒出水、擦干后装满酱油 m₃ = 340 g。',
+   steps:['水的质量 = 300 g − 100 g = 200 g，瓶的容积 = 200 g ÷ 1 g/cm³ = 200 cm³。','酱油的质量 = 340 g − 100 g = 240 g，体积也是 200 cm³。','ρ酱油 = 240 g ÷ 200 cm³ = 1.2 g/cm³。表达式：ρ酱油 = (m₃ − m₁) ρ水 / (m₂ − m₁)。']},
+  pitfalls:['「装满」才能保证两次体积相等。','表达式里不能出现没测的量。','倒出水后要擦干，否则酱油的质量测偏大。']},
+
+ {id:'k6-8',name:'物质的物理属性 ⓘ',star:3,diff:'易',
+  std:{verb:'了解',ref:'1.2.1',text:'1.2.1「通过实验，了解物质的一些物理属性，如弹性、磁性、导电性和导热性等，能用语言、文字或图表描述物质的物理属性。」'},
+  core:`不同物质有不同的物理属性：密度、硬度、弹性、磁性、导电性、导热性、透光性等。选材料就是看用途需要哪种属性：导线用铜、铝（导电性好）；锅柄用塑料、木头（导热性差）；窗户用玻璃（透光性好）；冰箱门的密封条里有磁体（磁性）。答「属性 + 应用」类题，要把属性和用途一一对应起来说。`,
+  starWhy:'2022 年第 6 题以开放题的形式考过（比较某种属性并举出应用），2026 年第 7 题章级统计也记在这里，中频，评 ★3。新版课本中这部分归在哪一章待核对 ⓘ。',
+  types:'填空（开放）、选择',pts:'填空 2 分（2022 年第 6 题）',
+  ex:{q:'请比较两种物质的某种属性，并写出对应的应用。',
+   steps:['示例：铝的密度比铁小——飞机、高铁的车体多用铝合金，减轻质量。','示例：铜的导电性比铁好——导线通常用铜制作。','注意「属性」和「应用」要对应：说的是导电性，应用就要和导电有关。']},
+  pitfalls:['不要把「性质」和「用途」对不上。','密度也是物质的属性，可以拿来作答。']},
+ {id:'k6-7',name:'密度的应用',star:2,diff:'中',
+  std:{verb:'能',ref:'1.2.3',text:'1.2.3「……能解释生活中与密度有关的一些物理现象。」'},
+  core:`密度的三种用法：① 鉴别物质：测出密度，与密度表对照；② 求质量：${M(`${m} = ${r}${V}`)}（如估算教室里空气的质量）；③ 求体积：${M(`${V} = ${fr(m,r)}`)}（如用称重的方法得知一卷铜线的长度）。密度还与温度有关：一般物体热胀冷缩，温度升高，体积变大，密度变小；水在 4 ℃ 时密度最大 ⓘ。`,
+  starWhy:'近 5 年已核对的河南卷未单独考，评 ★2。',
+  types:'选择（选项）、填空',pts:'—',
+  ex:{q:'教室长 10 m、宽 6 m、高 3 m，空气密度约 1.29 kg/m³。',
+   steps:['V = 10 m × 6 m × 3 m = 180 m³。','m = ρV = 1.29 kg/m³ × 180 m³ ≈ 232 kg，比想象的大得多。']},
+  pitfalls:['空心物体的平均密度比材料的密度小。','气体被压缩，质量不变、体积变小，密度变大。']}
+ ],
+ formulas:[
+  {cat:'密度',name:'密度',expr:`${r} = ${fr(m,V)}`,sym:`${r}：密度，kg/m³ 或 g/cm³；${m}：质量，kg 或 g；${V}：体积，m³ 或 cm³`,mean:'单位体积某种物质的质量。',cond:'同一物体（或同一种物质）',var:`${m} = ${r}${V}；${V} = ${m} / ${r}`,unit:'1 g/cm³ = 10³ kg/m³；1 mL = 1 cm³；1 L = 1 dm³ = 10⁻³ m³',err:'单位不配套：g 配 cm³，kg 配 m³'},
+  {cat:'测量',name:'剩余法测液体密度',expr:`${r} = ${fr(`${v('m','1')} − ${v('m','2')}`,V)}`,sym:`${v('m','1')}：烧杯和液体总质量；${v('m','2')}：倒出一部分后烧杯和剩余液体的质量；${V}：倒入量筒的体积`,mean:'量筒里液体的质量和体积对应。',cond:'用天平和量筒测液体密度',var:'—',unit:'—',err:'先测空烧杯再全部倒出，残留使体积偏小'},
+  {cat:'测量',name:'等体积法测液体密度',expr:`${v('ρ','液')} = ${fr(`${v('m','3')} − ${v('m','1')}`,`${v('m','2')} − ${v('m','1')}`)}${rw}`,sym:`${v('m','1')}：空瓶；${v('m','2')}：瓶装满水；${v('m','3')}：瓶装满待测液体`,mean:'同一个瓶子装满，两种液体的体积相等。',cond:'没有量筒',var:'—',unit:'—',err:'没装满；倒出水后没擦干'}
+ ],
+ experiments:[
+  {id:'e6-1',title:'用托盘天平测量物体的质量',tag:'测量类必做实验 4.1.1',
+   std:'4.1.1「用托盘天平测量物体的质量。」1.2.2「……会测量固体和液体的质量。」',
+   principle:'等臂杠杆：横梁平衡时，左盘物体的质量等于右盘砝码质量加游码示数。',
+   gear:'托盘天平、砝码、镊子、被测物体。',
+   steps:['天平放在水平台上，游码归零。','调节平衡螺母使指针指在分度盘中央。','左物右码，用镊子从大到小加砝码，再移游码使横梁平衡。','读数：砝码总质量 + 游码左边缘对应的刻度。','测液体质量：先测空烧杯，再测烧杯和液体（或用剩余法）。'],
+   control:'—',
+   asks:'调平衡螺母的方向；读数；物码放反后怎样求质量；砝码磨损、生锈对结果的影响。',
+   loss:'称量中调平衡螺母；用手拿砝码；游码读右边缘。',
+   written:'2023 年第 19 题、2026 年第 19 题中嵌入。',
+   op:'2026 年操作考试主实验「用天平和量筒测量石块的密度」包含这一操作（据第三方整理的题单）。'},
+  {id:'e6-2',title:'测量液体和固体的密度',tag:'测量类必做实验 4.1.2',fig:'mv',
+   std:'4.1.2「测量固体和液体的密度。」1.2.3「……会测量固体和液体的密度。……」',
+   principle:`${M(`${r} = ${fr(m,V)}`)}`,
+   gear:'天平、量筒、烧杯、细线、水、待测固体和液体。',
+   steps:['测固体：先测质量 m；量筒中倒入适量水读 V₁；用细线拴住固体浸没，读 V₂；ρ = m / (V₂ − V₁)。','测液体：测烧杯和液体总质量 m₁；倒一部分到量筒读 V；测剩余部分质量 m₂；ρ = (m₁ − m₂) / V。','设计表格记录数据，数据带单位。'],
+   control:'—',
+   rheoLabel:'「适量」的水',rheo:'既能浸没固体，放入后又不超过量筒的量程。',
+   asks:'实验步骤排序；天平和量筒读数；计算密度；分析误差（先后顺序、残留、吸水）；缺少某个器材时的替代方案。',
+   loss:'误差方向说反；量筒读数视线不对；表达式中混入没测的量。',
+   written:'2022 年第 11 题（溢水法，选择）；2023 年第 19 题（土豆）；2026 年第 19 题（香油，8 分）。',
+   op:'2026 年操作考试主实验「用天平和量筒测量石块的密度」（16 分）、副实验「测量石块的体积」（6 分）（据第三方整理的题单）。评分细则未取得。'}
+ ],
+ compares:[
+  {title:'质量 ／ 密度',cols:['','质量','密度'],rows:[['描述的是','物体所含物质的多少','物质的特性'],['与形状、位置','无关','无关'],['与物态、温度','无关','有关（如水结冰密度变小）'],['与物体大小','有关','无关（同种物质）']]},
+  {title:'测量顺序与误差',cols:['做法','哪个量测偏了','结果'],rows:[
+   ['测固体：先量体积，再称质量','固体沾水，质量偏大','密度偏大'],
+   ['测液体：先称空烧杯，倒入液体称总质量，再全部倒入量筒','烧杯有残留，体积偏小','密度偏大'],
+   ['测液体：剩余法','两次质量差对应量筒里的液体','残留不影响结果']]}
+ ],
+ pending:[
+  '新版课本正文未取得：各知识点归到哪一节；「水在 4 ℃ 时密度最大」「物质的物理属性」是否在第 4 节 ⓘ。',
+  '2026 年第 7 题记为「物质的物理属性」，依据是第 1 步的章级统计，题干细节未取得。',
+  '2023 年第 19 题的分值和全部设问未取得；2025 年第 21 题的密度部分设问待核对。'
+ ],
+ sources:[
+  '课标条目原文：1.2.2、1.2.3（转录：mm.edrawsoft.cn/template/300860）；必做实验 4.1.1、4.1.2 名称据《第1步_大纲与评级方案》5.1 表',
+  '2022 年第 6、11 题：七七文库 m.77wenku.com/p-216825.html',
+  '2023 年第 14、19 题：七彩学科网《2023 年河南省中考物理试卷真题及答案详解》7cxk.com/p-3402902.html；河南省教育考试院试题评价',
+  '2024 年第 20 题：全品《河南省 2024 年初中学业水平考试物理试题》解析 ebook.canpoint.net',
+  '2025 年第 21 题：试题评析 zizzs.com/gk/zhongkao/202474.html',
+  '2026 年第 19 题：21 世纪教育网扫描版答案 zy.21cnjy.com/26016752；操作考试题单：搜狐转载 sohu.com/a/1005110377_472787（第三方整理）'
+ ],
+ blocks:{
+  'k6-3':[{t:'trap',wrong:'由 ρ = m/V 可知，物体的质量越大，密度越大；体积越大，密度越小。',
+    why:'同一种物质，质量变成 2 倍时体积也变成 2 倍，比值不变。密度由物质的种类（还有状态、温度）决定，不由这块物体的大小决定。',
+    right:'ρ = m/V 是计算密度的方法；同种物质的密度与质量、体积无关。'}],
+  'k6-7':[{t:'life',icon:'ice',title:'冬天，室外的水管为什么会被冻裂？',rows:[
+    ['现象','寒冷的夜里，装满水的水管或玻璃瓶会被冻裂。'],
+    ['谁在变','水结成冰后的体积。'],
+    ['怎么变','水结冰，质量不变，冰的密度（约 0.9 g/cm³）比水小，由 V = m/ρ，体积变大，把水管胀裂。'],
+    ['对应规律','质量是物体的属性；密度与物态有关。']]}]
+ }
+};
+Object.assign(window.EXAM,{
+ 'k6-1':{tier:'中频',count:'1/5 + ?',hits:[['2023','14','双选','选项：潜水器从海底采集的岩石到海面后质量变大（错误）']],none:'2022、2024、2025 年未考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k6-2':{tier:'中频',count:'2/5',hits:[['2023','19','实验探究','测土豆密度：天平的使用'],['2026','19','实验探究','测香油密度：用天平测质量（嵌入）']],none:'2022、2024、2025 年未考',unk:''},
+ 'k6-3':{tier:'必考',count:'5/5',hits:[
+   ['2022','11','选择','溢水法测金牌密度，写出密度表达式'],
+   ['2023','19','实验探究','测土豆的密度'],
+   ['2024','20','综合应用','推导蜂蜜密度的表达式'],
+   ['2025','21','综合应用','电学装置测液体密度，由电流求密度'],
+   ['2026','19','实验探究，8 分','测香油的密度并写出表达式']],none:'',unk:''},
+ 'k6-4':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k6-5':{tier:'中频',count:'2/5',hits:[['2023','19','实验探究','测土豆密度：误差分析'],['2026','19','实验探究，8 分','香油沾在烧杯内壁对结果有无影响（剩余法）']],none:'2022、2024、2025 年不是天平、量筒的常规测法',unk:''},
+ 'k6-6':{tier:'高频',count:'4/5',hits:[
+   ['2022','11','选择','溢水法：溢出水的体积等于金牌体积'],
+   ['2023','19','实验探究','利用家中的物品、器具测土豆密度'],
+   ['2024','20','综合应用','等体积法：空瓶分别装满水和蜂蜜'],
+   ['2025','21','综合应用','设计电学装置测液体密度']],none:'2026 年用天平和量筒常规测量',unk:''},
+ 'k6-8':{tier:'中频',count:'2/5 + ?',hits:[['2022','6','填空（开放）','比较两种物质的某种属性并写出应用（如铜的导电性比铁好，导线用铜）'],['2026','7','选择','物质的物理属性（据章级统计，题干细节未取得）']],none:'2023–2025 年未考',unk:''},
+ 'k6-7':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未单独考',unk:'2026 年第 12–16 题题干未取得'}
+});
+window.BRIDGE.push(
+ {id:'b6-1',ch:6,level:'了解',fix:false,
+  junior:'质量是物体所含物质的多少，是物体的属性。',
+  senior:'质量还是物体惯性大小的量度：质量越大，运动状态越难改变；在牛顿第二定律中，质量决定了同样的力产生多大的加速度。',
+  ref:'必修第一册 第四章 第 1、3 节（牛顿第一定律；牛顿第二定律）',
+  now:'知道质量和惯性有关（第八章会学）。中招按「物质的多少」理解即可。'}
+);
+})();
+</script>
+
+<!-- ============ 数据层：第 7 章（正文、考频、高中衔接） ============ -->
+<script>
+/* ============ 第七章 力（八下）：正文、考频、高中衔接 ============ */
+(function(){
+const G=v('G'), m=v('m'), g=v('g');
+window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===7){c.ready=true;c.yrs='5/5';}}));   // 章级统计原为 4/5+?：2023 年第 15 题（受力示意图）属本章，已补上
+window.CH7={
+ no:7,name:'力',book:'八年级下册',
+ law:`${G} = ${m}${g}`,
+ lawSVG:'<tspan font-style="italic">G</tspan> = <tspan font-style="italic">mg</tspan>',
+ lawTxt:'<i>G</i> = <i>mg</i>',
+ heroFig:'force',heroCap:'力的示意图：作用点画在受力物体上，沿力的方向画带箭头的线段（示意图）。',
+ intro:'力学的第一章：什么是力，力有什么作用效果，怎样把力画出来，以及三种常见的力中的两种（弹力、重力；摩擦力在第八章）。河南卷几乎每年有一道作图题要画受力示意图，2022、2026 年的综合应用题还从 G = mg 开始算。',
+ expNote:'',
+ formulaNote:'g = 9.8 N/kg，题目没有说明时一般取 10 N/kg，以题目为准。',
+ bridgeNote:'依据：人教版高中物理（2019 版）必修第一册、第二册。',
+ sections:[
+  {no:1,name:'力',cards:['k7-1','k7-2','k7-4']},
+  {no:2,name:'弹力',cards:['k7-3']},
+  {no:3,name:'重力',cards:['k7-5']}
+ ],
+ secNote:'知识点归到哪一节，是按课标和教材通行内容排的；新版课本正文还没拿到，以课本为准 ⓘ。',
+ scores:[
+  ['2022','第 16 题（作图）：文具袋的重心和受力示意图；第 20 题（综合应用）：由质量求重力','2 分 + 一问'],
+  ['2023','第 15 题（作图）：随平板车匀速运动的货物的受力示意图；第 8 题选项：毽子的运动状态','2 分 + 一个选项'],
+  ['2024','第 6 题（填空）：反驳「两个物体接触就一定有力的作用」；第 16 题（作图）：支持力和摩擦力示意图','2 + 2 分'],
+  ['2025','第 6 题（填空）：立定跳远，使人向前的力的施力物体；第 15 题（作图）：谷穗所受重力的示意图；第 10 题选项','2 + 2 分 + 一个选项'],
+  ['2026','第 20 题（综合应用）：由质量求拖拉机的重力','一问']
+ ],
+ scoreNote:'作图题每题 2 分；2024 年第 16 题的摩擦力部分属第八章。',
+ cards:[
+ {id:'k7-1',name:'力的概念与力的作用是相互的',star:3,diff:'易',
+  std:{verb:'认识',ref:'2.2.3',text:'2.2.3「通过常见事例或实验，了解重力、弹力和摩擦力，认识力的作用效果。探究并了解滑动摩擦力的大小与哪些因素有关。」'},
+  core:`力是<b>物体对物体的作用</b>，单位是牛顿（N）。发生力的作用时，一定同时有施力物体和受力物体。两个物体<b>不接触也可能有力</b>（磁铁吸铁钉、地球吸引物体），<b>接触也不一定有力</b>（两本书并排立着刚好挨着）。物体间力的作用是<b>相互的</b>：甲对乙施力，乙同时对甲施力，这两个力大小相等、方向相反，分别作用在两个物体上。游泳时向后划水，人向前进，就是这个道理。`,
+  starWhy:'2024、2025 年填空题考过（接触与力的关系、施力物体），中频，评 ★3。',
+  types:'填空',pts:'填空每空 1 分',
+  ex:{q:'立定跳远时，人用力向后蹬地，就能向前跳出去。',
+   steps:['人蹬地，给地面一个向后的力。','力的作用是相互的，地面同时给人一个向前的力。','所以使人向前的力，施力物体是地面。']},
+  pitfalls:['「相互作用」的两个力同时产生、同时消失，没有先后。','鸡蛋碰石头，两个力一样大，鸡蛋破是因为它更不结实。','找施力物体：问「是谁推（拉、压）了它」。']},
+
+ {id:'k7-2',name:'力的作用效果',star:3,diff:'易',
+  std:{verb:'认识',ref:'2.2.3',text:'2.2.3「……认识力的作用效果。……」'},
+  core:`力可以<b>改变物体的形状</b>（捏橡皮泥、拉弹簧），也可以<b>改变物体的运动状态</b>。运动状态包括速度的大小和运动的方向：物体由静止变运动、由快变慢、转弯，运动状态都改变了。力的作用效果与力的大小、方向和作用点都有关，这三个叫<b>力的三要素</b>（如推门时，推在离门轴远的地方更容易推开）。`,
+  starWhy:'2023、2025 年选择题各有一个选项考到，中频，评 ★3。',
+  types:'选择（选项）、填空',pts:'选择题中的一个选项',
+  ex:{q:'踢出去的毽子竖直向上运动的过程中，它的运动状态变不变？',
+   steps:['毽子向上运动时越来越慢。','速度大小在变，所以运动状态在改变。','原因是它受到重力（和空气阻力）的作用。']},
+  pitfalls:['速度大小不变、方向变了（转弯），运动状态也改变了。','力的作用效果与三要素都有关，不只是大小。']},
+
+ {id:'k7-4',name:'力的示意图（作图）',star:4,diff:'中',
+  std:{verb:'能用',ref:'2.2.4',text:'2.2.4「能用示意图描述力。会测量力的大小。了解同一直线上的二力合成。知道二力平衡条件。」'},
+  core:`画力的示意图四步：① 确定<b>受力物体</b>，作用点画在受力物体上（一般画在物体的几何中心）；② 沿力的方向画一条线段；③ 在线段末端画箭头；④ 标出力的符号（有数值时标数值和单位）。画受力分析图时，先画重力（竖直向下），再看物体和谁接触：接触面给的支持力（垂直接触面向上）、绳子给的拉力（沿绳）、摩擦力（与相对运动方向相反）。静止或匀速直线运动的物体，平衡的力要画得一样长。${FIG('force')}`,
+  starWhy:'近 5 年有 4 年作图题考到（2022、2023、2024、2025），高频，评 ★4。',
+  types:'作图',pts:'作图题 2 分',
+  ex:{q:'货物放在平板车上，与车一起沿水平路面向右做匀速直线运动，画出货物的受力示意图。',
+   steps:['货物受重力，竖直向下；车给它的支持力，竖直向上。','水平方向：货物和车一起匀速运动，两者没有相对运动的趋势，货物不受摩擦力。','两个力是平衡力，线段一样长，作用点都在货物上。']},
+  pitfalls:['不要凭感觉加一个「向前的力」：物体向前运动不需要力来维持（见第八章）。','压力的作用点在接触面上，受力物体是被压的那个物体，不要和支持力画在同一个物体上。','平衡的两个力线段长度要相等。']},
+
+ {id:'k7-3',name:'弹力与弹簧测力计',star:3,diff:'易',
+  std:{verb:'会',ref:'2.2.3、2.2.4；必做实验 4.1.6',text:'2.2.3「……了解重力、弹力和摩擦力……」2.2.4「……会测量力的大小。……」4.1.6「用弹簧测力计测量力。」'},
+  core:`物体受力时发生形变，不受力时又恢复原状，这种形变叫弹性形变。物体由于发生弹性形变而产生的力叫<b>弹力</b>；压力、支持力、拉力都是弹力。弹簧测力计的原理：在弹性限度内，弹簧受到的拉力越大，伸长量越大（伸长量与拉力成正比）。使用时：看清量程和分度值；使用前<b>校零</b>；测力时拉力方向与弹簧轴线一致；读数时视线与刻度盘垂直。`,
+  starWhy:'必做测量实验；2025 年第 18 题测摩擦力时嵌入读数，中频，评 ★3。',
+  types:'实验探究（嵌入读数）',pts:'实验题中的一空',
+  ex:{q:'一根弹簧，挂 2 N 的重物时伸长 1 cm（在弹性限度内）。',
+   steps:['伸长量与拉力成正比。','挂 5 N 的重物时，伸长 2.5 cm。','若弹簧原长 10 cm，此时总长 12.5 cm（不是 12.5 cm 的伸长量）。']},
+  pitfalls:['成正比的是「伸长量」，不是弹簧的总长度。','超过弹性限度，弹簧会损坏，规律不再成立。','弹簧测力计可以斜着用，但拉力方向要和弹簧轴线一致。']},
+
+ {id:'k7-5',name:'重力',star:4,diff:'中',
+  std:{verb:'了解',ref:'2.2.3',text:'2.2.3「通过常见事例或实验，了解重力、弹力和摩擦力……」'},
+  core:`由于地球的吸引而使物体受到的力叫重力，施力物体是地球。物体所受的重力与它的质量成正比：${M(`${G} = ${m}${g}`)}，${M(`${g} ≈ 9.8 N/kg`)}，表示质量为 1 kg 的物体受到的重力约为 9.8 N。重力的方向<b>竖直向下</b>（不是「垂直向下」），重垂线、水平仪就是利用这一点。重力在物体上的作用点叫重心：形状规则、质量分布均匀的物体，重心在几何中心；用细线悬挂的物体静止时，重心在悬挂点的正下方。`,
+  starWhy:'2022、2026 年综合应用题从 G = mg 开始，2022 年作图考重心，2025 年作图画重力，评 ★4。',
+  types:'作图、综合应用（第一步）、填空',pts:'作图 2 分；综合题中的一步',
+  ex:{q:'一辆质量为 4.8 t 的拖拉机，g 取 10 N/kg。',
+   steps:[`先换单位：4.8 t = 4.8×10³ kg。`,`${M(`${G} = ${m}${g} = 4.8×10³ kg × 10 N/kg = 4.8×10⁴ N`)}。`,'它静止在水平地面上时，对地面的压力等于重力（见第九章）。']},
+  pitfalls:['重力的方向是「竖直向下」，在斜面上也一样，不是「垂直于斜面向下」。','质量和重力不能画等号：1 kg ≠ 9.8 N，只能说「1 kg 的物体受到的重力约为 9.8 N」。','t、g 要先换成 kg 再代入。']}
+ ],
+ formulas:[
+  {cat:'重力',name:'重力与质量的关系',expr:`${G} = ${m}${g}`,sym:`${G}：重力，N；${m}：质量，kg；${g} ≈ 9.8 N/kg`,mean:'物体所受的重力与它的质量成正比。',cond:'地球表面附近',var:`${m} = ${G} / ${g}`,unit:'1 t = 10³ kg；1 g = 10⁻³ kg',err:'质量没换成 kg；写成「1 kg = 9.8 N」'},
+  {cat:'弹力',name:'弹簧测力计的原理',plain:true,expr:'伸长量与拉力成正比',sym:'伸长量 = 受力后的长度 − 原长',mean:'在弹性限度内，弹簧受到的拉力越大，伸长量越大。',cond:'弹性限度内',var:'—',unit:'—',err:'把总长度当成伸长量'}
+ ],
+ experiments:[
+  {id:'e7-1',title:'用弹簧测力计测量力',tag:'测量类必做实验 4.1.6',fig:'force',
+   std:'4.1.6「用弹簧测力计测量力。」2.2.4「……会测量力的大小。……」',
+   principle:'在弹性限度内，弹簧的伸长量与拉力成正比。',
+   gear:'弹簧测力计、钩码、木块、细线等。',
+   steps:['观察量程和分度值，被测力不能超过量程。','使用前轻拉几下，检查是否卡住，再校零。','测力时，拉力方向与弹簧轴线一致，示数稳定后读数。','测重力：物体挂在测力计下静止时，示数等于物体的重力。'],
+   control:'—',
+   asks:'读数；校零；测摩擦力、浮力时的读数条件（匀速、静止）；探究重力与质量的关系并作图。',
+   loss:'没校零；读数时视线不垂直；拉力方向与弹簧轴线不一致。',
+   written:'2025 年第 18 题（测滑动摩擦力时读数，嵌入）。',
+   op:'2026 年实验操作考试主实验「测量重力与质量的比值 g」（16 分，据第三方整理的题单）。评分细则未取得。'}
+ ],
+ compares:[
+  {title:'质量 ／ 重力',cols:['','质量','重力'],rows:[
+   ['含义','物体所含物质的多少','地球吸引而使物体受到的力'],['单位','kg','N'],['测量工具','天平','弹簧测力计'],['换地方（如到月球）','不变','改变'],['关系','G = mg','']]},
+  {title:'力的两种作用效果',cols:['','改变形状','改变运动状态'],rows:[['例子','拉弹簧、捏橡皮泥、压弯跳板','踢球、刹车、汽车转弯'],['怎样判断','形状变了','速度大小或方向变了']]}
+ ],
+ pending:[
+  '新版课本正文未取得：各知识点归到哪一节（力的示意图暂放第 1 节）ⓘ。',
+  '2026 年第 15、16 题（作图）题干未取得，可能涉及受力示意图。'
+ ],
+ sources:[
+  '课标条目原文：2.2.3、2.2.4（转录：mm.edrawsoft.cn/template/300860）；必做实验 4.1.6 名称据《第1步_大纲与评级方案》5.1 表',
+  '2022 年第 16、20 题：七七文库 m.77wenku.com/p-216825.html',
+  '2023 年第 8、15 题：七彩学科网《2023 年河南省中考物理试卷真题及答案详解》7cxk.com/p-3402902.html',
+  '2024 年第 6、16 题：全品《河南省 2024 年初中学业水平考试物理试题》解析 ebook.canpoint.net',
+  '2025 年第 6、10、15 题：21 世纪教育网《河南省 2025 年中考物理真题》zy.21cnjy.com/23311309',
+  '2026 年第 20 题：21 世纪教育网扫描版答案 zy.21cnjy.com/26016752；操作考试题单：搜狐转载 sohu.com/a/1005110377_472787（第三方整理）'
+ ],
+ blocks:{
+  'k7-1':[{t:'trap',wrong:'鸡蛋碰石头，鸡蛋碎了，说明石头对鸡蛋的力比鸡蛋对石头的力大。',
+    why:'这两个力是一对相互作用力，同时产生，大小相等、方向相反。鸡蛋碎、石头没事，是因为鸡蛋壳能承受的力小，不是它受的力更大。',
+    right:'物体间力的作用是相互的，相互作用的两个力大小相等。'},
+   {t:'life',icon:'boat',title:'划船时，为什么桨向后划，船却向前走？',rows:[
+    ['现象','用桨向后划水，船向前进；停止划水，船慢慢停下。'],
+    ['谁在变','桨对水的力，以及水对桨（船）的力。'],
+    ['怎么变','桨给水一个向后的力，水同时给桨一个向前的力，这个力通过桨传给船，推船前进。'],
+    ['对应规律','物体间力的作用是相互的。']]}]
+ }
+};
+Object.assign(window.EXAM,{
+ 'k7-1':{tier:'中频',count:'2/5 + ?',hits:[['2024','6','填空','举例反驳「两个物体接触就一定有力的作用」'],['2025','6','填空','立定跳远：使人向前的力的施力物体是地面']],none:'2022、2023 年未考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k7-2':{tier:'中频',count:'2/5 + ?',hits:[['2023','8','选择','选项：向上运动的毽子运动状态改变（正确）'],['2025','10','选择','选项：力可以改变物体的形状、运动状态']],none:'2022、2024 年未考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k7-4':{tier:'高频',count:'4/5 + ?',hits:[
+   ['2022','16','作图','文具袋静止时的受力示意图'],
+   ['2023','15','作图','随平板车匀速运动的货物的受力示意图'],
+   ['2024','16','作图','手按压桌面并滑动，画支持力和摩擦力'],
+   ['2025','15','作图','谷穗所受重力的示意图']],none:'',unk:'2026 年第 15、16 题题干未取得'},
+ 'k7-3':{tier:'中频',count:'1/5 + ?',hits:[['2025','18','实验探究','测滑动摩擦力时读弹簧测力计的示数']],none:'2022–2024 年未考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k7-5':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2022','16、20','作图；综合应用','标出文具袋的重心；由质量求展品重力再求功'],
+   ['2025','6、15','填空；作图','人跳起后受重力落向地面；画谷穗所受重力'],
+   ['2026','20','综合应用','由质量求拖拉机的重力']],none:'2023、2024 年未单独考',unk:''}
+});
+window.BRIDGE.push(
+ {id:'b7-1',ch:7,level:'了解',fix:false,
+  junior:'重力是由于地球的吸引而产生的，G = mg。',
+  senior:'任何两个物体之间都有相互吸引的力（万有引力），地球对物体的引力就是其中一例；用它可以计算天体的运动。',
+  ref:'必修第二册 第七章 万有引力与宇宙航行',
+  now:'了解即可。'},
+ {id:'b7-2',ch:7,level:'了解',fix:false,
+  junior:'在弹性限度内，弹簧的伸长量与拉力成正比。',
+  senior:'写成胡克定律 F = kx，k 叫劲度系数，由弹簧本身决定。',
+  ref:'必修第一册 第三章 第 1 节 重力与弹力',
+  now:'了解即可。中招只用「成正比」做比例计算。'}
+);
+})();
+</script>
+
+<!-- ============ 数据层：第 8 章（正文、考频、高中衔接） ============ -->
+<script>
+/* ============ 第八章 运动和力（八下）：正文、考频、高中衔接 ============ */
+(function(){
+const F=v('F'), F1=v('F','1'), F2=v('F','2');
+window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===8)c.ready=true;}));
+window.CH8={
+ no:8,name:'运动和力',book:'八年级下册',
+ law:`${F1} = ${F2}<span class="law2">二力平衡：同体、等大、反向、共线</span>`,
+ lawSVG:'力不是维持运动的原因',
+ lawTxt:'力不是维持运动的原因',
+ heroFig:'pairs',heroCap:'平衡力和相互作用力的区别：看两个力是不是作用在同一个物体上（示意图）。',
+ intro:'这一章回答一个根本问题：力和运动是什么关系。物体运动不需要力来维持，力是改变运动状态的原因。惯性、二力平衡、摩擦力是河南卷选择题和作图题的常客，近 5 年每年都考；2026 年还考了新增的「同一直线上二力的合成」。',
+ expNote:'',
+ formulaNote:'合力的方向：同向时与两个力相同；反向时与较大的力相同。',
+ bridgeNote:'依据：人教版高中物理（2019 版）必修第一册。',
+ sections:[
+  {no:1,name:'牛顿第一定律',cards:['k8-1','k8-2']},
+  {no:2,name:'二力平衡',cards:['k8-3','k8-4']},
+  {no:3,name:'摩擦力',cards:['k8-5','k8-6','k8-7']},
+  {no:4,name:'同一直线上二力的合成',cards:['k8-8']}
+ ],
+ secNote:'知识点归到哪一节，是按课标和教材通行内容排的；新版课本正文还没拿到，以课本为准 ⓘ。第 4 节是新版新增的。',
+ scores:[
+  ['2022','第 12 题（选择）选项：摩擦力方向、惯性；第 16 题（作图）：静止时受力（二力平衡）','选项 + 2 分'],
+  ['2023','第 5 题（填空）：黑板擦下落时是否受摩擦力；第 8 题选项：惯性、受力平衡；第 15 题（作图）：匀速运动的货物','2 分 + 选项 + 2 分'],
+  ['2024','第 8 题（选择）：安全带与惯性；第 12 题选项：平衡力与相互作用力；第 16 题（作图）：摩擦力方向','2 分 + 选项 + 作图'],
+  ['2025','第 6 题（填空）：起跳后由于惯性继续向前；第 18 题（实验探究）：探究滑动摩擦力的大小','一空 + 6 分'],
+  ['2026','第 4 题（填空）：同一直线上二力的合成；第 20 题：匀速时牵引力等于阻力；第 6、8 题题干未取得','一空 + 一步']
+ ],
+ scoreNote:'本章分散在多道题里，常与第七章的受力示意图、第十一章的机械能放在同一题中。',
+ cards:[
+ {id:'k8-1',name:'阻力对物体运动的影响与牛顿第一定律',star:3,diff:'中',
+  std:{verb:'认识',ref:'2.2.5',text:'2.2.5「通过实验和科学推理，认识牛顿第一定律。能运用物体的惯性解释自然界和生活中的有关现象。」'},
+  core:`让小车从斜面同一高度由静止滑下（到达水平面时速度相同），分别在毛巾、棉布、木板表面运动：表面越光滑，阻力越小，小车运动得越远，速度减小得越慢。推理：如果运动的物体<b>不受阻力</b>，它将以恒定的速度永远运动下去。牛顿总结前人的研究，得出牛顿第一定律：一切物体在没有受到力的作用时，总保持<b>静止状态或匀速直线运动状态</b>。它是在实验基础上推理得出的，不能直接用实验验证。结论：力不是维持物体运动的原因，而是<b>改变物体运动状态</b>的原因。`,
+  starWhy:'近 5 年已核对的河南卷没有单独考这个实验；但「力与运动的关系」是本章的根基，课标要求「认识」，评 ★3。',
+  types:'实验探究（河南近 5 年未考）、选择（选项）',pts:'—',
+  ex:{q:'在探究阻力对物体运动的影响时，为什么让小车从斜面的同一高度由静止滑下？',
+   steps:['同一高度、由静止滑下，小车到达水平面时的速度相同。','这样只有水平面的粗糙程度（阻力）不同，符合控制变量。','比较小车在不同表面上滑行的距离，就能看出阻力的影响。']},
+  pitfalls:['牛顿第一定律是推理得出的，不是直接由实验得出的。','「不受力」时物体可能静止，也可能匀速直线运动，取决于它原来的状态。','物体运动不需要力来维持。']},
+
+ {id:'k8-2',name:'惯性',star:4,diff:'易',
+  std:{verb:'能运用',ref:'2.2.5',text:'2.2.5「……能运用物体的惯性解释自然界和生活中的有关现象。」'},
+  core:`一切物体都有保持原来运动状态不变的性质，叫惯性。惯性是物体本身的性质，<b>任何物体在任何情况下都有惯性</b>；惯性的大小只与<b>质量</b>有关，质量越大，惯性越大，与速度、是否受力无关。解释惯性现象分四步：① 物体原来处于什么状态；② 某一部分受力改变了运动状态；③ 另一部分由于惯性保持原来的状态；④ 所以出现了什么现象。`,
+  starWhy:'近 5 年有 4 年考到（2022–2025），多在选择、填空中，评 ★4。',
+  types:'选择、填空（简答）',pts:'选择题 2 分或一个选项；填空 1–2 分',
+  ex:{q:'乘客坐车时为什么要系安全带？',
+   steps:['原来乘客和车一起向前运动。','急刹车时，车受力很快停下。','乘客由于惯性，仍要保持向前运动的状态，会向前冲，可能撞伤。','安全带拉住乘客，减小这种伤害。所以安全带防的是「乘客」的惯性带来的危害。']},
+  pitfalls:['不能说「受到惯性的作用」「惯性力」，只能说「由于惯性」「具有惯性」。','速度越大越难停下，不是因为惯性大，惯性只由质量决定。','防的是谁的惯性，要看是谁会因为保持原状态而受伤。']},
+
+ {id:'k8-3',name:'二力平衡',star:4,diff:'中',
+  std:{verb:'知道',ref:'2.2.4',text:'2.2.4「能用示意图描述力。会测量力的大小。了解同一直线上的二力合成。知道二力平衡条件。」'},
+  core:`物体受到几个力作用时，如果保持<b>静止或匀速直线运动</b>状态，就说这几个力平衡，物体处于平衡状态。二力平衡的条件：作用在<b>同一物体</b>上的两个力，<b>大小相等、方向相反，并且作用在同一直线上</b>。用法：知道物体静止或匀速直线运动，就能由一个力求出另一个力。例如汽车在水平路面匀速行驶，牵引力等于阻力；吊在空中静止的灯，拉力等于重力。`,
+  starWhy:'近 5 年有 3 年考到（2022、2023 作图和选项，2026 综合应用），高频，评 ★4。',
+  types:'作图、选择、综合应用（一步）',pts:'作图 2 分；综合题中的一步',
+  ex:{q:'拖拉机在水平田地里匀速直线前进，受到的阻力为 3×10³ N。',
+   steps:['匀速直线运动是平衡状态。','水平方向：牵引力与阻力是一对平衡力，牵引力 = 3×10³ N。','竖直方向：重力与支持力也是一对平衡力。']},
+  pitfalls:['竖直上抛的物体到最高点时速度为零，但只受重力，不是平衡状态。','「平衡」看状态：静止或匀速直线运动；速度为零不一定平衡。','两个力要作用在同一个物体上才可能平衡。']},
+
+ {id:'k8-4',name:'平衡力与相互作用力的区别',star:3,diff:'中',
+  std:{verb:'知道',ref:'2.2.4 的应用',text:'课标无单列条目，属 2.2.4「知道二力平衡条件」的应用。'},
+  core:`两者都是「大小相等、方向相反、作用在同一直线上」，区别只有一条：<b>平衡力作用在同一个物体上，相互作用力分别作用在两个物体上</b>。判断方法：写出每个力的「施力物体对受力物体」，如果两个力是「A 对 B」和「B 对 A」，就是相互作用力；如果受力物体是同一个，就可能是平衡力。${FIG('pairs')}`,
+  starWhy:'2024 年第 12 题考过这个辨析，中频，评 ★3。',
+  types:'选择（选项）',pts:'选择题中的一个选项',
+  ex:{q:'水杯静止在木板上：① 水杯受到的重力；② 木板对水杯的支持力；③ 水杯对木板的压力。',
+   steps:['① 地球对水杯，② 木板对水杯：受力物体都是水杯，大小相等、方向相反——平衡力。','② 木板对水杯，③ 水杯对木板：「A 对 B」和「B 对 A」——相互作用力。','① 和 ③ 既不是平衡力，也不是相互作用力；压力也不是重力。']},
+  pitfalls:['相互作用力总是同时存在、同时消失；平衡力中一个力撤去，另一个可以还在。','压力和重力是两个不同的力，只有在水平面上、没有其他竖直方向的力时，大小才相等。']},
+
+ {id:'k8-5',name:'摩擦力的产生与方向',star:4,diff:'中',
+  std:{verb:'了解',ref:'2.2.3',text:'2.2.3「通过常见事例或实验，了解重力、弹力和摩擦力……」'},
+  core:`两个相互接触的物体，当它们发生相对运动时，在接触面上产生阻碍<b>相对运动</b>的力，叫滑动摩擦力。产生摩擦力要同时满足：相互接触且<b>挤压</b>（有压力）、接触面粗糙、有相对运动或相对运动的趋势。方向与物体<b>相对运动的方向相反</b>，不一定与运动方向相反。例如手按住桌面向左滑，桌面对手的摩擦力向右；物块被拉着沿斜面向上匀速运动，摩擦力沿斜面向下。`,
+  starWhy:'近 5 年有 3 年考到（2022 选项、2023 填空、2024 作图），高频，评 ★4。',
+  types:'选择（选项）、填空、作图',pts:'作图 2 分；填空 1–2 分',
+  ex:{q:'把木质黑板擦轻轻贴在竖直黑板上松手，它沿黑板竖直下落，受不受摩擦力？',
+   steps:['黑板擦和黑板接触，也在相对运动。','但松手后没有力把它压向黑板，两者之间没有压力。','没有压力就没有摩擦力，所以它不受摩擦力，只受重力。']},
+  pitfalls:['只「接触」不够，还要有挤压（压力）。','摩擦力方向与「相对运动方向」相反，人走路时脚受到地面的摩擦力向前。','摩擦力不一定是阻力，也可以是动力（传送带上的货物、走路）。']},
+
+ {id:'k8-6',name:'探究滑动摩擦力大小的影响因素',star:4,diff:'中',
+  std:{verb:'探究',ref:'2.2.3；必做实验 4.2.2',text:'2.2.3「……探究并了解滑动摩擦力的大小与哪些因素有关。」4.2.2「探究滑动摩擦力大小与哪些因素有关」'},
+  core:`用弹簧测力计<b>水平拉着木块做匀速直线运动</b>，这时拉力与滑动摩擦力是一对平衡力，测力计示数就等于摩擦力。控制变量：探究与压力的关系，接触面不变，在木块上加砝码；探究与粗糙程度的关系，压力不变，换毛巾、棉布等表面。结论：滑动摩擦力的大小与<b>压力</b>和<b>接触面的粗糙程度</b>有关：压力越大、接触面越粗糙，滑动摩擦力越大；与接触面积、运动速度无关。改进：拉住测力计不动、拉动下面的长木板，木块相对地面静止，示数更稳定，木板也不必匀速。`,
+  starWhy:'课标必做实验；2025 年第 18 题以实验探究大题（6 分）出现，评 ★4。',
+  types:'实验探究',pts:'整道实验题 6 分（2025 年）',
+  ex:{q:'用测力计水平匀速拉木块，示数 1.2 N；在木块上加一个砝码，再匀速拉，示数 1.8 N。',
+   steps:['两次都是匀速，摩擦力分别为 1.2 N、1.8 N。','接触面相同，压力变大，摩擦力变大。','结论：接触面粗糙程度一定时，压力越大，滑动摩擦力越大。']},
+  pitfalls:['必须「水平」「匀速」，示数才等于摩擦力。','加速拉动时，示数大于摩擦力，但摩擦力本身不变（压力和粗糙程度没变）。','结论要带前提：「接触面粗糙程度一定时」「压力一定时」。']},
+
+ {id:'k8-7',name:'增大和减小摩擦的方法',star:2,diff:'易',
+  std:{verb:'了解',ref:'2.2.3 的应用',text:'课标无单列条目，属 2.2.3「了解……摩擦力」的应用。'},
+  core:`<b>增大摩擦</b>：增大压力（刹车时用力捏闸）；增大接触面的粗糙程度（鞋底花纹、防滑砖）。<b>减小摩擦</b>：减小压力；减小粗糙程度（加润滑油）；使接触面分离（气垫船、磁悬浮）；用滚动代替滑动（轴承、行李箱的轮子）。`,
+  starWhy:'近 5 年已核对的河南卷未考，评 ★2。',
+  types:'选择（选项）',pts:'—',
+  ex:{q:'自行车上：① 轮胎有花纹；② 车轴装滚珠轴承；③ 刹车时用力捏闸；④ 链条上加润滑油。',
+   steps:['① 增大粗糙程度，增大摩擦。','② 滚动代替滑动，减小摩擦。','③ 增大压力，增大摩擦。','④ 使接触面分离（变光滑），减小摩擦。']},
+  pitfalls:['「用力擦黑板擦得更干净」是增大压力，不是增大粗糙程度。','滚动摩擦比滑动摩擦小得多。']},
+
+ {id:'k8-8',name:'同一直线上二力的合成（新增）',star:3,diff:'易',
+  std:{verb:'了解',ref:'2.2.4',text:'2.2.4「……了解同一直线上的二力合成。……」'},
+  core:`如果一个力产生的效果跟两个力共同作用的效果相同，这个力叫那两个力的<b>合力</b>。同一直线上：两个力<b>方向相同</b>时，合力 ${M(`${F} = ${F1} + ${F2}`)}，方向与这两个力相同；两个力<b>方向相反</b>时，合力 ${M(`${F} = ${F1} − ${F2}`)}（${F1} 较大），方向与较大的力相同。二力平衡时，合力为零。`,
+  starWhy:'新版新增的一节，2026 年（第一届全程使用新教材的考生）第 4 题就考了，评 ★3。',
+  types:'填空',pts:'填空 1 分',
+  ex:{q:'甲、乙两人用同一根绳子沿同一方向拉一辆车，甲用力 300 N，乙用力 260 N。',
+   steps:['两个力方向相同，在同一直线上。','合力 = 300 N + 260 N = 560 N，方向与拉力方向相同。','如果两人反向拉，合力 = 300 N − 260 N = 40 N，方向与甲的拉力相同。']},
+  pitfalls:['反向时用大力减小力，方向跟大的那个力。','合力不是物体实际多受的「第三个力」，只是效果相同的一个力。']}
+ ],
+ formulas:[
+  {cat:'力的合成',name:'同一直线上二力合成：同向',expr:`${F} = ${F1} + ${F2}`,sym:`${F1}、${F2}：两个分力，N；${F}：合力，N`,mean:'合力方向与两个力的方向相同。',cond:'两个力在同一直线上、方向相同',var:'—',unit:'—',err:'—'},
+  {cat:'力的合成',name:'同一直线上二力合成：反向',expr:`${F} = ${F1} − ${F2}`,sym:`${F1} &gt; ${F2}`,mean:'合力方向与较大的力相同。',cond:'两个力在同一直线上、方向相反',var:'—',unit:'—',err:'方向写成较小的力的方向'},
+  {cat:'平衡',name:'二力平衡的条件',plain:true,expr:'同体、等大、反向、共线',sym:'作用在同一物体上',mean:'两个力大小相等、方向相反、作用在同一直线上，物体保持静止或匀速直线运动。',cond:'物体只受两个力',var:'—',unit:'—',err:'把相互作用力当成平衡力',mnem:'同体、等大、反向、共线'}
+ ],
+ experiments:[
+  {id:'e8-1',title:'探究滑动摩擦力大小与哪些因素有关',tag:'探究类必做实验 4.2.2',
+   std:'4.2.2「探究滑动摩擦力大小与哪些因素有关」；2.2.3「……探究并了解滑动摩擦力的大小与哪些因素有关。」',
+   principle:'二力平衡：水平匀速拉动时，拉力等于滑动摩擦力。控制变量：一次只改一个因素。',
+   gear:'弹簧测力计、长方体木块、砝码、长木板、毛巾、棉布。',
+   steps:['用测力计水平匀速拉动木块，读出示数。','在木块上加砝码，改变压力，再测。','把木板换成棉布、毛巾，压力不变，再测。','把木块侧放（改变接触面积），再测，看摩擦力变不变。'],
+   control:'探究与压力的关系时，接触面粗糙程度不变；探究与粗糙程度的关系时，压力不变。',
+   asks:'为什么要水平匀速拉；由哪两次得出哪个结论；结论怎样写；与接触面积、速度是否有关；装置改进（拉动木板）的好处；由生活经验提出猜想。',
+   loss:'没有匀速；拉力不水平；结论漏前提；把接触面积当成影响因素。',
+   written:'2025 年第 18 题（6 分）。',
+   op:'2026 年实验操作考试物理考题中没有这一项（据第三方整理的题单）。'},
+  {id:'e8-2',title:'探究阻力对物体运动的影响',tag:'课本实验，非课标必做',
+   std:'课标无单列的必做实验；属 2.2.5「通过实验和科学推理，认识牛顿第一定律」。',
+   principle:'控制小车到达水平面时的速度相同，比较在阻力不同的表面上滑行的距离，再科学推理。',
+   gear:'斜面、小车、毛巾、棉布、木板、刻度尺。',
+   steps:['让小车从斜面同一高度由静止滑下。','分别在毛巾、棉布、木板表面上，标出小车停下的位置。','比较滑行距离，推理：阻力为零时小车将怎样运动。'],
+   control:'小车到达水平面时的速度相同（同一高度、由静止释放）。',
+   asks:'为什么从同一高度由静止滑下；阻力越小，滑行越远说明什么；推理得出的结论；这个结论能否用实验直接验证。',
+   loss:'把推理结论说成是实验直接得出的；「同一高度」的目的说不清。',
+   written:'近 5 年已核对的河南笔试未见此实验。',
+   op:'—'}
+ ],
+ compares:[
+  {title:'平衡力 ／ 相互作用力',cols:['','平衡力','相互作用力'],rows:[
+   ['相同点','大小相等、方向相反、作用在同一直线上','大小相等、方向相反、作用在同一直线上'],
+   ['作用在','同一个物体上','两个物体上'],['一个力消失','另一个可以还在','同时消失'],['例子','静止的书：重力和支持力','书对桌面的压力和桌面对书的支持力']]},
+  {title:'滑动摩擦力：有关 ／ 无关',cols:['','有关','无关'],rows:[['因素','压力大小、接触面的粗糙程度','接触面积大小、运动速度']]},
+  {title:'惯性 ／ 牛顿第一定律',cols:['','惯性','牛顿第一定律'],rows:[['是什么','物体的性质','描述不受力时怎样运动的规律'],['适用','任何物体、任何时候','物体不受力时'],['大小','只与质量有关','—']]}
+ ],
+ pending:[
+  '新版课本正文未取得：各知识点归到哪一节；第 4 节「同一直线上二力的合成」的具体写法 ⓘ。',
+  '2026 年第 6、8 题题干未取得（章级统计记在本章），可能涉及惯性、平衡或摩擦。',
+  '2025 年第 18 题只取得第 (1) 问，其余设问待核对。'
+ ],
+ sources:[
+  '课标条目原文：2.2.3、2.2.4、2.2.5（转录：mm.edrawsoft.cn/template/300860）；必做实验 4.2.2（转录：mm.edrawsoft.cn/template/402803）',
+  '2022 年第 12、16 题：七七文库 m.77wenku.com/p-216825.html',
+  '2023 年第 5、8、15 题：七彩学科网《2023 年河南省中考物理试卷真题及答案详解》7cxk.com/p-3402902.html；教习网真题汇编 51jiaoxi.com/doc-14668267.html',
+  '2024 年第 8、12、16 题：全品《河南省 2024 年初中学业水平考试物理试题》解析 ebook.canpoint.net',
+  '2025 年第 6、18 题：21 世纪教育网《河南省 2025 年中考物理真题》zy.21cnjy.com/23311309',
+  '2026 年第 4、20 题：21 世纪教育网扫描版 zy.21cnjy.com/26016752'
+ ],
+ blocks:{
+  'k8-1':[{t:'trap',wrong:'踢出去的足球在草地上越滚越慢，最后停下来，说明物体的运动要靠力来维持。',
+    why:'足球停下来，是因为受到草地的摩擦力和空气阻力，这些力改变了它的运动状态。阻力越小，球滚得越远；如果完全没有阻力，球会一直滚下去。',
+    right:'力不是维持物体运动的原因，而是改变物体运动状态的原因。'}],
+  'k8-2':[{t:'trap',wrong:'汽车速度越大越难停下来，说明速度越大，惯性越大。',
+    why:'惯性是物体保持原来运动状态的性质，大小只由质量决定。速度大的车难停下，是因为要把更大的速度减到零，需要更长的时间和距离，不是惯性变大了。',
+    right:'惯性的大小只与质量有关，与速度无关。'},
+   {t:'life',icon:'bus',title:'公交车急刹车时，乘客为什么向前倾？',rows:[
+    ['现象','车突然刹车，站着的乘客身体向前倾，抓紧扶手才站稳。'],
+    ['谁在变','乘客脚的运动状态和上身的运动状态不一样了。'],
+    ['怎么变','原来人和车一起向前运动；刹车时，脚随车很快停下，上身由于惯性还要保持向前运动的状态，所以向前倾。'],
+    ['对应规律','一切物体都有惯性。']]}]
+ }
+};
+Object.assign(window.EXAM,{
+ 'k8-1':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未单独考这个实验和定律',unk:'2026 年第 6、8 题题干未取得'},
+ 'k8-2':{tier:'高频',count:'4/5 + ?',hits:[
+   ['2022','12','选择','选项：绳断后物块由于惯性继续运动'],
+   ['2023','8','选择','选项：毽子「受到惯性作用」（错误说法）'],
+   ['2024','8','选择','系安全带防止的是乘客的惯性带来的伤害'],
+   ['2025','6','填空','起跳后人由于惯性继续向前运动']],none:'',unk:'2026 年第 6、8 题题干未取得'},
+ 'k8-3':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2022','16','作图','文具袋静止时，拉力与重力二力平衡'],
+   ['2023','8、15','选择；作图','选项：毽子在最高点受力平衡（错误）；随车匀速运动的货物受力平衡'],
+   ['2026','20','综合应用','拖拉机匀速直线前进，牵引力等于阻力']],none:'2024、2025 年未单独考',unk:'2026 年第 6、8 题题干未取得'},
+ 'k8-4':{tier:'中频',count:'1/5 + ?',hits:[['2024','12','选择','选项：水杯对木板的压力和木板对水杯的支持力是平衡力（错误，是相互作用力）']],none:'2022、2023、2025 年未考',unk:'2026 年第 6、8 题题干未取得'},
+ 'k8-5':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2022','12','选择','选项：物块沿斜面向上运动时，摩擦力沿斜面向下（正确）'],
+   ['2023','5','填空','黑板擦沿竖直黑板下落是否受摩擦力，说明理由'],
+   ['2024','16','作图','手向左滑，桌面对手的摩擦力向右']],none:'2025 年考的是影响因素（见下一条）',unk:'2026 年第 6、8 题题干未取得'},
+ 'k8-6':{tier:'中频',count:'1/5',hits:[['2025','18','实验探究，6 分','由生活经验猜想；测量滑动摩擦力；控制变量']],none:'2022–2024、2026 年实验题中没有这个实验',unk:''},
+ 'k8-7':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未考',unk:'2026 年第 6、8 题题干未取得'},
+ 'k8-8':{tier:'中频',count:'1/5',hits:[['2026','4','填空','两人沿同一方向拉车（300 N、260 N），求车受到绳子的拉力（560 N）']],none:'新增一节，2022–2025 年考生用旧教材，没有机会考',unk:''}
+});
+window.BRIDGE.push(
+ {id:'b8-1',ch:8,level:'了解',fix:true,
+  junior:'摩擦力的方向与物体相对运动的方向相反（题目里常说成「与运动方向相反」）。',
+  senior:'严格说，滑动摩擦力与「相对运动」方向相反，静摩擦力与「相对运动趋势」方向相反；摩擦力可以和物体的运动方向相同（是动力）。',
+  ref:'必修第一册 第三章 第 2 节 摩擦力',
+  now:'现在就按「相对运动方向」判断，不要只看物体往哪走。'},
+ {id:'b8-2',ch:8,level:'了解',fix:true,
+  junior:'只学同一直线上的二力合成：同向相加，反向相减。',
+  senior:'不在同一直线上的两个力，用平行四边形定则求合力；一个力也可以分解成两个力。',
+  ref:'必修第一册 第三章 第 4 节 力的合成和分解',
+  now:'了解即可。中招只考同一直线。'},
+ {id:'b8-3',ch:8,level:'了解',fix:false,
+  junior:'力是改变物体运动状态的原因；惯性只与质量有关。',
+  senior:'用牛顿第二定律 F = ma 定量描述：合力越大、质量越小，速度变化越快。',
+  ref:'必修第一册 第四章 第 3 节 牛顿第二定律',
+  now:'了解即可。'}
+);
+})();
+</script>
+
+<!-- ============ 数据层：第 9 章（正文、考频、高中衔接） ============ -->
+<script>
+/* ============ 第九章 压强（八下）：正文、考频、高中衔接 ============ */
+(function(){
+const p=v('p'), F=v('F'), S=v('S'), r=v('ρ'), g=v('g'), h=v('h');
+window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===9)c.ready=true;}));
+window.CH9={
+ no:9,name:'压强',book:'八年级下册',
+ law:`${p} = ${fr(F,S)}<span class="law2">液体：${p} = ${r}${g}${h}</span>`,
+ lawSVG:'<tspan font-style="italic">p</tspan> = <tspan font-style="italic">F</tspan> / <tspan font-style="italic">S</tspan>',
+ lawTxt:'<i>p</i> = <i>F</i> / <i>S</i>',
+ heroFig:'depth',heroCap:'液体压强看深度：从自由液面竖直向下量到该点（示意图）。',
+ intro:'压强是课标里用「理解」要求的三个概念之一，河南卷近 5 年每年的第 20 题都有一问求压强（展品、无人机、机器人、拖拉机）。液体压强和大气压强常出现在选择、填空和实验题里，还常和第十章浮力放在一道选择题中。',
+ expNote:'',
+ formulaNote:'面积单位：1 cm² = 10⁻⁴ m²；1 Pa = 1 N/m²。',
+ bridgeNote:'依据：人教版高中物理（2019 版）。压强在必修中不再深化。',
+ sections:[
+  {no:1,name:'压强',cards:['k9-1','k9-2']},
+  {no:2,name:'液体的压强',cards:['k9-3','k9-4','k9-5']},
+  {no:3,name:'大气压强',cards:['k9-6']},
+  {no:4,name:'跨学科实践：制作简易活塞式抽水机',cards:['k9-8']},
+  {no:5,name:'流体压强与流速的关系',cards:['k9-7']}
+ ],
+ secNote:'知识点归到哪一节，是按课标和教材通行内容排的；新版课本正文还没拿到，以课本为准 ⓘ。第 4 节是新增的跨学科实践。',
+ scores:[
+  ['2022','第 2 题（填空）：吸盘与大气压；第 10 题选项：密度计底部压强；第 20 题（综合应用）：求展品对台面的压强','一空 + 选项 + 一问'],
+  ['2023','第 3 题（填空）：拔火罐与大气压；第 13 题选项：杯底、桌面受到的压强；第 20 题（综合应用）：无人机的压强','一空 + 选项 + 一问'],
+  ['2024','第 12 题（选择）：压力与重力、压强计算；第 18 题（实验探究）：探究液体压强与哪些因素有关','2 + 6 = 8 分'],
+  ['2025','第 3 题（填空）：大气压；第 13 题选项：船底受到的压强；第 20 题（综合应用）：机器人的压强','一空 + 选项 + 一问'],
+  ['2026','第 11 题（题干未取得）；第 20 题（综合应用）：由压强求拖拉机与地面的接触面积','一问']
+ ],
+ scoreNote:'综合应用题中求压强的那一问一般 2–3 分（2026 年第 20 题第 (2) 问 3 分）。',
+ cards:[
+ {id:'k9-1',name:'压力与压强（p = F/S）',star:5,diff:'中',
+  std:{verb:'理解',ref:'2.2.7',text:'2.2.7「通过实验，理解压强。知道增大和减小压强的方法，并了解其在生产生活中的应用。」'},
+  core:`垂直作用在物体表面上的力叫压力，方向<b>垂直于接触面</b>指向被压的物体。压力的作用效果与压力大小和受力面积有关，用压强表示：${M(`${p} = ${fr(F,S)}`)}，单位帕斯卡（Pa），${M('1 Pa = 1 N/m²')}。压力不是重力：只有物体放在<b>水平面</b>上、竖直方向没有别的力时，压力的大小才等于重力。计算时 ${S} 是<b>实际接触面积</b>（如两只脚、四个轮子的总面积），单位要换成 m²。`,
+  starWhy:'课标原文用「理解」的三处之一；近 5 年每年都考，第 20 题年年有一问求压强，评 ★5。',
+  types:'综合应用、选择',pts:'综合题一问约 2–3 分；选择题 2 分',
+  ex:{q:'质量为 12 kg 的展品放在水平台面上，与台面的接触面积为 40 cm²，台面能承受的最大压强为 4×10⁴ Pa（g 取 10 N/kg）。',
+   steps:[`压力 = 重力：${M('F = G = mg = 12 kg × 10 N/kg = 120 N')}。`,`${M('S = 40 cm² = 4×10⁻³ m²')}。`,`${M(`${p} = ${fr('120 N','4×10⁻³ m²')} = 3×10⁴ Pa`)}，小于 4×10⁴ Pa，台面不会被压坏。`]},
+  pitfalls:['cm² 换 m² 乘 10⁻⁴，不是 10⁻²。','受力面积取「接触」的那部分，不是物体的底面积，也不是桌面的面积。','压力的大小不一定等于重力（斜面上、有人往下按时都不等）。']},
+
+ {id:'k9-2',name:'增大和减小压强的方法',star:2,diff:'易',
+  std:{verb:'知道',ref:'2.2.7',text:'2.2.7「……知道增大和减小压强的方法，并了解其在生产生活中的应用。」'},
+  core:`由 ${M(`${p} = ${fr(F,S)}`)}：<b>增大压强</b>，可以增大压力或减小受力面积（刀刃磨得很薄、图钉尖很尖）；<b>减小压强</b>，可以减小压力或增大受力面积（书包带做得宽、坦克装履带、铁轨下铺枕木）。`,
+  starWhy:'近 5 年已核对的河南卷未单独考，评 ★2。',
+  types:'选择（选项）、填空',pts:'—',
+  ex:{q:'图钉帽面积大、图钉尖很尖，各有什么作用？',
+   steps:['手按图钉帽：受力面积大，减小对手的压强。','图钉尖：受力面积很小，增大对木板的压强，容易按进去。','手对图钉帽、图钉尖对木板的压力大小相等，作用效果不同是因为受力面积不同。']},
+  pitfalls:['「压强大小」和「压力大小」不要混：压力相同，受力面积越小压强越大。']},
+
+ {id:'k9-3',name:'液体压强的特点与 p = ρgh',star:4,diff:'中',
+  std:{verb:'探究',ref:'2.2.8',text:'2.2.8「探究并了解液体压强与哪些因素有关。知道大气压强及其与人类生活的关系。了解流体压强与流速的关系及其在生产生活中的应用。」'},
+  core:`液体内部向<b>各个方向</b>都有压强；在同一深度，向各个方向的压强<b>相等</b>；深度越大，压强越大；深度相同时，液体密度越大，压强越大。公式：${M(`${p} = ${r}${g}${h}`)}，${h} 是<b>深度</b>：从<b>自由液面</b>竖直向下量到该点的距离，不是到容器底的高度。液体压强只与液体密度和深度有关，与容器的形状、液体的总重无关。${FIG('depth')}`,
+  starWhy:'近 5 年有 4 年考到（2022、2023、2025 选择题选项，2024 实验探究题），高频，评 ★4。',
+  types:'选择（选项）、实验探究、填空',pts:'选择题中的一个选项；实验题 6 分（2024 年）',
+  ex:{q:'水深 0.5 m 的游泳池，求池底受到水的压强；池底一个面积为 0.02 m² 的出水口盖受到的压力（g 取 10 N/kg）。',
+   steps:[`${M(`${p} = ${r}${g}${h} = 1.0×10³ kg/m³ × 10 N/kg × 0.5 m = 5×10³ Pa`)}。`,`${M(`${F} = ${p}${S} = 5×10³ Pa × 0.02 m² = 100 N`)}。`,'液体的压力要先求压强，再用 F = pS（与固体相反）。']},
+  pitfalls:['深度从自由液面量起，不是从容器底量起。','液体对容器底的压力不一定等于液体的重力（上大下小、上小下大的容器都不等）。','往容器里放入物体，液面升高，底部受到的液体压强变大。']},
+
+ {id:'k9-4',name:'探究液体压强与哪些因素有关（实验）',star:4,diff:'中',
+  std:{verb:'探究',ref:'2.2.8；必做实验 4.2.3',text:'2.2.8「探究并了解液体压强与哪些因素有关。……」4.2.3「探究液体压强与哪些因素有关。」'},
+  core:`用 U 形管压强计：探头的橡皮膜受到压强，U 形管两侧液面出现高度差，<b>高度差越大，压强越大</b>（转换法）。实验前检查装置气密性：用手按压橡皮膜，液面高度差明显变化才说明不漏气；不按时两侧液面应相平。控制变量：只改深度、只改方向、只改液体密度，分别比较高度差。`,
+  starWhy:'课标必做实验；2024 年第 18 题以实验探究大题（6 分）出现，评 ★4。',
+  types:'实验探究',pts:'整道实验题 6 分（2024 年）',
+  ex:{q:'探头在水中同一深度，朝上、朝下、朝侧面，U 形管高度差都相同；放到更深处，高度差变大；换成盐水、深度不变，高度差更大。',
+   steps:['同一深度各方向高度差相同：同种液体同一深度，各方向压强相等。','越深高度差越大：液体压强随深度增加而增大。','换盐水更大：深度相同时，液体密度越大，压强越大。']},
+  pitfalls:['比较液体密度的影响时，深度要相同。','按压橡皮膜时液面高度差几乎不变，说明漏气，要重新安装。','能支持「液体压强与深度有关」的生活现象：拦河坝上窄下宽。']},
+
+ {id:'k9-5',name:'连通器',star:2,diff:'易',
+  std:{verb:'（无单列条目）',ref:'2.2.8 的内容',text:'课标无单列条目，属 2.2.8「液体压强」的内容。'},
+  core:`上端开口、下端连通的容器叫连通器。连通器里装<b>同种液体</b>，液体不流动时，各容器中的液面总是<b>相平</b>的。应用：茶壶、锅炉水位计、乳牛自动喂水器、船闸（船闸是世界上最大的连通器）。`,
+  starWhy:'近 5 年已核对的河南卷未考，评 ★2。',
+  types:'选择（选项）',pts:'—',
+  ex:{q:'茶壶的壶嘴为什么不能比壶身低很多？',
+   steps:['壶嘴和壶身构成连通器，水静止时两边液面相平。','壶嘴太低，水装到壶嘴口的高度就会溢出，壶里装不满。']},
+  pitfalls:['「相平」的条件：同种液体、静止。','U 形管压强计的一端是封闭的（连着探头），使用时不是连通器。']},
+
+ {id:'k9-6',name:'大气压强',star:4,diff:'易',
+  std:{verb:'知道',ref:'2.2.8',text:'2.2.8「……知道大气压强及其与人类生活的关系。……」'},
+  core:`空气受重力且具有流动性，所以大气对浸在其中的物体有压强，叫大气压强。马德堡半球实验证明了它的存在；托里拆利实验第一次测出了它的大小：标准大气压约 ${M('1.013×10⁵ Pa')}，相当于约 760 mm 高的水银柱产生的压强。大气压随<b>高度增加而减小</b>；液体的沸点随气压减小而降低，所以高原上要用高压锅煮饭。吸盘、拔火罐、用吸管喝饮料、钢笔吸墨水，都是利用大气压。`,
+  starWhy:'近 5 年有 3 年考到（2022 吸盘、2023 拔火罐、2025 第 3 题），多为填空，评 ★4。',
+  types:'填空',pts:'填空每空 1 分',
+  ex:{q:'用吸管喝饮料时，饮料是怎样上来的？',
+   steps:['吸气时，吸管内的空气被吸走，管内气压变小。','杯中液面上方的大气压大于管内气压。','饮料在大气压的作用下被压进嘴里，不是被「吸力」吸上来的。']},
+  pitfalls:['是大气把东西「压」上去、「压」在上面，不是「吸」。','高度越高，大气压越低，水的沸点越低。']},
+
+ {id:'k9-7',name:'流体压强与流速的关系',star:3,diff:'易',
+  std:{verb:'了解',ref:'2.2.8',text:'2.2.8「……了解流体压强与流速的关系及其在生产生活中的应用。」'},
+  core:`液体和气体都能流动，统称流体。在流体中，<b>流速越大的位置，压强越小</b>。应用和现象：飞机机翼上表面凸起，空气流过上表面速度大、压强小，形成向上的压力差（升力）；火车站台的安全线；两艘船并排高速行驶容易相撞；向两张纸中间吹气，纸向中间靠拢。注意孔明灯、热气球升空靠的是浮力，不是流速。`,
+  starWhy:'2023 年第 10 题有一个选项把孔明灯升空错说成流体压强与流速的关系，中频，评 ★3。',
+  types:'选择（选项）、填空',pts:'选择题中的一个选项',
+  ex:{q:'为什么人在火车站台候车时要站在安全线以外？',
+   steps:['列车高速驶过时，靠近列车一侧的空气流速大、压强小。','人身后的空气流速小、压强大。','前后压强差会把人推向列车，所以要站在安全线外。']},
+  pitfalls:['流速大的地方压强小，不是大。','热气球、孔明灯靠浮力升空；飞机靠机翼的升力。']},
+
+ {id:'k9-8',name:'制作简易活塞式抽水机（跨学科实践）',star:2,diff:'中',
+  std:{verb:'（跨学科实践）',ref:'2.2.8 的应用',text:'课标无单列条目，属 2.2.8「知道大气压强及其与人类生活的关系」的应用；新版课本把它设为第 4 节跨学科实践 ⓘ。'},
+  core:`活塞式抽水机靠<b>大气压</b>把水压上来：活塞上提时，活塞下方空间变大、气压变小，下方的阀门打开，水在外面大气压的作用下被压进筒里；活塞下压时，下面的阀门关闭、活塞上的阀门打开，水到活塞上面；再上提时，活塞上面的水被提起从出水口流出。标准大气压大约只能支持 10 m 高的水柱，所以这种抽水机抽水的高度有限。`,
+  starWhy:'新增的跨学科实践，近 5 年没有机会考到；按「新增，2026 年起可考」处理，评 ★2。',
+  types:'—',pts:'—',
+  ex:{q:'井水水面离地面 12 m，能用活塞式抽水机把水抽上来吗？',
+   steps:['标准大气压约 1.013×10⁵ Pa，能支持的水柱高约 1.013×10⁵ Pa ÷ (1.0×10³ kg/m³ × 10 N/kg) ≈ 10 m。','12 m 超过了这个高度，抽不上来。']},
+  pitfalls:['抽水机不是把水「吸」上来，是大气压把水压上来。','阀门的开关顺序要和活塞的运动方向对应。']}
+ ],
+ formulas:[
+  {cat:'压强',name:'压强',expr:`${p} = ${fr(F,S)}`,sym:`${p}：压强，Pa；${F}：压力，N；${S}：受力面积，m²`,mean:'单位面积上受到的压力，表示压力的作用效果。',cond:'固体、液体、气体都适用',var:`${F} = ${p}${S}；${S} = ${F} / ${p}`,unit:'1 Pa = 1 N/m²；1 cm² = 10⁻⁴ m²；1 kPa = 10³ Pa',err:'cm² 没换成 m²；把物体底面积当成受力面积'},
+  {cat:'压强',name:'液体压强',expr:`${p} = ${r}${g}${h}`,sym:`${r}：液体密度，kg/m³；${h}：深度，m`,mean:'液体压强只与液体密度和深度有关。',cond:'静止的液体',var:`${h} = ${p} / (${r}${g})`,unit:'1 cm = 10⁻² m',err:'把到容器底的距离当成深度'},
+  {cat:'压强',name:'标准大气压',plain:true,expr:'约 1.013×10⁵ Pa',sym:'相当于约 760 mm 高的水银柱；约 10 m 高的水柱',mean:'托里拆利实验测得。',cond:'海平面附近',var:'—',unit:'—',err:'—'}
+ ],
+ experiments:[
+  {id:'e9-1',title:'探究液体压强与哪些因素有关',tag:'探究类必做实验 4.2.3',fig:'depth',
+   std:'4.2.3「探究液体压强与哪些因素有关。」2.2.8「探究并了解液体压强与哪些因素有关。……」',
+   principle:'转换法：用 U 形管两侧液面的高度差反映液体压强的大小。控制变量：一次只改一个因素。',
+   gear:'U 形管压强计、大烧杯、水、盐水、刻度尺。',
+   steps:['检查气密性，使 U 形管两侧液面相平。','探头放入水中某一深度，改变朝向，比较高度差。','改变深度，比较高度差。','换成盐水，保持深度相同，比较高度差。'],
+   control:'探究与深度的关系，液体和方向不变；探究与方向的关系，深度和液体不变；探究与液体密度的关系，深度和方向不变。',
+   asks:'由生活现象提出猜想；实验前检查什么；比较哪两次得出哪个结论；保持什么不变；怎样让高度差更明显。',
+   loss:'比较液体密度时深度没控制相同；把探头到容器底的距离当成深度；结论漏「同种液体」「同一深度」等前提。',
+   written:'2024 年第 18 题（6 分）。',
+   op:'2026 年实验操作考试副实验「探究液体内部压强与液体深度的关系」（6 分，据第三方整理的题单）。'}
+ ],
+ compares:[
+  {title:'固体压强 ／ 液体压强：计算顺序',cols:['','固体（放在水平面上）','液体'],rows:[
+   ['先求','压力 F = G','压强 p = ρgh'],['再求','压强 p = F/S','压力 F = pS'],['原因','压力容易求','液体对底的压力不一定等于液体重力']]},
+  {title:'压力 ／ 重力',cols:['','压力','重力'],rows:[
+   ['施力物体','相互挤压的物体','地球'],['方向','垂直于接触面','竖直向下'],['大小','不一定等于重力','G = mg'],['什么时候相等','物体放在水平面上、竖直方向只受重力和支持力','']]},
+  {title:'大气压的应用',cols:['现象','怎样利用大气压'],rows:[
+   ['吸盘','挤出里面的空气，外面的大气压把吸盘压在墙上'],['用吸管喝饮料','管内气压变小，大气压把饮料压上来'],['拔火罐','罐内空气受热后冷却，气压变小，大气压把罐压在皮肤上'],['活塞式抽水机','活塞上提，下方气压变小，大气压把水压进去']]}
+ ],
+ pending:[
+  '新版课本正文未取得：各知识点归到哪一节；第 4、5 节的顺序（目录为抽水机在前）ⓘ。',
+  '2026 年第 11 题题干未取得（章级统计记在本章）。',
+  '2023、2025 年第 20 题求压强那一问的细节和分值未取得。'
+ ],
+ sources:[
+  '课标条目原文：2.2.7、2.2.8（转录：mm.edrawsoft.cn/template/300860）；必做实验 4.2.3（转录：mm.edrawsoft.cn/template/402803）',
+  '2022 年第 2、10、20 题：七七文库 m.77wenku.com/p-216825.html',
+  '2023 年第 3、10、13、20 题：七彩学科网 7cxk.com/p-3402902.html；教育宝 jiaoyubao.cn/baike/6865.html；河南省教育考试院试题评价',
+  '2024 年第 12、18 题：全品《河南省 2024 年初中学业水平考试物理试题》解析 ebook.canpoint.net',
+  '2025 年第 3、13、20 题：试题评析 zizzs.com/gk/zhongkao/202474.html；21 世纪教育网 zy.21cnjy.com/23311309',
+  '2026 年第 20 题：21 世纪教育网扫描版答案 zy.21cnjy.com/26016752；操作考试题单：搜狐转载 sohu.com/a/1005110377_472787（第三方整理）'
+ ],
+ blocks:{
+  'k9-1':[{t:'trap',wrong:'压力就是重力。',
+    why:'压力是物体之间相互挤压产生的力，方向垂直于接触面；重力是地球的吸引，方向竖直向下。把手按在竖直的墙上，对墙的压力和手的重力毫无关系；物体放在斜面上，压力也小于重力。',
+    right:'只有物体放在水平面上、竖直方向只受重力和支持力时，压力的大小才等于重力。'}],
+  'k9-3':[{t:'trap',wrong:'容器里的水越多（越重），水对容器底的压强越大。',
+    why:'液体压强 p = ρgh 只看液体密度和深度。一个细高的瓶子装的水少，但水深，底部压强反而比一个装水多但很浅的盆大。',
+    right:'液体压强只与液体密度和深度有关，与液体的总重、容器的形状无关。'}],
+  'k9-6':[{t:'life',icon:'pot',title:'在高原上为什么要用高压锅煮饭？',rows:[
+    ['现象','在高原上用普通锅煮饭，水早早就开了，饭却煮不熟。'],
+    ['谁在变','大气压和水的沸点。'],
+    ['怎么变','海拔越高，大气压越低，水的沸点越低（低于 100 ℃），饭不容易熟；高压锅把锅内气压升高，沸点也升高，饭就能煮熟。'],
+    ['对应规律','大气压随高度增加而减小；液体的沸点随气压增大而升高。']]}]
+ }
+};
+Object.assign(window.EXAM,{
+ 'k9-1':{tier:'必考',count:'5/5',hits:[
+   ['2022','20','综合应用','展品对台面的压强，判断台面会不会被压坏'],
+   ['2023','20','综合应用','无人机：压强（设问细节未取得）'],
+   ['2024','12','选择','压力不是重力；水杯对木板的压强（正确选项）'],
+   ['2025','20','综合应用','人形机器人：压强'],
+   ['2026','20','综合应用，3 分','F = G，由压强求拖拉机与地面的接触面积']],none:'',unk:''},
+ 'k9-2':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未单独考',unk:'2026 年第 11 题题干未取得'},
+ 'k9-3':{tier:'高频',count:'4/5 + ?',hits:[
+   ['2022','10','选择','选项：两支密度计底部受到水的压强'],
+   ['2023','13','双选','选项：杯底受到水的压强'],
+   ['2024','18','实验探究，6 分','液体压强的特点：深度、方向、液体密度'],
+   ['2025','13','双选','选项：船内石头增多时，船底受到水的压强变大（正确）']],none:'',unk:'2026 年第 11 题题干未取得'},
+ 'k9-4':{tier:'中频',count:'1/5',hits:[['2024','18','实验探究，6 分','生活现象、液面相平、深度与方向、控制深度相同比较液体密度、换 U 形管中的液体']],none:'2022、2023、2025、2026 年实验题中没有这个实验',unk:''},
+ 'k9-5':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未考',unk:'2026 年第 11 题题干未取得'},
+ 'k9-6':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2022','2','填空','吸盘难拉开，说明大气压的存在'],
+   ['2023','3','填空','拔火罐时罐子吸在皮肤上是大气压的作用'],
+   ['2025','3','填空','大气压强（设问细节未取得）']],none:'2024 年未考',unk:'2026 年第 11 题题干未取得'},
+ 'k9-7':{tier:'中频',count:'1/5 + ?',hits:[['2023','10','选择','选项：孔明灯升空利用了流体压强与流速的关系（错误）']],none:'2022、2024、2025 年未考',unk:'2026 年第 11 题题干未取得'},
+ 'k9-8':{tier:'低频',count:'0/5',hits:[],none:'新增的跨学科实践，2022–2026 年未考（新增，2026 年起可考）',unk:''}
+});
+window.BRIDGE.push(
+ {id:'b9-1',ch:9,level:'了解',fix:false,
+  junior:'大气压是因为空气受重力且能流动；用 p = F/S 计算压强。',
+  senior:'从分子的角度解释气体压强：大量气体分子不停地撞击器壁，对器壁产生持续的压力；还会学到气体的压强、体积和温度之间的定量关系。',
+  ref:'选择性必修第三册（超出必修）ⓘ',
+  now:'了解即可。'}
+);
+})();
+</script>
+
+<!-- ============ 数据层：第 10 章（正文、考频、高中衔接） ============ -->
+<script>
+/* ============ 第十章 浮力（八下）：正文、考频、高中衔接 ============ */
+(function(){
+const Fb=v('F','浮'), G=v('G'), Gp=v('G','排'), rl=v('ρ','液'), Vp=v('V','排'), g=v('g');
+window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===10)c.ready=true;}));
+window.CH10={
+ no:10,name:'浮力',book:'八年级下册',
+ law:`${Fb} = ${Gp}<span class="law2">= ${rl}${g}${Vp}</span>`,
+ lawSVG:'<tspan font-style="italic">F</tspan><tspan font-size="15" dy="5">浮</tspan><tspan dy="-5"> = </tspan><tspan font-style="italic">G</tspan><tspan font-size="15" dy="5">排</tspan>',
+ lawTxt:'<i>F</i><sub>浮</sub> = <i>G</i><sub>排</sub>',
+ heroFig:'float',heroCap:`称重法：${M(`${Fb} = ${G} − ${v('F')} = 2.7 N − 1.7 N = 1.0 N`)}（数据为原创示例）`,
+ intro:'第九章学了液体压强：越深，压强越大。浸在液体里的物体，下表面比上表面深，受到向上的压力更大，这个压力差就是浮力。这一章回答两个问题：浮力有多大（阿基米德原理），物体是浮还是沉（浮沉条件）。河南卷近 5 年几乎每年有一道浮力选择题，常和液体压强放在一起考。',
+ expNote:'称重法的装置见右。',
+ formulaNote:'g 一般取 10 N/kg，以题目给的为准。',
+ bridgeNote:'依据：人教版高中物理（2019 版）必修第一册。',
+ sections:[
+  {no:1,name:'浮力',cards:['k10-1','k10-2','k10-3']},
+  {no:2,name:'阿基米德原理',cards:['k10-4']},
+  {no:3,name:'物体的浮沉条件及应用',cards:['k10-5','k10-6','k10-7']},
+  {no:4,name:'跨学科实践：制作微型密度计',cards:['k10-8']}
+ ],
+ secNote:'知识点归到哪一节，是按课标和教材通行内容排的；新版课本正文还没拿到，以课本为准 ⓘ。第 3 节节名两个来源不一致（「及应用」「及其应用」）ⓘ。',
+ scores:[
+  ['2022','第 10 题（选择）：同一杯水中漂浮的两支自制密度计，比较浮力、重力、底部压强和刻度','2 分'],
+  ['2023','第 13 题（双选）：水中的橘子，比较浮力与重力、杯底和桌面受到的压强','2 分'],
+  ['2024','第 10 题（选择）：怀丙打捞铁牛，船排开水的体积越来越小，比较三个位置的浮力','2 分'],
+  ['2025','第 13 题（双选）：曹冲称象，船排开的水、船底压强、加石头时浮力的变化','2 分'],
+  ['2026','第 12–16 题题干缺失，是否考到浮力不能确定','—']
+ ],
+ scoreNote:'这几道都是选择题，每题 2 分；双选题选对但不全得 1 分。题里常混着第九章的液体压强。2023 年第 10 题的一个选项也涉及浮力（孔明灯），计入第 3 节。',
+ cards:[
+ {id:'k10-1',name:'浮力与称重法',star:3,diff:'易',
+  std:{verb:'认识',ref:'2.2.9',text:'2.2.9「通过实验，认识浮力。探究并了解浮力大小与哪些因素有关。知道阿基米德原理，能运用物体的浮沉条件说明生产生活中的有关现象。」'},
+  core:`浸在液体（或气体）里的物体，受到液体对它向上托的力，叫浮力。浮力的施力物体是液体，方向总是<b>竖直向上</b>。用弹簧测力计可以「称」出浮力：先在空气中测出物体的重力 ${G}，再把物体浸入液体，示数变小为 ${v('F')}。这时物体受三个力而静止：向上的拉力和浮力，向下的重力，所以 ${M(`${Fb} = ${G} − ${v('F')}`)}。这种方法叫称重法。`,
+  starWhy:'近 5 年已核对的河南卷没有单独考称重法；但它是必做实验 4.2.4 的测量方法，浮力计算也从它开始，按「课标有要求、近 5 年考得少」评 ★3。',
+  types:'实验探究的第一步（河南近 5 年未单独考）',pts:'—',
+  ex:{q:'用弹簧测力计挂一个金属块，在空气中示数为 2.7 N；把金属块浸没在水中，示数为 1.7 N。',
+   steps:[`浮力：${M(`${Fb} = ${G} − ${v('F')} = 2.7 N − 1.7 N = 1.0 N`)}。`,
+          '浮力的方向竖直向上，施力物体是水。',
+          '检查受力：向下的重力 2.7 N，向上的拉力 1.7 N 和浮力 1.0 N，向上的两个力加起来正好等于重力。']},
+  pitfalls:['示数变小，不是物体的重力变小了：重力不变，是多了一个向上的浮力分担。','浮力的方向永远竖直向上，不是「垂直于物体表面」，也不是「与运动方向相反」。','沉在杯底的物体，只要下面有液体，也受浮力。']},
+
+ {id:'k10-2',name:'浮力产生的原因',star:2,diff:'中',
+  std:{verb:'（无单列条目）',ref:'2.2.9 的内容',text:'课标无单列条目，属 2.2.9「认识浮力」的内容；新版课本的写法待核对 ⓘ。'},
+  core:`液体对浸在其中的物体各个面都有压力。物体左右两侧在同一深度，压力互相抵消；下表面比上表面深，液体压强更大，所以向上的压力大于向下的压力，两者的差就是浮力：${M(`${Fb} = ${v('F','向上')} − ${v('F','向下')}`)}。所以说，浮力是液体压强随深度增大造成的。如果物体下表面和容器底（或河底）紧密贴合，下面没有液体，就没有向上的压力，也就不受浮力，例如插在河底泥里的桥墩。`,
+  starWhy:'近 5 年已核对的河南卷未考；它把第九章液体压强和浮力连起来，也能解释「浸没后浮力与深度无关」，评 ★2。',
+  types:'选择（选项）、填空',pts:'—',
+  ex:{q:'一个正方体浸没在水中，上表面受到水的压力为 3 N，下表面受到水的压力为 8 N。',
+   steps:[`浮力：${M(`${Fb} = ${v('F','向上')} − ${v('F','向下')} = 8 N − 3 N = 5 N`)}。`,
+          '把它再往下按一段（仍浸没）：上、下表面都更深了，两个压力都变大，而且增加得一样多（深度增加相同、面积相同），差值还是 5 N。这就是「浸没后浮力与深度无关」的原因。']},
+  pitfalls:['「压力差」是下表面受到向上的压力减去上表面受到向下的压力，不是两个压强相减。','桥墩、陷进泥里的物体，下面没有液体托着，不受浮力。']},
+
+ {id:'k10-3',name:'探究浮力大小与哪些因素有关',star:3,diff:'中',
+  std:{verb:'探究',ref:'2.2.9；必做实验 4.2.4',text:'2.2.9「……探究并了解浮力大小与哪些因素有关。……」4.2.4「探究浮力大小与哪些因素有关。」'},
+  core:`用称重法测浮力，一次只改一个因素。结论：物体在液体中所受浮力的大小，跟它<b>浸在液体中的体积</b>有关，跟<b>液体的密度</b>有关：浸在液体中的体积越大、液体的密度越大，浮力就越大。物体<b>浸没以后</b>再往深处放，浮力不变，即浮力与浸没的深度无关。在浸在液体中的体积相同时，浮力也与物体本身的密度、形状无关。`,
+  starWhy:'课标必做实验；近 5 年已核对的河南笔试没有以它为实验大题，按「课标要求高、近 5 年考得少」评 ★3。',
+  types:'实验探究（河南近 5 年未作大题）',pts:'—',
+  ex:{q:'一个铝块重 2.7 N。浸入水中一半时示数 2.2 N；浸没时 1.7 N；浸没得更深时还是 1.7 N；浸没在盐水中时 1.5 N。',
+   steps:['四次的浮力依次是 0.5 N、1.0 N、1.0 N、1.2 N。','前两次：浸入的体积变大，浮力变大。','第二、三次：都已浸没，只是深度不同，浮力相同——与浸没深度无关。','第二、四次：都浸没，盐水密度比水大，浮力更大——与液体密度有关。']},
+  pitfalls:['「浸得越深浮力越大」只在没浸没之前成立，那时浸入的体积在变大；浸没以后再往下，浮力不变。','比较不同液体时，物体要都浸没，保证浸入的体积相同。','读数要等示数稳定；物体不能碰到杯底和杯壁。']},
+
+ {id:'k10-4',name:'阿基米德原理',star:4,diff:'中',
+  std:{verb:'知道',ref:'2.2.9',text:'2.2.9「……知道阿基米德原理，能运用物体的浮沉条件说明生产生活中的有关现象。」'},
+  core:`浸在液体中的物体受到向上的浮力，浮力的大小等于它排开的液体所受的重力：${M(`${Fb} = ${Gp}`)}。因为 ${M(`${Gp} = ${v('m','排')}${g} = ${rl}${Vp}${g}`)}，所以 ${M(`${Fb} = ${rl}${g}${Vp}`)}。这正好解释了上一节的结论：浮力只跟液体的密度和排开液体的体积有关。${Vp} 是物体<b>浸在液体里那部分</b>的体积：浸没时 ${M(`${Vp} = ${v('V','物')}`)}，有一部分露出液面时 ${M(`${Vp} < ${v('V','物')}`)}。阿基米德原理对气体同样适用。`,
+  starWhy:'近 5 年已核对的 4 年（2022–2025）的浮力选择题里都用到它，高频；主要出现在选择题，评 ★4。',
+  types:'选择（含双选）',pts:'选择题 2 分（双选题选对不全得 1 分）',
+  ex:{q:'体积为 200 cm³ 的铁块浸没在水中，g 取 10 N/kg。',
+   steps:[`先换单位：${M(`${Vp} = ${v('V','物')} = 200 cm³ = 2×10⁻⁴ m³`)}。`,
+          `${M(`${Fb} = ${v('ρ','水')}${g}${Vp} = 1.0×10³ kg/m³ × 10 N/kg × 2×10⁻⁴ m³ = 2 N`)}。`,
+          '如果让它一半露出水面，排开水的体积减半，浮力变为 1 N。']},
+  pitfalls:[`${Vp} 不一定等于物体的体积：物体有一部分露出液面时，${Vp} 比物体体积小。`,'cm³ 要先换成 m³：1 cm³ = 10⁻⁶ m³；密度用 kg/m³。','「排开的液体」是被物体占去位置的那部分液体，不一定等于溢出来的液体：容器没装满时，溢出的比排开的少。']},
+
+ {id:'k10-5',name:'物体的浮沉条件',star:4,diff:'中',
+  std:{verb:'能运用',ref:'2.2.9',text:'2.2.9「……能运用物体的浮沉条件说明生产生活中的有关现象。」'},
+  core:`浸没在液体中的物体，受到重力和浮力。${M(`${Fb} > ${G}`)}，物体上浮，最后有一部分露出液面、静止在液面上，叫<b>漂浮</b>；${M(`${Fb} = ${G}`)}，物体<b>悬浮</b>，可以停在液体内任何深度；${M(`${Fb} < ${G}`)}，物体下沉，最后沉底，这时还受容器底的支持力。漂浮和悬浮都是静止状态，都有 ${M(`${Fb} = ${G}`)}；区别是漂浮时 ${M(`${Vp} < ${v('V','物')}`)}，悬浮时 ${M(`${Vp} = ${v('V','物')}`)}。对实心物体，也可以比较密度：${M(`${v('ρ','物')} < ${rl}`)} 上浮，最终漂浮；${M(`${v('ρ','物')} = ${rl}`)} 悬浮；${M(`${v('ρ','物')} > ${rl}`)} 下沉。${FIG('sink')}`,
+  starWhy:'近 5 年有 3 年（2022、2023、2025）在选择题里考到，多为「漂浮时浮力等于重力」，高频，评 ★4。',
+  types:'选择（含双选）',pts:'选择题 2 分',
+  ex:{q:'同一个鸡蛋放进清水里沉底；往水里加盐并搅拌，鸡蛋慢慢上浮，最后漂浮。',
+   steps:[`清水中沉底：${M(`${Fb} < ${G}`)}。`,
+          `加盐后液体密度变大，鸡蛋浸没时 ${Vp} 不变，由 ${M(`${Fb} = ${rl}${g}${Vp}`)}，浮力变大，大于重力，就上浮。`,
+          `最后漂浮：${M(`${Fb} = ${G}`)}。所以漂浮时受到的浮力比沉底时大（重力没变）。`]},
+  pitfalls:['漂浮和悬浮都是浮力等于重力，不要以为「漂浮的物体浮力更大」。','比较两个物体的浮力：先看各自是漂浮、悬浮还是沉底，再决定用「浮力等于重力」还是用阿基米德原理。','比较密度判断浮沉只适用于实心物体；空心的铁球、轮船要比较浮力和重力。']},
+
+ {id:'k10-6',name:'浮沉条件的应用：轮船、潜水艇、气球',star:3,diff:'中',
+  std:{verb:'能运用',ref:'2.2.9',text:'2.2.9「……能运用物体的浮沉条件说明生产生活中的有关现象。」'},
+  core:`<b>轮船</b>：把钢铁做成空心的，能排开更多的水，浮力增大，所以能漂浮；漂浮时 ${M(`${Fb} = ${v('G','总')}`)}，装的货越多，吃水越深。排水量是轮船满载时排开水的质量。<b>潜水艇</b>：浸没后排开水的体积不变，浮力不变，靠向水舱充水或排水改变自身重力来下潜和上浮。<b>气球和飞艇</b>：充入密度比空气小的气体，使空气对它的浮力大于重力而升空。密度计见第 4 节。`,
+  starWhy:'2025 年曹冲称象考了「船上加石头，浮力怎么变」，2023 年有一个选项考孔明灯为什么能升空。中频，评 ★3。',
+  types:'选择（含双选）',pts:'选择题 2 分',
+  ex:{q:'一艘轮船从长江驶入大海（海水密度比江水大）。',
+   steps:[`在江里、海里都漂浮：${M(`${Fb} = ${G}`)}，船的重力没变，所以浮力不变。`,
+          `由 ${M(`${Vp} = ${Fb} / (${rl}${g})`)}，海水密度大，排开海水的体积小，船身会上浮一些。`]},
+  pitfalls:['潜水艇靠改变自身重力，不是改变浮力（浸没时浮力不变）。','轮船从江到海，浮力不变、吃水变浅；不要说「海水密度大，浮力变大」。','排水量是质量（单位 t），不是体积。']},
+
+ {id:'k10-7',name:'浮力与液体压强的综合判断',star:4,diff:'难',
+  std:{verb:'（无单列条目）',ref:'2.2.7、2.2.8、2.2.9 的应用',text:'课标无单列条目，属 2.2.7「理解压强」、2.2.8「液体压强」与 2.2.9「浮力」的综合应用。'},
+  core:`河南卷的浮力选择题，常把三件事放在一起问：① 浮力大小（用浮沉条件，或 ${M(`${Fb} = ${rl}${g}${Vp}`)}）；② 液体对容器底的压强（看液面多高，用 ${M(`${v('p')} = ${v('ρ')}${g}${v('h')}`)}）；③ 容器对桌面的压强（看总重力，用 ${M(`${v('p')} = ${fr(v('F'),v('S'))}`)}）。做题顺序：先判断每个物体是漂浮、悬浮还是沉底，写出浮力和重力的关系；再看排开液体的体积和液面高度怎么变；最后分别算两种压强。两种压强用的公式不一样，不能混。`,
+  starWhy:'近 5 年已核对的 3 年（2022、2023、2025）在浮力选择题里同时考了压强，高频；要多步判断，评 ★4。',
+  types:'选择（含双选）',pts:'选择题 2 分',
+  ex:{q:'两个相同的烧杯装有质量相等的水。把同一块橡皮泥，在甲杯中捏成团（沉底），在乙杯中捏成小船（漂浮）。',
+   steps:[`浮力：甲沉底 ${M(`${v('F','甲')} < ${G}`)}，乙漂浮 ${M(`${v('F','乙')} = ${G}`)}，所以 ${M(`${v('F','甲')} < ${v('F','乙')}`)}。`,
+          `由 ${M(`${Vp} = ${Fb} / (${v('ρ','水')}${g})`)}，乙排开的水多，乙杯液面更高。`,
+          `水对杯底的压强 ${M(`${v('p')} = ${v('ρ')}${g}${v('h')}`)}：乙的液面高，所以乙杯底受到水的压强大。`,
+          '杯对桌面的压力等于杯、水、橡皮泥的总重，两杯一样；底面积相同，所以对桌面的压强相等。']},
+  pitfalls:['「水对杯底的压强」看液面深度，「杯对桌面的压强」看总重力，是两个不同的问题。','柱形容器里放入物体，液面上升的体积等于排开液体的体积。','沉底的物体也会让液面上升，上升多少由排开液体的体积决定。']},
+
+ {id:'k10-8',name:'制作微型密度计（跨学科实践）',star:3,diff:'中',
+  std:{verb:'（跨学科实践）',ref:'2.2.9 的应用',text:'课标无单列条目，属 2.2.9「能运用物体的浮沉条件说明生产生活中的有关现象」；新版课本把它设为第 4 节跨学科实践 ⓘ。'},
+  core:`密度计是漂浮着使用的：放进哪种液体都漂浮，${M(`${Fb} = ${G}`)}，而它的重力不变，所以在不同液体中受到的浮力相等。由 ${M(`${Fb} = ${rl}${g}${Vp}`)}，液体的密度越大，排开液体的体积越小，密度计露出液面越多。所以刻度值<b>上小下大</b>；对粗细均匀的密度计，刻度还<b>上疏下密</b>（不均匀）。自制时，在吸管或细木棍下端加铁丝、细沙等配重，让它能竖直漂浮。`,
+  starWhy:'2022 年第 10 题以两支自制密度计为情境；新版课本把它设为跨学科实践，2026 年已出现过跨学科实践情境（杆秤），评 ★3。',
+  types:'选择',pts:'选择题 2 分',
+  ex:{q:'一支粗细均匀的自制密度计，在水中漂浮时浸入 8 cm，在某液体中漂浮时浸入 10 cm。',
+   steps:['两次都漂浮，浮力都等于密度计的重力，所以两次浮力相等。',
+          `${M(`${v('ρ','水')}${g}${v('S')}×8 cm = ${rl}${g}${v('S')}×10 cm`)}，得 ${M(`${rl} = 0.8 g/cm³`)}。`,
+          '这种液体密度比水小，密度计浸得更深，所以 0.8 的刻度在 1.0 的上方。']},
+  pitfalls:['密度计在不同液体里浮力相等，不是「液体密度越大浮力越大」。','刻度上小下大、上疏下密。','配重太轻或太靠上，密度计会倾倒，不能竖直漂浮。']}
+ ],
+ formulas:[
+  {cat:'浮力',name:'称重法',expr:`${Fb} = ${G} − ${v('F')}`,sym:`${G}：物体的重力，N；${v('F')}：浸在液体中时弹簧测力计的示数，N`,mean:'示数减小了多少，浮力就是多少。',cond:'物体挂在弹簧测力计下静止，浸在液体中',var:`${G} = ${Fb} + ${v('F')}`,unit:'—',err:'把示数当成浮力'},
+  {cat:'浮力',name:'浮力产生的原因 ⓘ',expr:`${Fb} = ${v('F','向上')} − ${v('F','向下')}`,sym:`${v('F','向上')}：下表面受到的向上的压力；${v('F','向下')}：上表面受到的向下的压力，N`,mean:'下表面比上表面深，受到的压力大，压力差就是浮力。',cond:'物体下表面有液体（不与容器底紧贴）',var:'—',unit:'—',err:'新版课本是否给出此式待核对'},
+  {cat:'浮力',name:'阿基米德原理',expr:`${Fb} = ${Gp} = ${rl}${g}${Vp}`,sym:`${rl}：液体密度，kg/m³；${Vp}：排开液体的体积，m³；${g} = 10 N/kg（以题目为准）`,mean:'浮力等于物体排开的液体所受的重力。',cond:'浸在液体（或气体）中的物体',var:`${Vp} = ${Fb} / (${rl}${g})；${rl} = ${Fb} / (${g}${Vp})`,unit:'1 cm³ = 10⁻⁶ m³；1 L = 1 dm³ = 10⁻³ m³；1 g/cm³ = 10³ kg/m³',err:`把物体的体积当成 ${Vp}；cm³ 没换成 m³`},
+  {cat:'浮沉',name:'漂浮、悬浮',expr:`${Fb} = ${G}`,sym:`${G}：物体（或物体和所载东西）的总重力，N`,mean:'静止在液面上或液体中，浮力和重力是一对平衡力。',cond:'漂浮或悬浮',var:`${rl}${g}${Vp} = ${v('ρ','物')}${g}${v('V','物')}`,unit:'—',err:'把沉底的物体也写成浮力等于重力'},
+  {cat:'浮沉',name:'用密度判断浮沉',plain:true,expr:'比较 ρ物 和 ρ液',sym:'ρ物：物体的密度；ρ液：液体的密度',mean:'ρ物 &lt; ρ液 上浮（最终漂浮）；ρ物 = ρ液 悬浮；ρ物 &gt; ρ液 下沉。浸没时浮力和重力谁大，取决于两个密度谁大。',cond:'实心物体（空心物体看平均密度）',var:'—',unit:'—',err:'用在空心物体上'}
+ ],
+ experiments:[
+  {id:'e10-1',title:'探究浮力大小与哪些因素有关',tag:'探究类必做实验 4.2.4',fig:'float',
+   std:'4.2.4「探究浮力大小与哪些因素有关。」2.2.9「……探究并了解浮力大小与哪些因素有关。……」',
+   principle:'称重法：浮力等于空气中的示数减去浸在液体中的示数。控制变量：一次只改一个因素。',
+   gear:'弹簧测力计、金属块（体积相同、质量不同的两块更好）、细线、烧杯、水、盐水。',
+   steps:['在空气中测出金属块的重力。','把金属块逐渐浸入水中，记下浸入体积不同时的示数。','浸没后改变深度，记下示数。','浸没在盐水中，记下示数。','分别算出浮力，比较得出结论。'],
+   control:'探究与浸入体积的关系时，液体不变；探究与液体密度的关系时，都浸没（浸入体积相同）；探究与深度的关系时，都浸没、液体不变，只改深度。',
+   asks:'读弹簧测力计示数并求浮力；由哪几次实验得出哪个结论；浮力与深度的关系（浸没前、浸没后）；画浮力随浸入深度变化的图像；由数据求物体体积或液体密度。',
+   loss:'把「浸没前浮力随深度增大」说成「浮力与深度有关」；比较液体密度时没让物体都浸没；结论漏掉前提；读数时物体碰到杯底。',
+   written:'近 5 年已核对的河南笔试未见此实验大题。',
+   op:'2026 年实验操作考试的物理考题中没有这个实验（据第三方整理的题单）。2028 年以当年公布的练习题为准。'},
+  {id:'e10-2',title:'探究浮力的大小跟排开液体所受重力的关系 ⓘ',tag:'课本实验，非课标必做',
+   std:'课标无单列的必做实验；属 2.2.9「知道阿基米德原理」。新版课本是否保留这个实验待核对 ⓘ。',
+   principle:`分别测出浮力（称重法）和排开液体的重力，比较两者：${M(`${Fb} = ${Gp}`)}。`,
+   gear:'弹簧测力计、物块、溢水杯、小桶、细线、水。',
+   steps:['先测出空小桶的重力。','测出物块的重力。','溢水杯装水到溢水口。','把物块浸入溢水杯，读出示数，同时用小桶接住溢出的水。','测出小桶和溢出水的总重力，算出排开水的重力，和浮力比较。'],
+   control:'—',
+   asks:'步骤的合理顺序；求浮力和排开水的重力；溢水杯没装满时结果偏大还是偏小；换用其他液体或让物块只浸入一部分，结论是否成立。',
+   loss:'溢水杯没装满，测出的排开水的重力偏小；先测装水的小桶、后测空桶，桶壁沾水使空桶偏重，排开水的重力也偏小。',
+   written:'近 5 年已核对的河南笔试未见此实验大题。',
+   op:'—'}
+ ],
+ compares:[
+  {title:'漂浮 ／ 悬浮 ／ 沉底',cols:['','漂浮','悬浮','沉底'],rows:[
+   ['浮力与重力','F浮 = G','F浮 = G','F浮 &lt; G'],
+   ['排开液体的体积','V排 &lt; V物','V排 = V物','V排 = V物'],
+   ['实心物体的密度','ρ物 &lt; ρ液','ρ物 = ρ液','ρ物 &gt; ρ液'],
+   ['受到的力','重力、浮力','重力、浮力','重力、浮力、容器底的支持力']]},
+  {title:'求浮力的四种方法',cols:['方法','式子','什么时候用'],rows:[
+   ['称重法','F浮 = G − F','题目给了弹簧测力计的示数'],
+   ['压力差法','F浮 = F向上 − F向下','题目给了上、下表面受到的压力'],
+   ['阿基米德原理','F浮 = ρ液gV排','知道液体密度和排开液体的体积'],
+   ['平衡法','F浮 = G','物体漂浮或悬浮']]},
+  {title:'「浸在」／「浸没」',cols:['','浸在液体中','浸没在液体中'],rows:[
+   ['意思','一部分或全部在液面下','全部在液面下'],
+   ['排开液体的体积','小于或等于物体体积','等于物体体积'],
+   ['再往深处放，浮力','没浸没前变大','不变']]},
+  {title:'怎样改变浮沉',cols:['例子','改变的是什么','怎么改变'],rows:[
+   ['潜水艇','自身重力','水舱充水下潜，排水上浮'],
+   ['轮船','能排开水的体积','做成空心'],
+   ['气球、飞艇','平均密度','充入密度比空气小的气体'],
+   ['盐水使鸡蛋上浮','液体密度','往水里加盐']]}
+ ],
+ pending:[
+  '新版课本正文未取得：各知识点归到哪一节、第 3 节节名（「及应用」或「及其应用」）、「浮力产生的原因」和「探究浮力的大小跟排开液体所受重力的关系」在新版中的位置 ⓘ。',
+  '2023、2025 年两道题的选项来自检索到的原卷文字摘要，个别选项的正误据解析推断，待用原卷核对。',
+  '2026 年第 12–16 题题干缺失，相关知识点考频写成「X/5 + ?」。2023 年只取得约三分之二的题目。',
+  '实验操作考试：2026 年物理考题中没有浮力实验（第三方整理的题单），2028 年以当年公布的练习题为准。'
+ ],
+ sources:[
+  '课标条目原文：《义务教育物理课程标准（2022 年版）》2.2.7、2.2.8、2.2.9、4.2.4（转录：mm.edrawsoft.cn/template/300860、mm.edrawsoft.cn/template/402803）',
+  '2022 年河南卷第 10 题：七七文库 m.77wenku.com/p-216825.html',
+  '2023 年第 10、13 题：七彩学科网《2023 年河南省中考物理试卷真题及答案详解》7cxk.com/p-3402902.html；题号据河南省教育考试院试题评价 web.chinamcloud.com/yszh32/APP/414xw/62698108.shtml',
+  '2024 年第 10 题：全品《河南省 2024 年初中学业水平考试物理试题》解析 ebook.canpoint.net',
+  '2025 年第 13 题：21 世纪教育网《河南省 2025 年中考物理真题》精品解析 zy.21cnjy.com/23311309',
+  '章级考查年数：本项目文档《初中物理知识体系_第1步_大纲与评级方案》3.2 表',
+  '高中教材：人教版 2019 必修第一册目录（课本 PDF 镜像 litongjava.github.io）'
+ ],
+ blocks:{
+  'k10-3':[{t:'cv',title:'一次只改一个：改变谁？测量谁？谁保持不变？',tabs:[
+    {name:'与浸入体积的关系',rows:[['改变什么','物体浸在液体中的体积（逐渐往下放）'],['测量什么','每次弹簧测力计的示数，算出浮力'],['保持不变','液体（都用水）'],['结论','液体密度一定时，浸在液体中的体积越大，浮力越大']]},
+    {name:'与液体密度的关系',rows:[['改变什么','液体（水、盐水）'],['测量什么','浸没时的示数，算出浮力'],['保持不变','浸在液体中的体积：两次都浸没'],['结论','浸在液体中的体积一定时，液体密度越大，浮力越大']]},
+    {name:'与浸没深度的关系',rows:[['改变什么','浸没的深度'],['测量什么','不同深度时的示数'],['保持不变','液体不变，并且都已浸没'],['结论','浸没后，浮力与深度无关']]}]},
+   {t:'trap',wrong:'物体在水里放得越深，受到的浮力越大。',
+    why:'没浸没之前往下放，浸在水里的体积在变大，浮力才变大。浸没以后，排开水的体积不再变化；上、下表面受到的压力同时增大、增加得一样多，压力差不变。',
+    right:'浮力的大小只与液体密度和排开液体的体积有关；浸没以后，浮力与深度无关。'}],
+  'k10-4':[{t:'life',icon:'swim',title:'在游泳池里往深处走，为什么觉得身体变「轻」了？',rows:[
+    ['现象','从浅水区往深水区走，越走越觉得脚下发飘，脚踩池底不那么用力了。'],
+    ['谁在变','身体浸在水里的体积（排开水的体积）。'],
+    ['怎么变','浸在水里的体积越大，浮力越大；重力不变，池底对脚的支持力就越小，所以觉得变「轻」。'],
+    ['对应规律','阿基米德原理：浮力等于排开的水所受的重力。']]}],
+  'k10-5':[{t:'trap',wrong:'重的东西在水里下沉，轻的东西上浮。',
+    why:'万吨轮船很重，却浮在水面；一枚小铁钉很轻，却沉到水底。决定浮沉的不是重力本身，而是浮力和重力谁大；对实心物体，就是物体的密度和液体密度谁大。',
+    right:'浸没时：浮力大于重力，上浮；等于重力，悬浮；小于重力，下沉。'}],
+  'k10-6':[{t:'life',icon:'ship',title:'轮船从长江开进大海，船身为什么会上浮一点？',rows:[
+    ['现象','同一艘船，在海里比在江里露出水面的部分多一些。'],
+    ['谁在变','液体的密度：海水比江水的密度大。'],
+    ['怎么变','船始终漂浮，浮力等于船的重力，不变；液体密度变大，排开液体的体积就变小，所以船身上浮一些。'],
+    ['对应规律','漂浮时浮力等于重力；阿基米德原理。']]}]
+ }
+};
+Object.assign(window.EXAM,{
+ 'k10-1':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未单独考查',unk:'2026 年第 12–16 题题干未取得，不能排除'},
+ 'k10-2':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年未考',unk:'2026 年第 12–16 题题干未取得，不能排除'},
+ 'k10-3':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022–2025 年的实验探究题中没有这个实验，选择题也未考其结论',unk:'2026 年第 12–16 题题干未取得，不能排除'},
+ 'k10-4':{tier:'高频',count:'4/5 + ?',hits:[
+   ['2022','10','选择','同一杯水中的两支密度计，比较所受浮力'],
+   ['2023','13','双选','比较橘子在两种情况下所受的浮力'],
+   ['2024','10','选择','船排开水的体积逐渐变小，浮力逐渐变小'],
+   ['2025','13','双选','船排开水的重力与大象的重力是否相等；两次浮力是否相等']],none:'',unk:'2026 年第 12–16 题题干未取得'},
+ 'k10-5':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2022','10','选择','密度计漂浮，浮力等于重力'],
+   ['2023','13','双选','橘子所受浮力与重力的大小关系'],
+   ['2025','13','双选','船漂浮，加石头时浮力变不变']],none:'2024 年第 10 题用阿基米德原理比较，未考浮沉条件',unk:'2026 年第 12–16 题题干未取得'},
+ 'k10-6':{tier:'中频',count:'2/5 + ?',hits:[
+   ['2023','10','选择','孔明灯为什么能升空（错误选项说成「利用流体压强与流速的关系」）'],
+   ['2025','13','双选','曹冲称象：往船上加石头时，浮力怎样变化']],none:'2022 年的密度计计入第 4 节；2024 年未考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k10-7':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2022','10','选择','密度计底部受到水的压强'],
+   ['2023','13','双选','杯底受到水的压强、杯子对桌面的压强'],
+   ['2025','13','双选','加石头时船底受到水的压强']],none:'2024 年第 10 题只比较浮力',unk:'2026 年第 12–16 题题干未取得'},
+ 'k10-8':{tier:'中频',count:'1/5 + ?',hits:[
+   ['2022','10','选择','两支装不同质量细沙的自制密度计在同一杯水中漂浮：浮力、重力和水面所对的刻度']],
+   none:'2023–2025 年未考',unk:'2026 年第 12–16 题题干未取得'}
+});
+window.BRIDGE.push(
+ {id:'b10-1',ch:10,level:'了解',fix:false,
+  junior:'漂浮、悬浮时，浮力和重力是一对平衡力；挂在测力计下时，拉力加浮力等于重力。',
+  senior:'把这些都归到「共点力的平衡」：物体受几个力静止时，合力为零，可以把力分解到两个方向分别列式。',
+  ref:'必修第一册 第三章 第 5 节 共点力的平衡',
+  now:'知道以后会系统学「受力分析」。中招题照现在的方法：先画出所有的力，向上的力之和等于向下的力之和。'},
+ {id:'b10-2',ch:10,level:'了解',fix:false,
+  junior:'浮力大于重力就上浮，小于重力就下沉，只判断往哪个方向运动。',
+  senior:'用牛顿第二定律算出上浮或下沉的加速度：合力越大，速度变化越快。',
+  ref:'必修第一册 第四章 第 3 节 牛顿第二定律',
+  now:'了解即可。中招只判断浮沉方向和最终状态。'}
+);
+window.LOG.push(['2026-11-27','v3','程序改为多章：做好的章按章号依次排在正文里，侧栏只展开正在看的那一章。力学、光学 10 章细化到知识点：第一、四、五、六、七、八、九、十、十一、十二章，共 66 个知识点（课标原文、★、考频按「年份-题号」逐题核对、原创例题、易错提醒），每章配题头图、公式铭牌、实验 16 个（其中 4 个是课本实验、非课标必做）、易混对比、生活中的物理和陷阱卡，高中衔接 17 条。缺题干的年份照规则写「+ ?」。']);
+})();
+</script>
+
+<!-- ============ 数据层：第 11 章（正文、考频、高中衔接） ============ -->
+<script>
+/* ============ 第十一章 功和机械能（八下）：正文、考频、高中衔接 ============ */
+(function(){
+const W=v('W'), F=v('F'), s=v('s'), P=v('P'), t=v('t'), V=v('v'), G=v('G'), h=v('h');
+window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===11)c.ready=true;}));
+window.CH11={
+ no:11,name:'功和机械能',book:'八年级下册',
+ law:`${W} = ${F}${s}<span class="law2">${P} = ${fr(W,t)} = ${F}${V}</span>`,
+ lawSVG:'<tspan font-style="italic">W</tspan> = <tspan font-style="italic">Fs</tspan>',
+ lawTxt:'<i>W</i> = <i>Fs</i>',
+ heroFig:'work',heroCap:'做功的两个必要因素：有力，并且在力的方向上移动了距离（示意图）。',
+ intro:'功描述力的作用产生了多少「成效」，功率描述做功的快慢；动能和势能合起来叫机械能，它们可以相互转化。河南卷近 5 年每年都考功：2022、2026 年在综合应用题里，2023–2025 年在滑轮选择题里；水流发电、抽水蓄能、红旗渠的「重力势能转化为动能」也连考三年。',
+ expTitle:'实验',expNote:'本章没有课标必做实验，下面是课本里的探究实验。',
+ formulaNote:'功和能的单位都是焦耳（J），1 J = 1 N·m。',
+ bridgeNote:'依据：人教版高中物理（2019 版）必修第二册。',
+ sections:[
+  {no:1,name:'功',cards:['k11-1']},
+  {no:2,name:'功率',cards:['k11-2']},
+  {no:3,name:'动能和势能',cards:['k11-3']},
+  {no:4,name:'机械能及其转化',cards:['k11-4']}
+ ],
+ secNote:'知识点归到哪一节，是按课标和教材通行内容排的；新版课本正文还没拿到，以课本为准 ⓘ。',
+ scores:[
+  ['2022','第 12 题选项：匀速运动时动能是否变化；第 20 题（综合应用）：求搬运展品做的功','选项 + 一问'],
+  ['2023','第 8 题选项：毽子上升时重力势能；第 12 题选项：滑轮组的有用功、功率','选项'],
+  ['2024','第 4 题（填空）：水流下时重力势能转化为动能；第 11 题选项：有用功、总功、功率','一空 + 选项'],
+  ['2025','第 12 题选项：有用功、拉力的功率；第 14 题（双选）：抽水蓄能电站的能量转化','选项 + 2 分'],
+  ['2026','第 4 题（填空）：渠水的动能由重力势能转化而来；第 20 题（综合应用）：求牵引力做的功','一空 + 一问']
+ ],
+ scoreNote:'功和功率常与第十二章的滑轮、机械效率放在同一道选择题里。',
+ cards:[
+ {id:'k11-1',name:'功（W = Fs）',star:4,diff:'中',
+  std:{verb:'知道',ref:'3.2.2',text:'3.2.2「知道机械功和功率。用生活中的实例说明机械功和功率的含义。」'},
+  core:`一个力作用在物体上，物体在<b>这个力的方向上</b>移动了一段距离，就说这个力对物体做了功。做功的两个必要因素：作用在物体上的力；物体在这个力的方向上移动的距离。功等于力与物体在力的方向上移动的距离的乘积：${M(`${W} = ${F}${s}`)}，单位焦耳（J）。三种不做功的情况：有力没有移动（推箱子没推动）；移动了但没有力（物体靠惯性滑行）；力和移动方向垂直（提着水桶在水平路上走）。克服重力做功：${M(`${W} = ${G}${h}`)}。`,
+  starWhy:'近 5 年每年都考，其中 2022、2026 年在综合应用题里，2023–2025 年在滑轮选择题里，评 ★4。',
+  types:'综合应用、选择',pts:'综合题中的一问；选择题中的选项',
+  ex:{q:'拖拉机以 2 m/s 的速度在水平田地里匀速前进 60 s，受到的阻力为 3×10³ N。',
+   steps:[`距离：${M('s = vt = 2 m/s × 60 s = 120 m')}。`,'匀速直线运动，牵引力等于阻力：F = 3×10³ N。',`${M(`${W} = ${F}${s} = 3×10³ N × 120 m = 3.6×10⁵ J`)}。`]},
+  pitfalls:['s 必须是「在力的方向上」移动的距离。','把物体举高 h 做的功是 Gh，与沿什么路径举高无关（不计摩擦）。','竖直方向的重力在水平运动中不做功。']},
+
+ {id:'k11-2',name:'功率',star:4,diff:'中',
+  std:{verb:'知道',ref:'3.2.2',text:'3.2.2「知道机械功和功率。用生活中的实例说明机械功和功率的含义。」'},
+  core:`功率表示<b>做功的快慢</b>，等于功与做功所用时间之比：${M(`${P} = ${fr(W,t)}`)}，单位瓦特（W），${M('1 W = 1 J/s')}，${M('1 kW = 10³ W')}。物体在力 ${F} 的作用下沿力的方向以速度 ${V} 匀速运动时，${M(`${P} = ${F}${V}`)}。汽车上坡时换低速挡，就是在功率一定时减小速度、增大牵引力。`,
+  starWhy:'近 5 年有 3 年在滑轮选择题里考到（2023、2024、2025），高频，评 ★4。',
+  types:'选择、综合应用',pts:'选择题中的选项',
+  ex:{q:'用动滑轮在 15 s 内把重 400 N 的物体匀速提高 3 m，拉力为 250 N。',
+   steps:['动滑轮绳端移动距离 s = 2h = 6 m。',`拉力做的功：${M('W = Fs = 250 N × 6 m = 1500 J')}。`,`拉力的功率：${M(`${P} = ${fr('1500 J','15 s')} = 100 W`)}。`]},
+  pitfalls:['功率大只说明做功快，不说明做功多（还要看时间）。','求拉力的功率，用拉力做的功（总功），距离是绳端移动的距离。','P = Fv 中的 v 是力的作用点沿力的方向移动的速度。']},
+
+ {id:'k11-3',name:'动能和势能',star:3,diff:'易',
+  std:{verb:'知道',ref:'3.2.1',text:'3.2.1「知道动能、势能和机械能。通过实验，了解动能和势能的相互转化。举例说明机械能和其他形式能量的相互转化。」'},
+  core:`物体能够对外做功，就说它具有能量。物体由于<b>运动</b>而具有的能叫动能，质量越大、速度越大，动能越大。物体由于<b>被举高</b>而具有的能叫重力势能，质量越大、位置越高，重力势能越大。物体由于发生<b>弹性形变</b>而具有的能叫弹性势能，形变越大，弹性势能越大。判断动能、势能变不变，要同时看质量和速度（高度）两个因素。`,
+  starWhy:'2022、2023 年选择题各有一个选项考到，中频，评 ★3。',
+  types:'选择（选项）',pts:'选择题中的选项',
+  ex:{q:'洒水车在水平街道上匀速行驶，一边走一边洒水。',
+   steps:['速度不变，但车和车里的水的总质量在减小。','所以动能减小。','高度不变、质量减小，重力势能也减小。']},
+  pitfalls:['匀速运动动能不一定不变：质量变了（洒水车、播种的飞机），动能也会变。','比较动能要同时比质量和速度。']},
+
+ {id:'k11-4',name:'机械能及其转化',star:4,diff:'中',
+  std:{verb:'了解',ref:'3.2.1',text:'3.2.1「……通过实验，了解动能和势能的相互转化。举例说明机械能和其他形式能量的相互转化。」'},
+  core:`动能、重力势能和弹性势能统称机械能。动能和势能可以相互转化：物体下落、水往下流，重力势能转化为动能；物体上升，动能转化为重力势能。如果只有动能和势能相互转化（不计空气阻力和摩擦），机械能的总量不变。实际上有阻力时，一部分机械能转化为内能，机械能减小。水电站：水的重力势能转化为动能，再带动发电机转化为电能。`,
+  starWhy:'近 5 年有 3 年考到（2024、2025、2026，都是水的重力势能转化），高频，评 ★4。',
+  types:'填空、选择',pts:'填空每空 1 分；选择题 2 分',
+  ex:{q:'抽水蓄能电站：用电低谷时把水从下水库抽到上水库；用电高峰时上水库放水发电。',
+   steps:['抽水时，消耗电能，水被抬高，电能转化为水的重力势能。','放水时，水的高度降低，重力势能减小，转化为动能，再通过发电机转化为电能。','转化过程中有能量损失，水的机械能不能全部转化为电能。']},
+  pitfalls:['说「转化」要写清从什么能转化为什么能，方向不能反。','「机械能守恒」只在不计阻力、只有动能和势能相互转化时成立。','能量转化类设问记在装置所在的章：热机记第十四章、发电机记第二十章（本项目的计数规则 7）。']}
+ ],
+ formulas:[
+  {cat:'功',name:'功',expr:`${W} = ${F}${s}`,sym:`${W}：功，J；${F}：力，N；${s}：在力的方向上移动的距离，m`,mean:'力与物体在力的方向上移动的距离的乘积。',cond:'力的方向与移动方向一致',var:`克服重力做功 ${W} = ${G}${h}`,unit:'1 J = 1 N·m',err:'s 不是在力的方向上的距离'},
+  {cat:'功率',name:'功率',expr:`${P} = ${fr(W,t)}`,sym:`${P}：功率，W；${t}：时间，s`,mean:'单位时间内做的功，表示做功的快慢。',cond:'—',var:`${W} = ${P}${t}；匀速时 ${P} = ${F}${V}`,unit:'1 W = 1 J/s；1 kW = 10³ W',err:'把功率大理解成做功多'}
+ ],
+ experiments:[
+  {id:'e11-1',title:'探究物体的动能跟哪些因素有关',tag:'课本实验，非课标必做',
+   std:'课标无单列的必做实验；属 3.2.1「知道动能、势能和机械能。通过实验……」。',
+   principle:'转换法：小球推动木块移动的距离越远，小球的动能越大。控制变量：一次只改质量或速度。',
+   gear:'斜面、质量不同的钢球、木块、刻度尺。',
+   steps:['让同一钢球从斜面不同高度由静止滚下（到达水平面的速度不同），比较木块被推动的距离。','让质量不同的钢球从同一高度由静止滚下（速度相同），比较木块被推动的距离。','得出结论。'],
+   control:'探究与速度的关系，用同一个球；探究与质量的关系，从同一高度由静止释放。',
+   asks:'怎样比较动能大小；怎样控制到达水平面的速度相同；结论；如果水平面光滑能否完成实验。',
+   loss:'结论漏前提「质量一定时」「速度一定时」；水平面光滑时木块不会停下，无法比较。',
+   written:'近 5 年已核对的河南笔试未见此实验。',
+   op:'—'}
+ ],
+ compares:[
+  {title:'做功 ／ 不做功',cols:['情况','例子','做不做功'],rows:[
+   ['有力，沿力的方向移动','推箱子前进、举起杠铃','做功'],['有力，没有移动','推箱子没推动、举着杠铃不动','不做功'],['移动，没有力','冰壶离手后滑行','不做功（没有推力）'],['力与移动方向垂直','提着水桶在水平路上走','提力不做功']]},
+  {title:'功 ／ 功率',cols:['','功','功率'],rows:[['表示','做了多少','做得多快'],['公式','W = Fs','P = W/t'],['单位','J','W']]},
+  {title:'动能 ／ 重力势能 ／ 弹性势能',cols:['','动能','重力势能','弹性势能'],rows:[['由于','运动','被举高','弹性形变'],['大小与什么有关','质量、速度','质量、高度','形变程度']]}
+ ],
+ pending:[
+  '新版课本正文未取得：各知识点归到哪一节；「机械能守恒」的新版表述 ⓘ。',
+  '2025 年第 12 题图中是定滑轮还是动滑轮，据选项推断为动滑轮，待用原卷核对。'
+ ],
+ sources:[
+  '课标条目原文：3.2.1、3.2.2（转录：mm.edrawsoft.cn/template/300860）',
+  '2022 年第 12、20 题：七七文库 m.77wenku.com/p-216825.html',
+  '2023 年第 8、12 题：七彩学科网 7cxk.com/p-3402902.html；人人文库河南专用真题分类汇编 renrendoc.com/paper/398859272.html',
+  '2024 年第 4、11 题：全品《河南省 2024 年初中学业水平考试物理试题》解析 ebook.canpoint.net',
+  '2025 年第 12、14 题：21 世纪教育网 zy.21cnjy.com/23277070、zy.21cnjy.com/23311309',
+  '2026 年第 4、20 题：21 世纪教育网扫描版 zy.21cnjy.com/26016752；第 4 题三空的归属见本项目《第1步_核对记录》'
+ ],
+ blocks:{
+  'k11-1':[{t:'trap',wrong:'提着一桶水在水平路面上走了 50 m，手累得很，所以手的提力对水桶做了功。',
+    why:'提力竖直向上，水桶在水平方向移动，水桶在提力的方向上没有移动距离。累是因为肌肉一直在用力（消耗了体内的能量），不等于对水桶做了功。',
+    right:'力和移动方向垂直时，这个力不做功。'}],
+  'k11-2':[{t:'trap',wrong:'功率大的机器做的功一定多。',
+    why:'功率表示做功的快慢。功率大的机器只工作 1 秒，做的功可能比功率小的机器工作 1 小时还少。',
+    right:'W = Pt：做功多少由功率和时间共同决定。'}],
+  'k11-4':[{t:'life',icon:'bike',title:'骑自行车下坡，不蹬也越来越快，为什么？',rows:[
+    ['现象','下坡时不用蹬，车子越来越快；到了坡底，冲上一段小坡又慢下来。'],
+    ['谁在变','人和车的高度和速度。'],
+    ['怎么变','下坡时高度降低，重力势能减小，速度变大，动能增大：重力势能转化为动能。冲上小坡时反过来，动能转化为重力势能。'],
+    ['对应规律','动能和势能可以相互转化；有摩擦和空气阻力时，机械能会减小。']]}]
+ }
+};
+Object.assign(window.EXAM,{
+ 'k11-1':{tier:'必考',count:'5/5',hits:[
+   ['2022','20','综合应用','把展品搬上展台做的功 W = Gh'],
+   ['2023','12','选择','选项：滑轮组做的有用功（错误）'],
+   ['2024','11','选择','选项：比较有用功、总功'],
+   ['2025','12','选择','选项：提升物料做的有用功（错误）'],
+   ['2026','20','综合应用','求牵引力做的功']],none:'',unk:''},
+ 'k11-2':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2023','12','选择','选项：拉力做功的功率（错误）'],
+   ['2024','11','选择','选项：甲做总功的功率大（正确）'],
+   ['2025','12','选择','选项：拉力做功的功率']],none:'2022 年未考；2026 年第 20 题答案中只算了功',unk:'2026 年第 12–16 题题干未取得'},
+ 'k11-3':{tier:'中频',count:'2/5 + ?',hits:[
+   ['2022','12','选择','选项：物块匀速运动时动能不变'],
+   ['2023','8','选择','选项：毽子上升时重力势能减小（错误）']],none:'2024、2025 年考的是能量转化（见下一条）',unk:'2026 年第 12–16 题题干未取得'},
+ 'k11-4':{tier:'高频',count:'3/5',hits:[
+   ['2024','4','填空','水流下时重力势能转化为动能'],
+   ['2025','14','双选','抽水蓄能：放水时重力势能减小；机械能不能全部转化为电能'],
+   ['2026','4','填空','渠水的动能是由重力势能转化而来的']],none:'2022、2023 年未考',unk:''}
+});
+window.BRIDGE.push(
+ {id:'b11-1',ch:11,level:'了解',fix:true,
+  junior:'W = Fs，只算力和移动方向相同（或相反、算「克服」做功）的情况。',
+  senior:'力和位移有夹角时，功等于力、位移和夹角余弦的乘积；功还有正负之分。',
+  ref:'必修第二册 第八章 第 1 节 功与功率',
+  now:'了解即可。中招只算同一方向。'},
+ {id:'b11-2',ch:11,level:'了解',fix:false,
+  junior:'动能与质量、速度有关；只有动能和势能相互转化时，机械能总量不变。',
+  senior:'动能写成 ½mv²，重力势能写成 mgh，可以定量计算；学习动能定理和机械能守恒定律。',
+  ref:'必修第二册 第八章 第 2–4 节',
+  now:'了解即可。中招只做定性判断。'}
+);
+})();
+</script>
+
+<!-- ============ 数据层：第 12 章（正文、考频、高中衔接） ============ -->
+<script>
+/* ============ 第十二章 简单机械（八下）：正文、考频、高中衔接 ============ */
+(function(){
+const F1=v('F','1'), F2=v('F','2'), l1=v('l','1'), l2=v('l','2'), et=v('η'), Wy=v('W','有'), Wz=v('W','总'), Wo=v('W','额'), G=v('G'), Gd=v('G','动'), F=v('F'), n=v('n'), s=v('s'), h=v('h');
+window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===12)c.ready=true;}));
+window.CH12={
+ no:12,name:'简单机械',book:'八年级下册',
+ law:`${F1}${l1} = ${F2}${l2}<span class="law2">${et} = ${fr(Wy,Wz)}</span>`,
+ lawSVG:'<tspan font-style="italic">F</tspan><tspan font-size="15" dy="5">1</tspan><tspan font-style="italic" dy="-5">l</tspan><tspan font-size="15" dy="5">1</tspan><tspan dy="-5"> = </tspan><tspan font-style="italic">F</tspan><tspan font-size="15" dy="5">2</tspan><tspan font-style="italic" dy="-5">l</tspan><tspan font-size="15" dy="5">2</tspan>',
+ lawTxt:'<i>F</i><sub>1</sub><i>l</i><sub>1</sub> = <i>F</i><sub>2</sub><i>l</i><sub>2</sub>',
+ heroFig:'lever',heroCap:'杠杆的五要素：支点、动力、阻力、动力臂、阻力臂（示意图）。',
+ intro:'杠杆和滑轮是最常用的简单机械。河南卷近 5 年每年都考：杠杆的平衡条件（2022 年实验题、2026 年杆秤）、杠杆的分类（2024 年前臂）、滑轮和机械效率（2023–2025 年连续三年的选择题）。2026 年第 3 题直接用了新增的跨学科实践「制作简易杆秤」。',
+ expNote:'',
+ formulaNote:'不计绳重和摩擦时，才能用 F = (G + G动)/n 和 η = G/(G + G动)。',
+ bridgeNote:'依据：人教版高中物理（2019 版）必修第二册、第三册。',
+ sections:[
+  {no:1,name:'杠杆',cards:['k12-1','k12-2','k12-3']},
+  {no:2,name:'跨学科实践：制作简易杆秤',cards:['k12-4']},
+  {no:3,name:'滑轮',cards:['k12-5','k12-7']},
+  {no:4,name:'机械效率',cards:['k12-6']}
+ ],
+ secNote:'知识点归到哪一节，是按课标和教材通行内容排的；新版课本正文还没拿到，以课本为准 ⓘ。「轮轴和斜面」在新版中的位置待核对 ⓘ。',
+ scores:[
+  ['2022','第 12 题选项：定滑轮不省力；第 18 题（实验探究）：探究杠杆的平衡条件','选项 + 6 分'],
+  ['2023','第 10 题选项：桔槔利用杠杆原理；第 12 题（选择）：滑轮组的有用功、功率、机械效率','选项 + 2 分'],
+  ['2024','第 3 题（填空）：前臂是费力杠杆；第 11 题（选择）：动滑轮与定滑轮的功、功率和机械效率','2 + 2 = 4 分'],
+  ['2025','第 11 题（选择）：抬水，建构杠杆示意图；第 12 题（选择）：滑轮的有用功、功率、机械效率','2 + 2 = 4 分'],
+  ['2026','第 3 题（填空）：自制杆秤是省力还是费力杠杆、怎样增大称量范围','2 分']
+ ],
+ scoreNote:'填空每空 1 分，选择每题 2 分；滑轮选择题里的功、功率选项计入第十一章。',
+ cards:[
+ {id:'k12-1',name:'杠杆的五要素与力臂',star:4,diff:'中',
+  std:{verb:'知道',ref:'2.2.6',text:'2.2.6「知道简单机械。探究并了解杠杆的平衡条件。」'},
+  core:`在力的作用下能绕着固定点转动的硬棒叫杠杆。五要素：<b>支点</b> O（杠杆绕着转动的点）、<b>动力</b> ${F1}、<b>阻力</b> ${F2}、<b>动力臂</b> ${l1}、<b>阻力臂</b> ${l2}。力臂是<b>支点到力的作用线的距离</b>，不是支点到力的作用点的距离。画力臂：① 找支点；② 沿力的方向画出力的作用线（必要时用虚线延长）；③ 从支点向作用线作垂线，垂线段就是力臂，标上大括号和符号。${FIG('lever')}`,
+  starWhy:'近 5 年有 3 年考到（2022 实验中的力臂、2023 桔槔、2025 抬水建模），高频，评 ★4。',
+  types:'选择、作图、实验探究（嵌入）',pts:'选择题 2 分；实验题中的一空',
+  ex:{q:'两人用竹竿抬一桶水，水桶挂在 P 点，要分析前面那个人用的力有多大。',
+   steps:['以后面那个人的肩膀为支点。','前面的人的力是动力，向上；水桶对竹竿的拉力是阻力，向下。','动力臂是两人肩膀之间的距离，阻力臂是后面的人肩膀到 P 点的距离。']},
+  pitfalls:['力臂是「点到线」的距离：支点到力的作用线的垂线段。','力的方向改变，力臂可能改变。','支点不一定在杠杆中间，也可以在一端。']},
+
+ {id:'k12-2',name:'杠杆的平衡条件',star:4,diff:'中',
+  std:{verb:'探究',ref:'2.2.6；必做实验 4.2.5',text:'2.2.6「……探究并了解杠杆的平衡条件。」4.2.5「探究杠杆的平衡条件。」'},
+  core:`杠杆静止或匀速转动时，叫杠杆平衡。平衡条件：<b>动力 × 动力臂 = 阻力 × 阻力臂</b>，${M(`${F1}${l1} = ${F2}${l2}`)}。实验中：先调节平衡螺母使杠杆在<b>水平位置</b>平衡（左高往左调，右高往右调），这样力臂可以直接从杠杆上读出，也消除了杠杆自重的影响；改变钩码的个数和位置多做几次，是为了得到普遍规律；用弹簧测力计斜着拉，力臂变短，拉力变大。`,
+  starWhy:'近 5 年有 3 年考到（2022 年实验探究大题、2025 年抬水、2026 年杆秤），高频，评 ★4。',
+  types:'实验探究、填空、选择',pts:'2022 年实验题 6 分',
+  ex:{q:'杠杆水平平衡：左边 2 格处挂 3 个钩码，右边 3 格处挂 2 个钩码（每个钩码 0.5 N）。两边各加一个钩码，杠杆还平衡吗？',
+   steps:['原来：左 3×0.5 N×2 格 = 3，右 2×0.5 N×3 格 = 3，平衡。','各加一个：左 4×0.5×2 = 4，右 3×0.5×3 = 4.5。','右边的乘积大，杠杆右端下沉。']},
+  pitfalls:['实验前调平衡螺母；挂钩码后不能再调平衡螺母。','结论是「乘积相等」，不能写成「动力 + 动力臂 = 阻力 + 阻力臂」。','只做一次实验得出结论不具有普遍性。']},
+
+ {id:'k12-3',name:'杠杆的分类',star:3,diff:'易',
+  std:{verb:'知道',ref:'2.2.6',text:'2.2.6「知道简单机械。……」'},
+  core:`由 ${M(`${F1}${l1} = ${F2}${l2}`)}：<b>省力杠杆</b>，${l1} &gt; ${l2}，${F1} &lt; ${F2}，省力但费距离（撬棒、羊角锤、瓶起子、钳子）；<b>费力杠杆</b>，${l1} &lt; ${l2}，费力但省距离（镊子、筷子、钓鱼竿、人的前臂）；<b>等臂杠杆</b>，${l1} = ${l2}，不省力也不省距离（天平、跷跷板）。没有既省力又省距离的杠杆。`,
+  starWhy:'2024 年（前臂）、2026 年（杆秤）各考一次，中频，评 ★3。',
+  types:'填空、选择',pts:'填空每空 1 分',
+  ex:{q:'手提起物体时，前臂在肱二头肌的牵引下绕肘关节转动。',
+   steps:['支点在肘关节；肱二头肌的拉力是动力，作用点离肘关节很近；手中物体的压力是阻力，离肘关节远。','动力臂小于阻力臂，是费力杠杆。','费力杠杆省距离：肱二头肌收缩一小段，手就移动一大段。']},
+  pitfalls:['判断分类要比较力臂，不能看杠杆长短或用力大小的感觉。','费力杠杆不是「没用」：它省距离、方便。']},
+
+ {id:'k12-4',name:'制作简易杆秤（跨学科实践）',star:3,diff:'中',
+  std:{verb:'（跨学科实践）',ref:'2.2.6 的应用',text:'课标无单列条目，属 2.2.6「探究并了解杠杆的平衡条件」的应用；新版课本把它设为第 2 节跨学科实践。'},
+  core:`杆秤由秤杆、秤砣、提纽、秤盘组成，提纽就是<b>支点</b>。称量时移动秤砣使秤杆水平平衡：秤盘中物体的重力 × 它到提纽的距离 = 秤砣的重力 × 秤砣到提纽的距离。秤砣离提纽越远，表示物体质量越大，所以秤杆上可以刻出均匀的刻度（秤星）。秤盘不放东西时，秤砣所在的位置是零刻度（定盘星）。想称更重的物体：把提纽向秤盘一侧移动（物体的力臂变小、秤砣的力臂可以变大），或换更重的秤砣。秤砣磨损变轻，称得的质量偏大。`,
+  starWhy:'2026 年（第一届全程使用新教材的考生）第 3 题就以自制杆秤为情境，评 ★3。',
+  types:'填空',pts:'填空每空 1 分（2026 年第 3 题共 2 分）',
+  ex:{q:'秤砣质量 0.2 kg，秤盘挂在提纽左侧 5 cm 处。秤盘中放一个物体后，秤砣在提纽右侧 30 cm 处杆秤水平平衡（秤杆和秤盘的重力不计）。',
+   steps:['以提纽为支点：m物 g × 5 cm = 0.2 kg × g × 30 cm。','m物 = 0.2 kg × 30 ÷ 5 = 1.2 kg。','如果秤砣磨损变轻，要平衡就得往外移得更远，读出的质量偏大。']},
+  pitfalls:['提纽才是支点，不是秤杆的中点。','增大量程：提纽往秤盘那边移，或换重秤砣。','秤砣变轻 → 读数偏大；秤砣变重 → 读数偏小。']},
+
+ {id:'k12-5',name:'定滑轮、动滑轮与滑轮组',star:4,diff:'中',
+  std:{verb:'知道',ref:'2.2.6',text:'2.2.6「知道简单机械。……」'},
+  core:`<b>定滑轮</b>：轴固定不动，实质是等臂杠杆，<b>不省力</b>，但能<b>改变力的方向</b>（升旗）。<b>动滑轮</b>：随物体一起移动，实质是动力臂为阻力臂 2 倍的杠杆，竖直拉时最多省一半力，但费距离：绳端移动距离是物体的 2 倍。<b>滑轮组</b>：既能省力又能改变方向；数与动滑轮相连的绳子段数 ${n}，则 ${M(`${s} = ${n}${h}`)}，不计绳重和摩擦时 ${M(`${F} = ${fr(`${G} + ${Gd}`,n)}`)}。`,
+  starWhy:'近 5 年有 4 年考到（2022–2025），高频，评 ★4。',
+  types:'选择、填空、作图（绕线）',pts:'选择题 2 分或其中的选项',
+  ex:{q:'用一个动滑轮和一个定滑轮组成滑轮组提起 300 N 的物体，绳子自由端向上拉，动滑轮重 30 N（不计绳重和摩擦）。',
+   steps:['绳子自由端向上拉时，与动滑轮相连的绳子有 3 段，n = 3。','拉力 F = (300 N + 30 N) ÷ 3 = 110 N。','物体升高 1 m，绳端移动 3 m。']},
+  pitfalls:['数 n 只数「与动滑轮相连」的绳子段数。','动滑轮「省一半力」的前提：竖直拉、不计滑轮重和摩擦。','定滑轮不省力，用定滑轮提升时，拉力等于物重（不计摩擦）。']},
+
+ {id:'k12-7',name:'轮轴和斜面 ⓘ',star:2,diff:'中',
+  std:{verb:'知道',ref:'2.2.6',text:'2.2.6「知道简单机械。……」（新版课本中轮轴、斜面的位置待核对 ⓘ）'},
+  core:`轮轴由轮和轴组成，能绕共同的轴线转动，实质是可以连续转动的杠杆：动力作用在轮上就省力（方向盘、门把手、螺丝刀柄）。斜面是一种省力机械：高度相同时，斜面越长越省力（盘山公路）。`,
+  starWhy:'近 5 年已核对的河南卷没有考轮轴、斜面本身（2022 年第 12 题用斜面作情境，但考的是滑轮和摩擦力），评 ★2。',
+  types:'选择（选项）',pts:'—',
+  ex:{q:'盘山公路为什么修成弯弯曲曲的？',
+   steps:['盘山公路相当于斜面。','上升同样的高度，路越长（斜面越长）越省力，汽车更容易开上去。','但要走更长的路程：省力就要费距离。']},
+  pitfalls:['省力的机械一定费距离，没有省功的机械。']},
+
+ {id:'k12-6',name:'机械效率',star:4,diff:'难',
+  std:{verb:'知道',ref:'3.2.3',text:'3.2.3「知道机械效率。了解提高机械效率的意义和途径。」'},
+  core:`为达到目的必须做的功叫<b>有用功</b>（提升物体：${M(`${Wy} = ${G}${h}`)}）；不需要但又不得不做的功叫<b>额外功</b>（克服动滑轮重、绳重和摩擦）；两者之和叫<b>总功</b>（拉力做的功：${M(`${Wz} = ${F}${s}`)}）。有用功跟总功的比值叫机械效率：${M(`${et} = ${fr(Wy,Wz)}`)}，总小于 1。滑轮组：${M(`${et} = ${fr(G,`${n}${F}`)}`)}；不计绳重和摩擦时 ${M(`${et} = ${fr(G,`${G} + ${Gd}`)}`)}。提高机械效率：增大物重，减小动滑轮重，减小摩擦；与提升的高度、速度无关。`,
+  starWhy:'2023、2024、2025 年连续三年在滑轮选择题里考机械效率，高频，评 ★4。',
+  types:'选择、实验探究、综合应用',pts:'选择题 2 分',
+  ex:{q:'用滑轮组把重 450 N 的货物匀速提升 2 m，绳子段数 n = 3，拉力 200 N。',
+   steps:[`有用功：${M('W有 = Gh = 450 N × 2 m = 900 J')}。`,`总功：绳端移动 6 m，${M('W总 = Fs = 200 N × 6 m = 1200 J')}。`,`${M('η = 900 J ÷ 1200 J = 75%')}；提升更重的货物，效率会变大。`]},
+  pitfalls:['机械效率高不等于省力，也不等于功率大。','同一个滑轮组，提升的物体越重，机械效率越高。','总功用拉力和绳端移动的距离算，不是物体移动的距离。']}
+ ],
+ formulas:[
+  {cat:'杠杆',name:'杠杆的平衡条件',expr:`${F1}${l1} = ${F2}${l2}`,sym:`${F1}、${F2}：动力、阻力，N；${l1}、${l2}：动力臂、阻力臂，m 或 cm（两边单位一致即可）`,mean:'动力 × 动力臂 = 阻力 × 阻力臂。',cond:'杠杆静止或匀速转动',var:`${F1} = ${F2}${l2} / ${l1}`,unit:'—',err:'把支点到作用点的距离当成力臂'},
+  {cat:'滑轮',name:'滑轮组的省力与费距离',expr:`${s} = ${n}${h}，${F} = ${fr(`${G} + ${Gd}`,n)}`,sym:`${n}：与动滑轮相连的绳子段数；${Gd}：动滑轮重`,mean:'n 段绳子共同承担物体和动滑轮的重力。',cond:`${F} 的式子只在不计绳重和摩擦、竖直拉动时成立`,var:'—',unit:'—',err:'把连在定滑轮上的绳子也算进 n'},
+  {cat:'效率',name:'机械效率',expr:`${et} = ${fr(Wy,Wz)}`,sym:`${Wy}：有用功；${Wz}：总功；${Wo} = ${Wz} − ${Wy}：额外功`,mean:'有用功占总功的比例，总小于 1。',cond:'任何机械',var:`滑轮组：${et} = ${G} / (${n}${F})；不计绳重和摩擦：${et} = ${G} / (${G} + ${Gd})；斜面：${et} = ${G}${h} / (${F}${v('L')})`,unit:'—',err:'总功用了物体移动的距离'}
+ ],
+ experiments:[
+  {id:'e12-1',title:'探究杠杆的平衡条件',tag:'探究类必做实验 4.2.5',fig:'lever',
+   std:'4.2.5「探究杠杆的平衡条件。」2.2.6「……探究并了解杠杆的平衡条件。」',
+   principle:'改变动力、阻力和力臂，记录杠杆平衡时的数据，找出它们之间的关系。',
+   gear:'带刻度的杠杆、支架、钩码、弹簧测力计、细线。',
+   steps:['调节平衡螺母，使杠杆在水平位置平衡。','在两侧挂钩码，移动位置使杠杆再次水平平衡，记录动力、动力臂、阻力、阻力臂。','改变钩码个数和位置，多做几次。','用弹簧测力计斜着拉，观察拉力的变化。','分析数据，得出结论。'],
+   control:'—',
+   rheoLabel:'为什么在水平位置平衡',rheo:'力竖直时，力臂沿着杠杆，可以直接从刻度上读出；同时消除了杠杆自重的影响。',
+   asks:'平衡螺母往哪调；为什么要水平平衡；读数据求力或力臂；为什么要多次实验；斜拉时拉力怎样变、为什么；结论。',
+   loss:'挂钩码后又调平衡螺母；斜拉时仍把杠杆上的刻度当力臂；只做一次得结论。',
+   written:'2022 年第 18 题（6 分）。',
+   op:'2026 年实验操作考试物理考题中没有这一项（据第三方整理的题单）。'},
+  {id:'e12-2',title:'测量滑轮组的机械效率',tag:'课本实验，非课标必做',
+   std:'课标无单列的必做实验；属 3.2.3「知道机械效率。了解提高机械效率的意义和途径」。',
+   principle:'η = W有 / W总 = Gh / (Fs)。',
+   gear:'滑轮组、钩码、弹簧测力计、刻度尺、细线。',
+   steps:['测出钩码的重力。','竖直向上匀速拉动弹簧测力计，读出拉力，同时量出钩码升高的高度和绳端移动的距离。','改变钩码的个数，多做几次，比较机械效率。'],
+   control:'—',
+   asks:'为什么要匀速拉动；计算机械效率；物重、动滑轮重对效率的影响；静止时读数结果偏大还是偏小。',
+   loss:'不匀速拉动，读数不准；静止时读数，没有摩擦，测出的效率偏大；把绳端距离和物体高度弄混。',
+   written:'近 5 年已核对的河南笔试未见此实验大题。',
+   op:'2026 年实验操作考试副实验「探究动滑轮的特点」（6 分，据第三方整理的题单）。'}
+ ],
+ compares:[
+  {title:'省力杠杆 ／ 费力杠杆 ／ 等臂杠杆',cols:['','省力杠杆','费力杠杆','等臂杠杆'],rows:[
+   ['力臂','l₁ &gt; l₂','l₁ &lt; l₂','l₁ = l₂'],['特点','省力、费距离','费力、省距离','不省力也不省距离'],['例子','撬棒、羊角锤、瓶起子','镊子、筷子、钓鱼竿、前臂','天平、跷跷板']]},
+  {title:'定滑轮 ／ 动滑轮 ／ 滑轮组',cols:['','定滑轮','动滑轮','滑轮组'],rows:[
+   ['实质','等臂杠杆','动力臂为阻力臂 2 倍的杠杆','—'],['省力','不省力','最多省一半','F = (G + G动)/n'],['改变方向','能','不能','能（看绕法）'],['绳端移动距离','s = h','s = 2h','s = nh']]},
+  {title:'有用功 ／ 额外功 ／ 总功',cols:['','有用功','额外功','总功'],rows:[
+   ['含义','为达到目的必须做的功','不需要但不得不做的功','拉力（动力）做的功'],['提升物体时','Gh','克服动滑轮重、绳重、摩擦','Fs'],['关系','W总 = W有 + W额','','']]}
+ ],
+ pending:[
+  '新版课本正文未取得：各知识点归到哪一节；轮轴和斜面在第 3 节还是别处 ⓘ。',
+  '2026 年第 3 题只取得题干，提纽移动方向的答案依图而定，未取得图。',
+  '2025 年第 12 题的滑轮是动滑轮还是定滑轮，据选项推断为动滑轮，待用原卷核对。'
+ ],
+ sources:[
+  '课标条目原文：2.2.6、3.2.3（转录：mm.edrawsoft.cn/template/300860）；必做实验 4.2.5 名称据《第1步_大纲与评级方案》5.1 表',
+  '2022 年第 12、18 题：七七文库 m.77wenku.com/p-216825.html',
+  '2023 年第 10、12 题：七彩学科网 7cxk.com/p-3402902.html；人人文库河南专用真题分类汇编 renrendoc.com/paper/398859272.html',
+  '2024 年第 3、11 题：全品《河南省 2024 年初中学业水平考试物理试题》解析 ebook.canpoint.net',
+  '2025 年第 11、12 题：21 世纪教育网 zy.21cnjy.com/23311309；七彩学科网 7cxk.com/p-3960633.html（摘要）',
+  '2026 年第 3 题：21 世纪教育网扫描版 zy.21cnjy.com/26016752；操作考试题单：搜狐转载 sohu.com/a/1005110377_472787（第三方整理）'
+ ],
+ blocks:{
+  'k12-3':[{t:'life',icon:'scissors',title:'剪硬纸板时，为什么要把纸板往剪刀轴那边送？',rows:[
+    ['现象','用剪刀尖剪硬纸板很费劲，把纸板放到靠近剪刀轴的地方就容易剪开。'],
+    ['谁在变','阻力臂：纸板到剪刀轴（支点）的距离。'],
+    ['怎么变','纸板越靠近轴，阻力臂越短；手握的位置不变，动力臂不变，由 F₁l₁ = F₂l₂，需要的动力变小。'],
+    ['对应规律','杠杆的平衡条件；动力臂大于阻力臂时是省力杠杆。']]}],
+  'k12-6':[{t:'trap',wrong:'机械效率越高的机械越省力，功率也越大。',
+    why:'机械效率是有用功占总功的比例；省不省力看力臂或绳子段数；功率是做功的快慢。三者互不决定：定滑轮效率可以很高却不省力；效率高的机械也可以做功很慢。',
+    right:'机械效率、省力程度、功率是三个不同的概念。'}]
+ }
+};
+Object.assign(window.EXAM,{
+ 'k12-1':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2022','18','实验探究','指出斜拉时拉力的力臂（OB）'],
+   ['2023','10','选择','选项：汲水用的桔槔利用了杠杆的原理（正确）'],
+   ['2025','11','选择','两人抬水：选出正确的杠杆示意图（支点、力、力臂）']],none:'2024 年考的是分类（见第 3 条）',unk:'2026 年第 12–16 题题干未取得'},
+ 'k12-2':{tier:'高频',count:'3/5',hits:[
+   ['2022','18','实验探究，6 分','调节平衡螺母、读数据、得出平衡条件、斜拉的意义'],
+   ['2025','11','选择','用杠杆模型分析前面同学抬水的力'],
+   ['2026','3','填空','怎样移动提纽来增大杆秤能称量的最大质量']],none:'2023、2024 年未考',unk:''},
+ 'k12-3':{tier:'中频',count:'2/5',hits:[['2024','3','填空','前臂是费力杠杆，肱二头肌收缩的距离小于手移动的距离'],['2026','3','填空','以挂绳对秤杆的力为动力时，秤杆是省力还是费力杠杆']],none:'2022、2023、2025 年未考',unk:''},
+ 'k12-4':{tier:'中频',count:'1/5',hits:[['2026','3','填空','自制杆秤：杠杆分类、增大称量范围']],none:'新增的跨学科实践，2022–2025 年没有机会考',unk:''},
+ 'k12-5':{tier:'高频',count:'4/5',hits:[
+   ['2022','12','选择','选项：图中的定滑轮不省力'],
+   ['2023','12','选择','滑轮组：由绳子段数求绳端移动距离'],
+   ['2024','11','选择','甲用动滑轮、乙用定滑轮提升等重的货物'],
+   ['2025','12','选择','选项：该工人使用的是定滑轮（判断滑轮种类）']],none:'2026 年第 3 题考的是杠杆',unk:''},
+ 'k12-7':{tier:'低频',count:'0/5 + ?',hits:[],none:'2022 年第 12 题以斜面为情境，但没有考斜面本身；2023–2025 年未考',unk:'2026 年第 12–16 题题干未取得'},
+ 'k12-6':{tier:'高频',count:'3/5 + ?',hits:[
+   ['2023','12','选择','滑轮组的机械效率为 75%（正确）；货物越轻效率越大（错误）'],
+   ['2024','11','选择','选项：乙所用装置（定滑轮）的机械效率小（错误）'],
+   ['2025','12','选择','选项：该滑轮的机械效率']],none:'2022 年未考',unk:'2026 年第 12–16 题题干未取得'}
+});
+window.BRIDGE.push(
+ {id:'b12-1',ch:12,level:'了解',fix:false,
+  junior:'使用机械时总有额外功，机械效率总小于 1；省力的机械一定费距离。',
+  senior:'从能量守恒的角度统一理解：机械只能转移和转化能量，不能创造能量；转化中总有一部分变成内能散失（能量耗散）。',
+  ref:'必修第三册 第十二章 第 4 节 能源与可持续发展 ⓘ',
+  now:'了解即可。'}
+);
+})();
+</script>
+
 <!-- ============ 程序 ============ -->
 <script>
 (function(){
@@ -1126,6 +3175,10 @@ const CN=['','一','二','三','四','五','六','七','八','九','十','十一
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const figHTML=id=>{const t=document.getElementById('fig-'+id);return t?t.innerHTML:'';};
 const withFigs=html=>html.replace(/\{\{fig:([\w-]+)\}\}/g,(m,id)=>`<figure class="fig-${id}">${figHTML(id)}</figure>`);
+/* 做好的章：BOOK 里 ready 且有数据层 window.CHn 的章，按章号排 */
+const CHS=()=>{const a=[];window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.ready&&window['CH'+c.no])a.push(window['CH'+c.no]);}));return a.sort((x,y)=>x.no-y.no);};
+const ALLCARDS=()=>CHS().reduce((a,ch)=>a.concat(ch.cards),[]);
+const boardOf=no=>{let r='电磁';window.BOOK.forEach(b=>b.chapters.forEach(c=>{if(c.no===no)r=b.board;}));return r;};
 const starHTML=n=>`<span class="stars" aria-label="重要度 ${n} 星">${'★'.repeat(n)}<span class="off">${'★'.repeat(5-n)}</span></span>`;
 
 /* ---------- 本地保存（浏览器不允许时退回内存） ---------- */
@@ -1145,16 +3198,17 @@ const stOf=id=>{const n=+status[id];return n>=0&&n<=3?n:0;};
 let showHS=store.get('wlzs.showHS',false);
 
 /* ---------- 侧栏 ---------- */
+/* 一章有哪些区块（没有公式、实验或高中衔接的章不列那一项） */
+const navParts=ch=>[['map','本章导图与分值'],['cards','知识点'],(ch.formulas||[]).length?['formulas','公式铭牌']:null,(ch.experiments||[]).length?['exp',ch.expTitle||'必做实验']:null,
+  (ch.compares||[]).length?['cmp','易错与易混']:null,window.BRIDGE.some(b=>b.ch===ch.no)?['bridge','高中衔接']:null,['src','依据与待核实']].filter(Boolean);
 function renderNav(){
-  const ch=window.CH17;
   let h='<h2>本页</h2><ol>';
-  h+='<li><a href="#guide" data-open-guide>使用指南</a></li><li><a href="#atlas">知识地图</a></li><li><a href="#book">总导图（文字版）</a></li>';
-  [['ch17-map','本章导图与分值'],['ch17-cards','知识点'],['ch17-formulas','公式铭牌'],['ch17-exp','必做实验'],['ch17-cmp','易错与易混'],['ch17-bridge','高中衔接'],['ch17-src','依据与待核实'],['log','修改记录']]
-    .forEach(([id,t])=>h+=`<li><a href="#${id}">${t}</a></li>`);
+  h+='<li><a href="#guide" data-open-guide>使用指南</a></li><li><a href="#atlas">知识地图</a></li><li><a href="#book">总导图（文字版）</a></li><li><a href="#log">修改记录</a></li>';
   h+='</ol><details class="chlist"'+(window.matchMedia('(min-width:761px) and (max-width:980px)').matches?'':' open')+'><summary><h2>各章</h2></summary><ul>';
   const all=[];window.BOOK.forEach(b=>b.chapters.forEach(c=>all.push(c)));
   all.sort((a,b)=>a.no-b.no).forEach(c=>{
-    h+= c.ready?`<li><a class="cur" href="#ch17">第${CN[c.no]}章 ${c.name}</a></li>`:`<li><a class="off-link" href="#toc-ch${c.no}" title="正文待制作，先跳到文字版目录">第${CN[c.no]}章 ${c.name}</a></li>`;
+    const d=c.ready&&window['CH'+c.no];
+    h+= d?`<li data-nav-ch="${c.no}"><a class="cur" href="#ch${c.no}">第${CN[c.no]}章 ${c.name}</a><ol class="nav-parts">`+navParts(d).map(([k,t])=>`<li><a href="#ch${c.no}-${k}">${t}</a></li>`).join('')+`</ol></li>`:`<li><a class="off-link" href="#toc-ch${c.no}" title="正文待制作，先跳到文字版目录">第${CN[c.no]}章 ${c.name}</a></li>`;
   });
   h+='</ul></details>';
   $('#sidenav').innerHTML=h;
@@ -1162,15 +3216,16 @@ function renderNav(){
 
 /* ---------- 总导图 ---------- */
 function renderBook(){
-  const ch=window.CH17, cardsBy={};ch.cards.forEach(c=>cardsBy[c.id]=c);
+  const cardsBy={};ALLCARDS().forEach(c=>cardsBy[c.id]=c);
   let h=`<section class="sheet" id="book"><h2>总导图（文字版）</h2><p class="lead">内容和页面最上方的知识地图相同，这里是文字版：声、光、热、力、电磁、能量六个板块 → 章 → 节 → 知识点。点「＋」逐层展开。章后的数字是近 5 年河南卷考到这一章的年数（章级初统，「+?」表示有缺题年份不能排除）。</p><ul class="tree">`;
   window.BOOK.forEach((b,bi)=>{
-    h+=`<li><details id="toc-b${bi}"${b.board==='电磁'?' open':''}><summary><span class="board">${b.board}</span></summary><ul>`;
+    h+=`<li><details id="toc-b${bi}"${b.chapters.some(c=>c.ready)?' open':''}><summary><span class="board">${b.board}</span></summary><ul>`;
     b.chapters.forEach(c=>{
-      h+=`<li><details id="toc-ch${c.no}"${c.ready?' open':''}><summary><span class="chap${c.ready?' ready':''}">第${CN[c.no]}章 ${c.name}</span><span class="yrs">${c.book}｜近 5 年 ${c.yrs}</span>${c.ready?'':'<span class="soon">待制作</span>'}</summary><ul>`;
+      h+=`<li><details id="toc-ch${c.no}"><summary><span class="chap${c.ready?' ready':''}">第${CN[c.no]}章 ${c.name}</span><span class="yrs">${c.book}｜近 5 年 ${c.yrs}</span>${c.ready?'':'<span class="soon">待制作</span>'}</summary><ul>`;
       c.sec.forEach((s,i)=>{
-        if(c.ready){
-          const sec=ch.sections[i];
+        const cd=c.ready&&window['CH'+c.no];
+        if(cd&&cd.sections[i]){
+          const sec=cd.sections[i];
           h+=`<li id="toc-ch${c.no}-s${i}"><details open><summary>第${i+1}节 ${s}</summary><ul>`+sec.cards.map(id=>{const k=cardsBy[id],e=window.EXAM[id];
             return `<li><span class="leaf"></span><a href="#${id}">${k.name}</a> ${starHTML(k.star)} <span class="tier" data-t="${e.tier}">${e.tier}</span><span class="st" data-st-for="${id}"></span></li>`;}).join('')+`</ul></details></li>`;
         }else h+=`<li id="toc-ch${c.no}-s${i}"><span class="leaf"></span>第${i+1}节 ${s}</li>`;
@@ -1206,6 +3261,17 @@ const ICON_ATTR='viewBox="0 0 120 120" fill="none" stroke="#1d2127" stroke-width
 const ICON={
   scale:`<svg ${ICON_ATTR}><rect x="12" y="44" width="96" height="16" rx="5"/><path d="M22 60v8M98 60v8"/><rect x="42" y="20" width="36" height="16" rx="3"/><path d="M48 28h24" stroke-dasharray="3 3"/><path d="M8 96h22M90 96h22"/><rect x="30" y="90" width="60" height="12"/><path d="M36 114 84 80"/><path d="M76 80h8v8"/></svg>`,
   bulb:`<svg ${ICON_ATTR}><path d="M60 14a28 28 0 0 0-16 51v13h32V65a28 28 0 0 0-16-51z"/><path d="M46 86h28M49 94h22M53 102h14"/><path d="M52 66V50M68 66V50"/><path d="M52 50q2-6 4 0t4 0t4 0t4 0"/><path d="M93 22l8-6M99 42h10M27 22l-8-6M21 42H11"/></svg>`,
+  swim:`<svg ${ICON_ATTR}><circle cx="62" cy="30" r="9"/><path d="M62 39v26M48 50l14 6 14-6M62 65l-9 22M62 65l9 22"/><path d="M8 70q10-8 20 0t20 0t20 0t20 0t20 0t20 0" stroke="#1d4ed8"/><path d="M8 96q10-8 20 0t20 0t20 0t20 0t20 0t20 0" stroke="#1d4ed8"/></svg>`,
+  ship:`<svg ${ICON_ATTR}><path d="M14 66h92l-14 22H28z"/><path d="M34 66V46h40v20M48 46V34h14v12"/><path d="M6 80q9-7 18 0t18 0t18 0t18 0t18 0t18 0" stroke="#1d4ed8"/><path d="M6 98q9-7 18 0t18 0t18 0t18 0t18 0t18 0" stroke="#1d4ed8"/></svg>`,
+  train:`<svg ${ICON_ATTR}><rect x="14" y="30" width="92" height="52" rx="16"/><path d="M14 56h92M30 38h18v12H30zM56 38h18v12H56zM82 38h14v12H82z"/><circle cx="36" cy="90" r="7"/><circle cx="84" cy="90" r="7"/><path d="M6 104h108"/><path d="M10 20h12M98 20h12" stroke-dasharray="3 4"/></svg>`,
+  eye:`<svg ${ICON_ATTR}><path d="M8 60q52-46 104 0q-52 46-104 0z"/><circle cx="60" cy="60" r="16"/><circle cx="60" cy="60" r="6"/></svg>`,
+  camera:`<svg ${ICON_ATTR}><rect x="12" y="38" width="96" height="62" rx="8"/><path d="M38 38l8-14h28l8 14"/><circle cx="60" cy="69" r="20"/><circle cx="60" cy="69" r="9"/><path d="M90 50h8"/></svg>`,
+  ice:`<svg ${ICON_ATTR}><path d="M20 34h80v66H20z"/><path d="M20 34l10-12h80l-10 12M100 34l10-12v66l-10 12"/><path d="M60 46l-10 18h20l-10 18" stroke="#1d4ed8"/><path d="M34 52l10 10M86 76l-10-8" stroke="#1d4ed8"/></svg>`,
+  boat:`<svg ${ICON_ATTR}><path d="M10 70h100l-16 20H26z"/><path d="M60 70V20l28 40H60"/><path d="M28 62l-18 34" /><path d="M6 104q9-7 18 0t18 0t18 0t18 0t18 0t18 0" stroke="#1d4ed8"/></svg>`,
+  bus:`<svg ${ICON_ATTR}><rect x="12" y="24" width="96" height="66" rx="10"/><path d="M12 56h96M24 34h22v14H24zM52 34h22v14H52zM80 34h18v14H80z"/><circle cx="34" cy="94" r="8"/><circle cx="86" cy="94" r="8"/></svg>`,
+  pot:`<svg ${ICON_ATTR}><path d="M20 50h80v40a12 12 0 0 1-12 12H32a12 12 0 0 1-12-12z"/><path d="M14 50h92M44 42h32v8H44zM56 30v12"/><path d="M8 62h12M100 62h12"/><path d="M40 24q4-8 0-14M64 18q4-8 0-14M84 24q4-8 0-14" stroke-dasharray="3 3"/></svg>`,
+  bike:`<svg ${ICON_ATTR}><circle cx="30" cy="80" r="20"/><circle cx="92" cy="80" r="20"/><path d="M30 80l20-34h34l8 34M50 46l16 34h-36M84 46l-6-14h-10"/><path d="M44 38h14"/></svg>`,
+  scissors:`<svg ${ICON_ATTR}><circle cx="26" cy="88" r="14"/><circle cx="58" cy="100" r="14"/><path d="M36 78L104 18M50 90L104 40"/><circle cx="56" cy="64" r="3.5" fill="#1d2127"/></svg>`,
   torch:`<svg ${ICON_ATTR}><path d="M10 48h52l18-14v52L62 72H10z"/><path d="M28 48v24"/><path d="M90 42l18-8M92 60h20M90 78l18 8" stroke-dasharray="4 5"/></svg>`
 };
 const FLOW=[
@@ -1409,20 +3475,25 @@ function renderLog(){
     window.LOG.map(r=>`<tr><td class="c">${r[0]}</td><td class="c">${r[1]}</td><td>${r[2]}</td></tr>`).join('')+`</tbody></table></div></section>`;
 }
 
-/* ---------- 第十七章 ---------- */
-function renderChapter(){
-  const ch=window.CH17, E=window.EXAM, cardsBy={};ch.cards.forEach(c=>cardsBy[c.id]=c);
-  let h=`<section class="sheet chapter" id="ch17">`;
-  h+=`<div class="ch-hero"><div><div class="book">${ch.book}</div><h2>第${CN[ch.no]}章 ${ch.name}</h2>
-      <div class="law"><i>I</i> = ${fr(v('U'),v('R'))}</div><p>${ch.intro}</p></div><div>${figHTML('va')}<div class="meters-hero">${dialSVG('A',0.6,0.30,['0','0.2','0.4','0.6'],'电流表读数 0.30 安')}${dialSVG('V',15,3.0,['0','5','10','15'],'电压表读数 3.0 伏')}<div class="cap">读数：${v('I')} = 0.30&nbsp;A，${v('U')} = 3.0&nbsp;V，所以 ${v('R')} = ${v('U')} / ${v('I')} = 10&nbsp;Ω<br><small>电流表用 0～0.6 A 量程（分度值 0.02 A），电压表用 0～15 V 量程（分度值 0.5 V）</small></div></div></div></div>`;
+/* ---------- 各章正文（第十七章是样板，其他章同一版式） ---------- */
+function heroRight(ch){
+  if(ch.no===17) return `${figHTML('va')}<div class="meters-hero">${dialSVG('A',0.6,0.30,['0','0.2','0.4','0.6'],'电流表读数 0.30 安')}${dialSVG('V',15,3.0,['0','5','10','15'],'电压表读数 3.0 伏')}<div class="cap">读数：${v('I')} = 0.30&nbsp;A，${v('U')} = 3.0&nbsp;V，所以 ${v('R')} = ${v('U')} / ${v('I')} = 10&nbsp;Ω<br><small>电流表用 0～0.6 A 量程（分度值 0.02 A），电压表用 0～15 V 量程（分度值 0.5 V）</small></div></div>`;
+  return ch.heroFig?`<figure class="fig-${ch.heroFig}">${figHTML(ch.heroFig)}${ch.heroCap?`<figcaption>${ch.heroCap}</figcaption>`:''}</figure>`:'';
+}
+function renderChapter(ch){
+  const E=window.EXAM, cardsBy={};ch.cards.forEach(c=>cardsBy[c.id]=c);
+  const P=ch.no, sect=(k,code,t)=>`<section class="part" id="ch${P}-${k}">${H3(code,t)}`;
+  let h=`<section class="sheet chapter" id="ch${P}" data-chap="第${CN[P]}章 ${esc(ch.name)}">`;
+  h+=`<div class="ch-hero"><div><div class="book">${ch.book}</div><h2>第${CN[P]}章 ${ch.name}</h2>
+      <div class="law">${ch.law}</div><p>${ch.intro}</p></div><div>${heroRight(ch)}</div></div>`;
 
   // 1 本章导图与分值
-  h+=`<section class="part" id="ch17-map">${H3(`图 ${ch.no}-1`,'本章导图与中招分值')}<div class="mm" id="ch17mm">${mapTools(false)}<div class="mm-stage"></div><div class="vm-stage"></div></div><p class="note">点节名、知识点名可跳到对应位置。${ch.secNote}</p>`;
+  h+=`${sect('map',`图 ${P}-1`,'本章导图与中招分值')}<div class="mm${P===17?'':' chmm'}" id="ch${P}mm">${mapTools(false)}<div class="mm-stage"></div><div class="vm-stage"></div></div><p class="note">点节名、知识点名可跳到对应位置。${ch.secNote}</p>`;
   h+=`<div class="tbl-wrap"><table class="sc-tbl"><thead><tr><th style="width:4.5em">年份</th><th>与本章直接相关的题</th><th style="width:9em">这些题的总分</th></tr></thead><tbody>`+
      ch.scores.map(r=>`<tr><td class="c">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+`</tbody><caption>${ch.scoreNote}</caption></table></div></section>`;
 
   // 2 知识点卡片
-  h+=`<section class="part" id="ch17-cards">${H3(`图 ${ch.no}-2`,'知识点')}<p class="note" id="cardCount"></p>`;
+  h+=`${sect('cards',`图 ${P}-2`,'知识点')}<p class="note card-count" data-ch="${P}"></p>`;
   ch.sections.forEach(sec=>{
    h+=`<h4 class="sec-h" id="ch${ch.no}-s${sec.no}" data-cards="${sec.cards.join(',')}"><span class="no">${sec.no}</span>第${CN[sec.no]}节　${sec.name}</h4>`;
    sec.cards.forEach(id=>{
@@ -1446,49 +3517,56 @@ function renderChapter(){
     </article>`;
    });
   });
-  h+=`<p class="empty" id="noCards">没有符合筛选条件的知识点。换一个关键词，或把筛选改回「全部」。</p></section>`;
+  h+=`<p class="empty no-cards" data-ch="${P}">没有符合筛选条件的知识点。换一个关键词，或把筛选改回「全部」。</p></section>`;
 
   // 3 公式铭牌
-  h+=`<section class="part" id="ch17-formulas">${H3(`图 ${ch.no}-3`,'公式铭牌')}<p class="note">每块铭牌写明：公式、符号和单位、物理意义、适用条件；有的还有常用变形、单位换算和易错点。左上角是分类。</p><div class="plates">`+
+  if((ch.formulas||[]).length) h+=`${sect('formulas',`图 ${P}-3`,'公式铭牌')}<p class="note">每块铭牌写明：公式、符号和单位、物理意义、适用条件；有的还有常用变形、单位换算和易错点。左上角是分类。</p><div class="plates">`+
      ch.formulas.map(f=>{const info=f.name.includes('ⓘ'),rows=[['符号单位',f.sym],['物理意义',f.mean],['适用条件',f.cond]];
        if(f.var!=='—') rows.push(['常用变形',f.var.split('；').map(M).join('<br>')]);
        if(f.unit!=='—') rows.push(['单位换算',f.unit.split('；').map(u=>`<span class="unit">${u}</span>`).join('<br>')]);
        if(f.err!=='—') rows.push([info?'说明 ⓘ':'易错',f.err]);
        if(f.mnem) rows.push(['记一记',`${f.mnem} <span class="mnem">记忆辅助，非课本原文</span>`]);
        return `<div class="plate"><span class="pl-k">${f.cat}</span><div class="pl-name">${f.name}</div><div class="pl-f${f.plain?' plain':''}">${f.plain?f.expr:M(f.expr)}</div><dl>${rows.filter(r=>r[1]&&r[1]!=='—').map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;}).join('')+
-     `</div><p class="note">带 ⓘ 的两块：新版课本是否直接给出该式，待核对。</p></section>`;
+     `</div>${ch.formulaNote?`<p class="note">${ch.formulaNote}</p>`:''}</section>`;
 
   // 4 必做实验
-  h+=`<section class="part" id="ch17-exp">${H3(`图 ${ch.no}-4`,'必做实验')}<p class="note">同时服务笔试实验探究题和实验操作考试。电路图见右（两个实验用同一个电路）。</p>`;
+  if((ch.experiments||[]).length){
+  h+=`${sect('exp',`图 ${P}-4`,ch.expTitle||'必做实验')}<p class="note">同时服务笔试实验探究题和实验操作考试。${ch.expNote||''}</p>`;
   ch.experiments.forEach(x=>{
     h+=`<div class="exp" id="${x.id}"><h4>${x.title}</h4><span class="tag" style="color:var(--pen)">${x.tag}</span>
       <div class="exp-grid"><dl>
         <dt>课标原文</dt><dd>${x.std}</dd><dt>原理</dt><dd>${x.principle}</dd><dt>器材</dt><dd>${x.gear}</dd>
         <dt>步骤要点</dt><dd><ol>${x.steps.map(s=>`<li>${s}</li>`).join('')}</ol></dd>
         ${x.control!=='—'?`<dt>控制变量</dt><dd>${x.control}</dd>`:''}
-        <dt>滑动变阻器</dt><dd>${x.rheo}</dd><dt>常见设问</dt><dd>${x.asks}</dd><dt>失分点</dt><dd>${x.loss}</dd>
+        ${x.rheo?`<dt>${x.rheoLabel||'滑动变阻器'}</dt><dd>${x.rheo}</dd>`:''}${(x.extra||[]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}<dt>常见设问</dt><dd>${x.asks}</dd><dt>失分点</dt><dd>${x.loss}</dd>
         <dt>笔试考过</dt><dd>${x.written}</dd><dt>操作考试</dt><dd>${x.op}</dd>
-      </dl><div>${figHTML(x.fig)}</div></div></div>`;
+      </dl><div>${x.fig?figHTML(x.fig):''}</div></div></div>`;
   });
   h+=`</section>`;
+  }
 
   // 5 易错与易混
-  h+=`<section class="part" id="ch17-cmp">${H3(`图 ${ch.no}-5`,'易错点与易混概念')}<p class="note">各知识点自己的易错提醒和陷阱卡在上面的卡片里；这里把容易混在一起的成对概念放到一张表里比。</p>`;
+  if((ch.compares||[]).length){
+  h+=`${sect('cmp',`图 ${P}-5`,'易错点与易混概念')}<p class="note">各知识点自己的易错提醒和陷阱卡在上面的卡片里；这里把容易混在一起的成对概念放到一张表里比。</p>`;
   ch.compares.forEach(c=>{
     h+=`<h4 style="font-size:17px;margin:20px 0 4px">${c.title}</h4><div class="tbl-wrap"><table class="ctbl"><thead><tr>${c.cols.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`+
        c.rows.map(r=>`<tr>${r.map((x,i)=>i===0&&c.cols[0]===''?`<th>${x}</th>`:`<td>${x}</td>`).join('')}</tr>`).join('')+`</tbody></table></div>`;
   });
   h+=`</section>`;
+  }
 
   // 6 高中衔接（独立数据层渲染）
-  h+=`<div id="ch17-bridge"><p class="hs-hint no-print">高中衔接内容已隐藏。需要时打开顶栏的「显示高中内容」。</p>`;
-  h+=`<aside class="bridge" aria-label="高中内容"><h3><span class="code">图 ${ch.no}-6</span>高中内容 · 中招不考</h3><p class="note">只讲概念走向，不展开推导和例题。中招考试请按上面的初中表述答题。依据：人教版高中物理（2019 版）必修第三册。</p>`+
-     window.BRIDGE.filter(b=>b.ch===17).map(b=>`<div class="b-item" id="${b.id}"><dl>
+  const BR=window.BRIDGE.filter(b=>b.ch===P);
+  if(BR.length){
+  h+=`<div id="ch${P}-bridge"><p class="hs-hint no-print">高中衔接内容已隐藏。需要时打开顶栏的「显示高中内容」。</p>`;
+  h+=`<aside class="bridge" aria-label="高中内容"><h3><span class="code">图 ${ch.no}-6</span>高中内容 · 中招不考</h3><p class="note">只讲概念走向，不展开推导和例题。中招考试请按上面的初中表述答题。${ch.bridgeNote||'依据：人教版高中物理（2019 版）。'}</p>`+
+     BR.map(b=>`<div class="b-item" id="${b.id}"><dl>
        <dt>初中怎么说</dt><dd>${b.junior}${b.fix?'<span class="fix">高中会修正</span>':''}</dd>
        <dt>高中怎么深化</dt><dd>${b.senior}</dd><dt>对应教材</dt><dd>${b.ref}</dd><dt>现在做到什么程度</dt><dd>${b.now}（${b.level}）</dd></dl></div>`).join('')+`</aside></div>`;
+  }
 
   // 依据与待核实
-  h+=`<section class="part" id="ch17-src">${H3('附','依据与待核实')}<h4 style="font-size:17px;margin:8px 0 4px">待核实（ⓘ）</h4><ul>${ch.pending.map(p=>`<li>${p}</li>`).join('')}</ul>
+  h+=`${sect('src','附','依据与待核实')}<h4 style="font-size:17px;margin:8px 0 4px">待核实（ⓘ）</h4><ul>${ch.pending.map(p=>`<li>${p}</li>`).join('')}</ul>
       <h4 style="font-size:17px;margin:16px 0 4px">资料来源</h4><ul class="sources">${ch.sources.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
       <p class="note">考频只统计 2022–2026 年河南省中招物理真题（全省统一命题）；模拟题、教辅不计入。例题、生活中的物理、陷阱卡、类比卡和交互模拟中的数据均为原创。</p></section>`;
   h+=`</section>`;
@@ -1729,12 +3807,12 @@ function drawSecPill(n){
   return `<a href="${n.href}" class="mm-node" data-k="${n.k}">${s}</a>`;
 }
 function buildChapterMap(ch){
-  const E=window.EXAM,color=BOARD['电磁'].c,cardsBy={};ch.cards.forEach(c=>cardsBy[c.id]=c);
+  const E=window.EXAM,color=BOARD[boardOf(ch.no)].c,cardsBy={};ch.cards.forEach(c=>cardsBy[c.id]=c);
   const kids=ch.sections.map((s,i)=>{
     const lines=split2(s.name);
     const n={k:'s'+i,side:'R',color,lines,no:s.no,h:lines.length>1?58:40,href:`#ch${ch.no}-s${s.no}`,draw:drawSecPill,title:`第${s.no}节 ${s.name}｜点一下看这一节`};
     n.w=42+Math.max(...lines.map(l=>tw(l,15.5)))+18;
-    n.children=s.cards.map(id=>kpNode('s'+i+'-'+id,cardsBy[id],E[id],color));
+    n.children=s.cards.map(id=>kpNode('s'+i+'-'+id.replace(/-/g,'_'),cardsBy[id],E[id],color));
     return n;
   });
   return drawMap({id:'ch'+ch.no,kids,half:102,col:[0,58,44],gap:[0,18,0],sw:[0,0,1.8],t0:14,t1:7,root:70,clouds:false,
@@ -1743,7 +3821,7 @@ function buildChapterMap(ch){
       draw:()=>`<rect x="-102" y="-62" width="204" height="124" rx="18" fill="#fff" stroke="${INK}" stroke-width="2.2"/>`+
         T(0,-30,14.5,INK3,`第${CN[ch.no]}章`,' text-anchor="middle" letter-spacing="2"')+
         `<text x="0" y="8" text-anchor="middle" font-family="${SERIF}" font-size="28" font-weight="700" fill="${INK}">${esc(ch.name)}</text>`+
-        `<text x="0" y="44" text-anchor="middle" font-family="${MATHF}" font-size="25" fill="${SUBJ}"><tspan font-style="italic">I</tspan> = <tspan font-style="italic">U</tspan> / <tspan font-style="italic">R</tspan></text>`},
+        `<text x="0" y="44" text-anchor="middle" font-family="${MATHF}" font-size="25" fill="${SUBJ}">${ch.lawSVG}</text>`},
     legend:(x,y,w)=>flowLegend([
       [LG.pair(LG.bar(TIER_C['必考']),LG.txt('必考')),LG.pair(LG.bar(TIER_C['高频']),LG.txt('高频')),LG.pair(LG.bar(TIER_C['中频']),LG.txt('中频')),LG.pair(LG.bar(TIER_C['低频']),LG.txt('低频')),LG.txt('（近 5 年河南中招考频）')],
       [LG.stars(),LG.txt('重要度')],
@@ -1781,8 +3859,8 @@ function buildAtlasList(depth){
   return h+`</div>`;
 }
 function buildChapterList(ch){
-  const E=window.EXAM,color=BOARD['电磁'].c,cardsBy={};ch.cards.forEach(c=>cardsBy[c.id]=c);
-  let h=`<div class="vmap" style="${vmVars(color)}"><div class="vm-root ch"><small>第${CN[ch.no]}章</small><b>${esc(ch.name)}</b><span class="law"><i>I</i> = <i>U</i> / <i>R</i></span></div><ol class="vm-chaps">`;
+  const E=window.EXAM,color=BOARD[boardOf(ch.no)].c,cardsBy={};ch.cards.forEach(c=>cardsBy[c.id]=c);
+  let h=`<div class="vmap" style="${vmVars(color)}"><div class="vm-root ch"><small>第${CN[ch.no]}章</small><b>${esc(ch.name)}</b><span class="law">${ch.lawTxt}</span></div><ol class="vm-chaps">`;
   ch.sections.forEach(sec=>{
     h+=`<li class="vm-chap"><div class="vm-crow"><a class="vm-sname" href="#ch${ch.no}-s${sec.no}"><span class="vm-sno">${sec.no}</span>${esc(sec.name)}</a></div><ul class="vm-secs vm-kplist">`+
       sec.cards.map(id=>{const k=cardsBy[id],e=E[id],tc=TIER_C[e.tier]||INK3;
@@ -1796,7 +3874,7 @@ function buildChapterList(ch){
 const MAPS=[];
 function paintPies(root){
   root=root||document;
-  const nameOf={};window.CH17.cards.forEach(c=>nameOf[c.id]=c.name);
+  const nameOf={};ALLCARDS().forEach(c=>nameOf[c.id]=c.name);
   root.querySelectorAll('[data-pie]').forEach(g=>{const s=stOf(g.dataset.pie);g.innerHTML=`<title>${esc(nameOf[g.dataset.pie]||'')}：${esc(names[s])}</title>`+pieSVG(+g.dataset.cx,+g.dataset.cy,+g.dataset.r,s);});
   root.querySelectorAll('[data-ring]').forEach(g=>{const d=window['CH'+g.dataset.ring];if(d)g.innerHTML=ringSVG(+g.dataset.cx,+g.dataset.cy,+g.dataset.r,d.cards.map(c=>stOf(c.id)));});
 }
@@ -1888,7 +3966,7 @@ function guidePages(){
   return [
    {t:'这份资料是什么',go:'#atlas',html:`<h3>这份资料是什么</h3><ul>
      <li>这是一个<b>离线网页</b>：不用联网，用电脑或手机的浏览器打开就能用。</li>
-     <li>从上往下分三部分：<b>知识地图</b>（全书一张图）→ <b>总导图（文字版）</b> → <b>各章正文</b>。现在做好的是第十七章 欧姆定律，其他章会陆续加进来。</li>
+     <li>从上往下分三部分：<b>知识地图</b>（全书一张图）→ <b>总导图（文字版）</b> → <b>各章正文</b>。现在做好的是：${CHS().map(c=>`第${CN[c.no]}章 ${c.name}`).join('、')}；其他章会陆续加进来。</li>
      <li>每章正文分 6 块，标题前有「图 17-1」这样的编号：本章导图与分值、知识点、公式铭牌、必做实验、易错与易混、高中衔接（默认隐藏）。</li>
      <li>电脑上左边的目录、手机上右下角的${K('目录')}按钮，都能直接跳到任何一块。</li></ul>
      <p class="note">用${K('下一页')}一页页看，也可以点上面的标签直接跳到想看的那页。以后想再看，点顶部的${K('使用指南')}。</p>`},
@@ -1970,7 +4048,7 @@ function syncStatus(){
   $$('.st[data-st-for]').forEach(b=>{const s=stOf(b.dataset.stFor);b.dataset.s=s;b.textContent=names[s];});
   $$('.kp').forEach(el=>{el.dataset.status=stOf(el.id);});
   paintPies();
-  const cards=window.CH17.cards, cnt=[0,0,0,0];cards.forEach(c=>cnt[stOf(c.id)]++);
+  const cards=ALLCARDS(), cnt=[0,0,0,0];cards.forEach(c=>cnt[stOf(c.id)]++);
   $('#progress').textContent=[3,2,1,0].map(i=>`${names[i]} ${cnt[i]}`).join('，')+`（共 ${cards.length}）`+(store.ok?'':'。此浏览器不能保存进度，请用「导出进度」');
 }
 function applyFilters(){
@@ -1989,8 +4067,10 @@ function applyFilters(){
   $$('.sec-h').forEach(h=>{h.hidden=h.dataset.cards.split(',').every(id=>document.getElementById(id).hidden);});
   const nOn=[q,fs,ft,fd,fw,fst!==''].filter(Boolean).length;
   $('#filtBtn').textContent='筛选与进度'+(nOn?`（${nOn}）`:'');
-  $('#noCards').style.display=shown?'none':'block';
-  $('#cardCount').textContent=`显示 ${shown} / ${window.CH17.cards.length} 个知识点`+(q?`（关键词「${q}」也会筛选下面的公式表、实验和对比表）`:'');
+  CHS().forEach(ch=>{const n=ch.cards.filter(c=>{const el=document.getElementById(c.id);return el&&!el.hidden;}).length;
+    const nc=$(`.no-cards[data-ch="${ch.no}"]`),cc=$(`.card-count[data-ch="${ch.no}"]`);
+    if(nc) nc.style.display=n?'none':'block';
+    if(cc) cc.textContent=`显示 ${n} / ${ch.cards.length} 个知识点`+(q?`（关键词「${q}」也会筛选下面的公式表、实验和对比表）`:'');});
   $$('.plate, .ctbl tbody tr').forEach(tr=>{tr.hidden=!!q && !tr.textContent.includes(q);});
   $$('.exp').forEach(x=>{x.hidden=!!q && !x.textContent.includes(q);});
 }
@@ -2000,7 +4080,7 @@ function setHS(on){showHS=on;document.body.classList.toggle('show-hs',on);$('#hs
 function init(){
   renderNav();
   $('#atlas').innerHTML=`<div class="atlas-head"><h2 id="atlasTitle">知识地图</h2><p>全书 6 个板块、22 章、各节，一张图看完。颜色分板块，圆点是考频，小圆饼是自己标的学习状态。点章、节、知识点可直接跳过去。第一次用，先点顶部的「使用指南」。</p></div><div class="mm" id="atlasMM">${mapTools(true)}<div class="mm-stage"></div><div class="vm-stage"></div></div>`;
-  $('#main').innerHTML=renderBook()+renderChapter()+renderLog();
+  $('#main').innerHTML=renderBook()+CHS().map(renderChapter).join('')+renderLog();
   initCards();
   // 知识地图：默认展开到节；窄屏默认只到章。选择会记住
   let atlasDepth=store.get('wlzs.atlasDepth',null);
@@ -2010,7 +4090,14 @@ function init(){
   depthBtns();
   $('#atlasMM .seg').addEventListener('click',e=>{const b=e.target.closest('[data-depth]');if(!b)return;
     atlasDepth=+b.dataset.depth;store.set('wlzs.atlasDepth',atlasDepth);depthBtns();atlasM.render();});
-  mountMap($('#ch17mm'),{svg:()=>buildChapterMap(window.CH17),list:()=>buildChapterList(window.CH17),fname:'第十七章导图'});
+  CHS().forEach(ch=>mountMap($('#ch'+ch.no+'mm'),{svg:()=>buildChapterMap(ch),list:()=>buildChapterList(ch),fname:`第${CN[ch.no]}章导图`}));
+  // 侧栏：只展开正在看的那一章的区块目录
+  (function(){const lis=$$('[data-nav-ch]');if(!lis.length)return;
+    const set=no=>lis.forEach(li=>li.classList.toggle('on',li.dataset.navCh===String(no)));
+    if(lis.length===1||!('IntersectionObserver' in window)){set(lis[0].dataset.navCh);return;}
+    const seen={};const io=new IntersectionObserver(es=>{es.forEach(e=>{seen[e.target.id.slice(2)]=e.isIntersecting?e.intersectionRect.height:0;});
+      let best=null,bh=0;Object.keys(seen).forEach(k=>{if(seen[k]>bh){bh=seen[k];best=k;}});if(best)set(best);},{threshold:[0,.05,.2,.5]});
+    $$('section.chapter').forEach(s=>io.observe(s));})();
   // 横版（大图）/ 竖版（手机列表）：手机默认竖版，选择会记住
   let mapView=store.get('wlzs.mapView',null);
   if(mapView!=='map'&&mapView!=='list') mapView=window.matchMedia('(max-width:760px)').matches?'list':'map';
