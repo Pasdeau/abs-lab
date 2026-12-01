@@ -54,6 +54,13 @@
         <div data-lk-lab="quad"></div>
         <div class="portal-foot"><span id="hub-quad">拖动 · 预测 · 找最值</span><span>进入 →</span></div>
       </a>
+      <a class="portal-card" href="extremum.html">
+        <div class="portal-top"><div class="portal-icon sun">📍</div><span class="badge badge-live">初中</span></div>
+        <h3>最短路径与最值</h3>
+        <p>将军饮马作对称点、垂线段最短、找出隐藏的圆：拖动动点找最小值，再看为什么在那里。</p>
+        <div data-lk-lab="extr"></div>
+        <div class="portal-foot"><span id="hub-extr">拖动 · 预测 · 找最值</span><span>进入 →</span></div>
+      </a>
       <a class="portal-card" href="demo-poe.html">
         <div class="portal-top"><div class="portal-icon coral">🎯</div><span class="badge badge-live">初中</span></div>
         <h3>示范题：动点与面积图象</h3>
@@ -92,6 +99,8 @@
         if (mp) mp.textContent = s.mpointDone ? "已完成 " + s.mpointDone + " / " + (s.mpointTotal || 3) : "拖动 · 预测 · 读图";
         var qd = document.getElementById("hub-quad");
         if (qd) qd.textContent = s.quadDone ? "已完成 " + s.quadDone + " / " + (s.quadTotal || 3) : "拖动 · 预测 · 找最值";
+        var ex = document.getElementById("hub-extr");
+        if (ex) ex.textContent = s.extrDone ? "已完成 " + s.extrDone + " / " + (s.extrTotal || 3) : "拖动 · 预测 · 找最值";
       }
       window.addEventListener("abs-auth-changed", render);
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();

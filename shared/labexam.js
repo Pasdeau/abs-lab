@@ -35,6 +35,9 @@
   var EXTRA = {
     "c-naoh-spoil": { text: "想先弄懂原理 → 反应后溶质成分 · 变质探究", href: "solute.html?task=spoil" },
     "c-neutralize": { text: "→ 中和反应实验台", href: "neutralization.html" },
+    "c-o2": { text: "→ 气体制取装置", href: "gas-lab.html?task=pick" },
+    "c-co2": { text: "→ 气体制取装置", href: "gas-lab.html?task=pick" },
+    "c-op-gas": { text: "→ 气体制取装置", href: "gas-lab.html?task=collect" },
     "p-lamp-r": { text: "→ 电学实验台", href: "circuits-lab.html" },
     "p-lamp-brightness": { text: "→ 电学实验台", href: "circuits-lab.html" },
     "p-parallel-i": { text: "→ 电学实验台", href: "circuits-lab.html" },

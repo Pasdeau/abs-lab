@@ -5,9 +5,12 @@
   "items/biology-bg.json",
   "items/chemistry-cb.json",
   "items/chemistry-cc.json",
+  "items/chemistry-cg.json",
+  "items/chemistry-cm.json",
   "items/math-demo.json",
   "items/math-m1.json",
   "items/math-m2.json",
+  "items/math-m3.json",
   "items/physics-pa.json",
   "items/physics-pe.json"
  ],
@@ -308,6 +311,20 @@
     "level": "junior"
    }
   ],
+  "chemistry:u10-k3": [
+   {
+    "id": "c-cg-tt-dry",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tr-h2",
+    "type": "transfer",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   }
+  ],
   "chemistry:u10-k6": [
    {
     "id": "c-cc-tt-phenol",
@@ -397,6 +414,258 @@
     "id": "c-cc-tr-mix",
     "type": "transfer",
     "page": "chemistry/solute.html",
+    "level": "junior"
+   }
+  ],
+  "chemistry:u2-k7": [
+   {
+    "id": "c-cg-poe",
+    "type": "predict",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tt-gen",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tt-funnel",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tt-dry",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tt-co2reuse",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tr-nh3",
+    "type": "transfer",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   }
+  ],
+  "chemistry:u3-k2": [
+   {
+    "id": "c-cm-tt-water",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tt-atoms",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tr-nh3",
+    "type": "transfer",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   }
+  ],
+  "chemistry:u4-k5": [
+   {
+    "id": "c-cg-tt-h2bottle",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tr-h2",
+    "type": "transfer",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   }
+  ],
+  "chemistry:u4-k9": [
+   {
+    "id": "c-cm-tt-mass",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tr-methanol",
+    "type": "transfer",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   }
+  ],
+  "chemistry:u5-k1": [
+   {
+    "id": "c-cm-poe",
+    "type": "predict",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tt-water",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tt-atoms",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tr-nh3",
+    "type": "transfer",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-inv",
+    "type": "inverse",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   }
+  ],
+  "chemistry:u5-k2": [
+   {
+    "id": "c-cm-poe",
+    "type": "predict",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tt-leftover",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tt-type",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tt-methtype",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tr-methanol",
+    "type": "transfer",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-inv",
+    "type": "inverse",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   }
+  ],
+  "chemistry:u5-k3": [
+   {
+    "id": "c-cm-tt-leftover",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tt-mass",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tr-methanol",
+    "type": "transfer",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   }
+  ],
+  "chemistry:u6-k5": [
+   {
+    "id": "c-cg-poe",
+    "type": "predict",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tt-gen",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tt-updown",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tt-funnel",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tt-h2bottle",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tt-co2reuse",
+    "type": "twotier",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tr-nh3",
+    "type": "transfer",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-tr-h2",
+    "type": "transfer",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cg-inv",
+    "type": "inverse",
+    "page": "chemistry/gas-lab.html",
+    "level": "junior"
+   }
+  ],
+  "chemistry:u8-k6": [
+   {
+    "id": "c-cm-tt-type",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tt-methtype",
+    "type": "twotier",
+    "page": "chemistry/reaction-micro.html",
+    "level": "junior"
+   },
+   {
+    "id": "c-cm-tr-nh3",
+    "type": "transfer",
+    "page": "chemistry/reaction-micro.html",
     "level": "junior"
    }
   ],
@@ -525,6 +794,70 @@
     "id": "c-cb-tr-evap",
     "type": "transfer",
     "page": "chemistry/solubility.html",
+    "level": "junior"
+   }
+  ],
+  "math:c15-1-2": [
+   {
+    "id": "m-m3-tt-river",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tt-square",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tt-radius",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tr-rhombus",
+    "type": "transfer",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-inv",
+    "type": "inverse",
+    "page": "math/extremum.html",
+    "level": "junior"
+   }
+  ],
+  "math:c21-3-6": [
+   {
+    "id": "m-m3-poe",
+    "type": "predict",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tt-square",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tt-rect",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tt-diameter",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tr-rhombus",
+    "type": "transfer",
+    "page": "math/extremum.html",
     "level": "junior"
    }
   ],
@@ -737,6 +1070,80 @@
     "id": "m-m2-tr-wall",
     "type": "transfer",
     "page": "math/quadratic.html",
+    "level": "junior"
+   }
+  ],
+  "math:c29-1-3": [
+   {
+    "id": "m-m3-tt-radius",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tt-diameter",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tr-linecircle",
+    "type": "transfer",
+    "page": "math/extremum.html",
+    "level": "junior"
+   }
+  ],
+  "math:c6-2-3": [
+   {
+    "id": "m-m3-tt-river",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tr-rhombus",
+    "type": "transfer",
+    "page": "math/extremum.html",
+    "level": "junior"
+   }
+  ],
+  "math:c7-1-3": [
+   {
+    "id": "m-m3-tt-perp",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tt-rect",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tr-linecircle",
+    "type": "transfer",
+    "page": "math/extremum.html",
+    "level": "junior"
+   }
+  ],
+  "math:p5-1-1": [
+   {
+    "id": "m-m3-tt-river",
+    "type": "twotier",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-tr-rhombus",
+    "type": "transfer",
+    "page": "math/extremum.html",
+    "level": "junior"
+   },
+   {
+    "id": "m-m3-inv",
+    "type": "inverse",
+    "page": "math/extremum.html",
     "level": "junior"
    }
   ],
@@ -1468,6 +1875,267 @@
    "context": "由 pH 曲线反推",
    "module": "cc"
   },
+  "c-cg-poe": {
+   "subject": "chemistry",
+   "type": "predict",
+   "kp": [
+    "chemistry:u2-k7",
+    "chemistry:u6-k5"
+   ],
+   "page": "chemistry/gas-lab.html",
+   "level": "junior",
+   "retest": false,
+   "context": "装满水的瓶子收集氧气",
+   "module": "cg"
+  },
+  "c-cg-tt-gen": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u2-k7",
+    "chemistry:u6-k5"
+   ],
+   "page": "chemistry/gas-lab.html",
+   "level": "junior",
+   "retest": true,
+   "context": "过氧化氢制氧气选装置",
+   "module": "cg"
+  },
+  "c-cg-tt-updown": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u6-k5"
+   ],
+   "page": "chemistry/gas-lab.html",
+   "level": "junior",
+   "retest": true,
+   "context": "收集二氧化碳的方法",
+   "module": "cg"
+  },
+  "c-cg-tt-funnel": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u6-k5",
+    "chemistry:u2-k7"
+   ],
+   "page": "chemistry/gas-lab.html",
+   "level": "junior",
+   "retest": true,
+   "context": "长颈漏斗换成分液漏斗",
+   "module": "cg"
+  },
+  "c-cg-tt-h2bottle": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u4-k5",
+    "chemistry:u6-k5"
+   ],
+   "page": "chemistry/gas-lab.html",
+   "level": "junior",
+   "retest": true,
+   "context": "用空瓶收集氢气",
+   "module": "cg"
+  },
+  "c-cg-tt-dry": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u10-k3",
+    "chemistry:u2-k7"
+   ],
+   "page": "chemistry/gas-lab.html",
+   "level": "junior",
+   "retest": true,
+   "context": "用浓硫酸干燥氧气",
+   "module": "cg"
+  },
+  "c-cg-tt-co2reuse": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u6-k5",
+    "chemistry:u2-k7"
+   ],
+   "page": "chemistry/gas-lab.html",
+   "level": "junior",
+   "retest": true,
+   "context": "制二氧化碳的装置能不能制氧气",
+   "module": "cg"
+  },
+  "c-cg-tr-nh3": {
+   "subject": "chemistry",
+   "type": "transfer",
+   "kp": [
+    "chemistry:u6-k5",
+    "chemistry:u2-k7"
+   ],
+   "page": "chemistry/gas-lab.html",
+   "level": "junior",
+   "retest": true,
+   "context": "加热两种固体制氨气",
+   "module": "cg"
+  },
+  "c-cg-tr-h2": {
+   "subject": "chemistry",
+   "type": "transfer",
+   "kp": [
+    "chemistry:u4-k5",
+    "chemistry:u6-k5",
+    "chemistry:u10-k3"
+   ],
+   "page": "chemistry/gas-lab.html",
+   "level": "junior",
+   "retest": true,
+   "context": "制取并收集干燥的氢气",
+   "module": "cg"
+  },
+  "c-cg-inv": {
+   "subject": "chemistry",
+   "type": "inverse",
+   "kp": [
+    "chemistry:u6-k5"
+   ],
+   "page": "chemistry/gas-lab.html",
+   "level": "junior",
+   "retest": true,
+   "context": "由收集方法反推气体的性质",
+   "module": "cg"
+  },
+  "c-cm-poe": {
+   "subject": "chemistry",
+   "type": "predict",
+   "kp": [
+    "chemistry:u5-k1",
+    "chemistry:u5-k2"
+   ],
+   "page": "chemistry/reaction-micro.html",
+   "level": "junior",
+   "retest": false,
+   "context": "尾气转化前后的分子个数",
+   "module": "cm"
+  },
+  "c-cm-tt-water": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u5-k1",
+    "chemistry:u3-k2"
+   ],
+   "page": "chemistry/reaction-micro.html",
+   "level": "junior",
+   "retest": true,
+   "context": "电解水前后的分子个数",
+   "module": "cm"
+  },
+  "c-cm-tt-leftover": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u5-k2",
+    "chemistry:u5-k3"
+   ],
+   "page": "chemistry/reaction-micro.html",
+   "level": "junior",
+   "retest": true,
+   "context": "反应后还剩氧分子",
+   "module": "cm"
+  },
+  "c-cm-tt-mass": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u5-k3",
+    "chemistry:u4-k9"
+   ],
+   "page": "chemistry/reaction-micro.html",
+   "level": "junior",
+   "retest": true,
+   "context": "尾气产物的质量比",
+   "module": "cm"
+  },
+  "c-cm-tt-type": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u8-k6",
+    "chemistry:u5-k2"
+   ],
+   "page": "chemistry/reaction-micro.html",
+   "level": "junior",
+   "retest": true,
+   "context": "尾气转化属于哪种反应",
+   "module": "cm"
+  },
+  "c-cm-tt-atoms": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u5-k1",
+    "chemistry:u3-k2"
+   ],
+   "page": "chemistry/reaction-micro.html",
+   "level": "junior",
+   "retest": true,
+   "context": "合成氨前后不变的是",
+   "module": "cm"
+  },
+  "c-cm-tt-methtype": {
+   "subject": "chemistry",
+   "type": "twotier",
+   "kp": [
+    "chemistry:u8-k6",
+    "chemistry:u5-k2"
+   ],
+   "page": "chemistry/reaction-micro.html",
+   "level": "junior",
+   "retest": true,
+   "context": "二氧化碳制甲醇的反应类型",
+   "module": "cm"
+  },
+  "c-cm-tr-methanol": {
+   "subject": "chemistry",
+   "type": "transfer",
+   "kp": [
+    "chemistry:u5-k2",
+    "chemistry:u5-k3",
+    "chemistry:u4-k9"
+   ],
+   "page": "chemistry/reaction-micro.html",
+   "level": "junior",
+   "retest": true,
+   "context": "甲醇：划掉剩余分子再算质量比",
+   "module": "cm"
+  },
+  "c-cm-tr-nh3": {
+   "subject": "chemistry",
+   "type": "transfer",
+   "kp": [
+    "chemistry:u5-k1",
+    "chemistry:u3-k2",
+    "chemistry:u8-k6"
+   ],
+   "page": "chemistry/reaction-micro.html",
+   "level": "junior",
+   "retest": true,
+   "context": "氨气在氧气中燃烧",
+   "module": "cm"
+  },
+  "c-cm-inv": {
+   "subject": "chemistry",
+   "type": "inverse",
+   "kp": [
+    "chemistry:u5-k1",
+    "chemistry:u5-k2"
+   ],
+   "page": "chemistry/reaction-micro.html",
+   "level": "junior",
+   "retest": true,
+   "context": "由反应后反推反应前",
+   "module": "cm"
+  },
   "m-dd-area-poe": {
    "subject": "math",
    "type": "predict",
@@ -1764,6 +2432,137 @@
    "retest": true,
    "context": "由图象求解析式",
    "module": "m2"
+  },
+  "m-m3-poe": {
+   "subject": "math",
+   "type": "predict",
+   "kp": [
+    "math:c21-3-6"
+   ],
+   "page": "math/extremum.html",
+   "level": "junior",
+   "retest": false,
+   "context": "正方形里交点 P 的路线",
+   "module": "m3"
+  },
+  "m-m3-tt-river": {
+   "subject": "math",
+   "type": "twotier",
+   "kp": [
+    "math:p5-1-1",
+    "math:c15-1-2",
+    "math:c6-2-3"
+   ],
+   "page": "math/extremum.html",
+   "level": "junior",
+   "retest": true,
+   "context": "河边取水点",
+   "module": "m3"
+  },
+  "m-m3-tt-square": {
+   "subject": "math",
+   "type": "twotier",
+   "kp": [
+    "math:c21-3-6",
+    "math:c15-1-2"
+   ],
+   "page": "math/extremum.html",
+   "level": "junior",
+   "retest": true,
+   "context": "正方形对角线上的点",
+   "module": "m3"
+  },
+  "m-m3-tt-perp": {
+   "subject": "math",
+   "type": "twotier",
+   "kp": [
+    "math:c7-1-3"
+   ],
+   "page": "math/extremum.html",
+   "level": "junior",
+   "retest": true,
+   "context": "斜边上的点到直角顶点",
+   "module": "m3"
+  },
+  "m-m3-tt-rect": {
+   "subject": "math",
+   "type": "twotier",
+   "kp": [
+    "math:c21-3-6",
+    "math:c7-1-3"
+   ],
+   "page": "math/extremum.html",
+   "level": "junior",
+   "retest": true,
+   "context": "矩形对角线 EF 的最小值",
+   "module": "m3"
+  },
+  "m-m3-tt-radius": {
+   "subject": "math",
+   "type": "twotier",
+   "kp": [
+    "math:c29-1-3",
+    "math:c15-1-2"
+   ],
+   "page": "math/extremum.html",
+   "level": "junior",
+   "retest": true,
+   "context": "折叠后点到顶点的最短距离",
+   "module": "m3"
+  },
+  "m-m3-tt-diameter": {
+   "subject": "math",
+   "type": "twotier",
+   "kp": [
+    "math:c21-3-6",
+    "math:c29-1-3"
+   ],
+   "page": "math/extremum.html",
+   "level": "junior",
+   "retest": true,
+   "context": "直角顶点在圆上",
+   "module": "m3"
+  },
+  "m-m3-tr-rhombus": {
+   "subject": "math",
+   "type": "transfer",
+   "kp": [
+    "math:c21-3-6",
+    "math:p5-1-1",
+    "math:c15-1-2",
+    "math:c6-2-3"
+   ],
+   "page": "math/extremum.html",
+   "level": "junior",
+   "retest": true,
+   "context": "菱形里的将军饮马",
+   "module": "m3"
+  },
+  "m-m3-tr-linecircle": {
+   "subject": "math",
+   "type": "transfer",
+   "kp": [
+    "math:c7-1-3",
+    "math:c29-1-3"
+   ],
+   "page": "math/extremum.html",
+   "level": "junior",
+   "retest": true,
+   "context": "圆上一点到直线上一点",
+   "module": "m3"
+  },
+  "m-m3-inv": {
+   "subject": "math",
+   "type": "inverse",
+   "kp": [
+    "math:p5-1-1",
+    "math:c15-1-2"
+   ],
+   "page": "math/extremum.html",
+   "level": "junior",
+   "retest": true,
+   "context": "最短时 P 处的角",
+   "module": "m3"
   },
   "p-pa-poe": {
    "subject": "physics",
