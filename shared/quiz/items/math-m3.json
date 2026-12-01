@@ -1,0 +1,1471 @@
+{
+  "v": 1,
+  "items": [
+    {
+      "id": "m-m3-poe",
+      "subject": "math",
+      "module": "m3",
+      "kp": [
+        "math:c21-3-6"
+      ],
+      "type": "predict",
+      "level": "junior",
+      "context": "正方形里交点 P 的路线",
+      "retest": false,
+      "page": "math/extremum.html",
+      "widget": "m3-circle",
+      "stem": "正方形 ABCD 的边长为 4。点 E 从 D 出发沿 DC 向 C 运动，点 F 同时从 C 出发沿 CB 向 B 运动，速度相同（始终 DE = CF）。AE 与 DF 交于点 P。先预测：E 从 D 运动到 C 的过程中，点 P 走过的路线是？",
+      "ask": "选出你的预测",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "一条线段"
+          },
+          {
+            "id": "b",
+            "text": "一段圆弧"
+          },
+          {
+            "id": "c",
+            "text": "一条折线"
+          },
+          {
+            "id": "d",
+            "text": "没有规律"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": null,
+      "confidence": true,
+      "explain": {
+        "prompt": "用一句话说一说：P 的路线为什么是圆弧？圆心在哪里？",
+        "min": 6
+      },
+      "feedback": {
+        "ref": "△ADE ≌ △DCF（SAS），可以推出 ∠APD = 90°。90° 的圆周角所对的弦是直径，所以 P 在以 AD 为直径的圆上，圆心是 AD 的中点。"
+      }
+    },
+    {
+      "id": "m-m3-tt-river",
+      "subject": "math",
+      "module": "m3",
+      "kp": [
+        "math:p5-1-1",
+        "math:c15-1-2",
+        "math:c6-2-3"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "河边取水点",
+      "retest": true,
+      "page": "math/extremum.html",
+      "widget": null,
+      "stem": "村庄 A、B 在河岸 l 的同侧。要在 l 上修一个取水点 P，使 PA + PB 最小。P 应取在？",
+      "figures": [
+        {
+          "view": [
+            -1.5,
+            9.5,
+            -0.9,
+            3.8
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "maxHeight": 170,
+          "alt": "河岸 l 和同侧的村庄 A、B",
+          "items": [
+            {
+              "t": "segment",
+              "a": [
+                -1,
+                0
+              ],
+              "b": [
+                9,
+                0
+              ]
+            },
+            {
+              "t": "text",
+              "at": [
+                9,
+                0
+              ],
+              "s": "l",
+              "pos": "ne"
+            },
+            {
+              "t": "point",
+              "at": [
+                1,
+                3
+              ],
+              "label": "A",
+              "pos": "n"
+            },
+            {
+              "t": "point",
+              "at": [
+                6,
+                1
+              ],
+              "label": "B",
+              "pos": "n"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A 到 l 的垂足",
+            "mc": "footalways"
+          },
+          {
+            "id": "b",
+            "text": "A、B 到 l 的两个垂足连线的中点",
+            "mc": "middleguess"
+          },
+          {
+            "id": "c",
+            "text": "作 A 关于 l 的对称点 A′，A′B 与 l 的交点"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "PA = PA′，把 PA + PB 变成 A′ 到 B 的折线，两点之间线段最短"
+          },
+          {
+            "id": "r2",
+            "text": "求最短就作垂线，垂线段最短",
+            "mc": "footalways"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "l 是 AA′ 的垂直平分线，所以 PA = PA′。PA + PB = PA′ + PB ≥ A′B，P 在 A′B 上时取等号。"
+      }
+    },
+    {
+      "id": "m-m3-tt-square",
+      "subject": "math",
+      "module": "m3",
+      "kp": [
+        "math:c21-3-6",
+        "math:c15-1-2"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "正方形对角线上的点",
+      "retest": true,
+      "page": "math/extremum.html",
+      "widget": null,
+      "stem": "正方形 ABCD 的边长为 4，E 是 AB 的中点，P 是对角线 AC 上的动点。PE + PB 的最小值是？",
+      "figures": [
+        {
+          "view": [
+            -0.7,
+            4.7,
+            -0.7,
+            4.7
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "maxHeight": 180,
+          "alt": "正方形 ABCD，E 是 AB 的中点，P 在对角线 AC 上",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  0,
+                  4
+                ]
+              ],
+              "fill": false
+            },
+            {
+              "t": "segment",
+              "a": [
+                0,
+                0
+              ],
+              "b": [
+                4,
+                4
+              ],
+              "dash": true
+            },
+            {
+              "t": "segment",
+              "a": [
+                2.5,
+                2.5
+              ],
+              "b": [
+                2,
+                0
+              ],
+              "accent": true
+            },
+            {
+              "t": "segment",
+              "a": [
+                2.5,
+                2.5
+              ],
+              "b": [
+                4,
+                0
+              ],
+              "accent": true
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                0
+              ],
+              "s": "A",
+              "pos": "sw"
+            },
+            {
+              "t": "text",
+              "at": [
+                4,
+                0
+              ],
+              "s": "B",
+              "pos": "se"
+            },
+            {
+              "t": "text",
+              "at": [
+                4,
+                4
+              ],
+              "s": "C",
+              "pos": "ne"
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                4
+              ],
+              "s": "D",
+              "pos": "nw"
+            },
+            {
+              "t": "point",
+              "at": [
+                2,
+                0
+              ],
+              "label": "E",
+              "pos": "s"
+            },
+            {
+              "t": "point",
+              "at": [
+                2.5,
+                2.5
+              ],
+              "label": "P",
+              "pos": "nw"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "2√5"
+          },
+          {
+            "id": "b",
+            "text": "2 + 2√2（P 在正方形中心时）",
+            "mc": "middleguess"
+          },
+          {
+            "id": "c",
+            "text": "6（P 与 A 重合时）"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "P 在对角线中点时最对称，和最小",
+            "mc": "middleguess"
+          },
+          {
+            "id": "r2",
+            "text": "正方形关于 AC 对称，PB = PD，把 PE + PB 变成 PE + PD"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "PE + PB = PE + PD ≥ DE = √(4² + 2²) = 2√5，P 在 DE 与 AC 的交点时取到。2√5 ≈ 4.47，比 P 在中心时的 2 + 2√2 ≈ 4.83 小。"
+      }
+    },
+    {
+      "id": "m-m3-tt-perp",
+      "subject": "math",
+      "module": "m3",
+      "kp": [
+        "math:c7-1-3"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "斜边上的点到直角顶点",
+      "retest": true,
+      "page": "math/extremum.html",
+      "widget": null,
+      "stem": "Rt△ABC 中，∠C = 90°，AC = 3，BC = 4，P 是斜边 AB 上的动点。CP 的最小值是？",
+      "figures": [
+        {
+          "view": [
+            -0.8,
+            4.8,
+            -0.7,
+            3.7
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "maxHeight": 170,
+          "alt": "直角三角形 ABC，P 在斜边 AB 上",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "fill": false
+            },
+            {
+              "t": "segment",
+              "a": [
+                0,
+                0
+              ],
+              "b": [
+                2,
+                1.5
+              ],
+              "accent": true
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                0
+              ],
+              "s": "C",
+              "pos": "sw"
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                3
+              ],
+              "s": "A",
+              "pos": "nw"
+            },
+            {
+              "t": "text",
+              "at": [
+                4,
+                0
+              ],
+              "s": "B",
+              "pos": "se"
+            },
+            {
+              "t": "point",
+              "at": [
+                2,
+                1.5
+              ],
+              "label": "P",
+              "pos": "ne"
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                1.5
+              ],
+              "s": "3",
+              "pos": "w"
+            },
+            {
+              "t": "text",
+              "at": [
+                2,
+                0
+              ],
+              "s": "4",
+              "pos": "s"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "5/2（P 是 AB 中点时）",
+            "mc": "middleguess"
+          },
+          {
+            "id": "b",
+            "text": "3（P 与 A 重合时）"
+          },
+          {
+            "id": "c",
+            "text": "12/5"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "斜边上的中线最特殊，所以最短",
+            "mc": "middleguess"
+          },
+          {
+            "id": "r2",
+            "text": "连接直线外一点与直线上各点的所有线段中，垂线段最短"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "CP ⊥ AB 时最短，就是斜边上的高：CP = AC · BC ÷ AB = 3 × 4 ÷ 5 = 12/5。"
+      }
+    },
+    {
+      "id": "m-m3-tt-rect",
+      "subject": "math",
+      "module": "m3",
+      "kp": [
+        "math:c21-3-6",
+        "math:c7-1-3"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "矩形对角线 EF 的最小值",
+      "retest": true,
+      "page": "math/extremum.html",
+      "widget": null,
+      "stem": "Rt△ABC 中，∠C = 90°，AC = 6，BC = 8，P 是斜边 AB 上的动点，PE ⊥ AC 于点 E，PF ⊥ BC 于点 F。EF 的最小值是？",
+      "figures": [
+        {
+          "view": [
+            -1,
+            9,
+            -0.9,
+            6.8
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "maxHeight": 180,
+          "alt": "直角三角形 ABC，P 在斜边 AB 上，PE ⊥ AC，PF ⊥ BC",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6
+                ],
+                [
+                  8,
+                  0
+                ]
+              ],
+              "fill": false
+            },
+            {
+              "t": "segment",
+              "a": [
+                4,
+                3
+              ],
+              "b": [
+                0,
+                3
+              ]
+            },
+            {
+              "t": "segment",
+              "a": [
+                4,
+                3
+              ],
+              "b": [
+                4,
+                0
+              ]
+            },
+            {
+              "t": "segment",
+              "a": [
+                0,
+                3
+              ],
+              "b": [
+                4,
+                0
+              ],
+              "accent": true
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                0
+              ],
+              "s": "C",
+              "pos": "sw"
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                6
+              ],
+              "s": "A",
+              "pos": "nw"
+            },
+            {
+              "t": "text",
+              "at": [
+                8,
+                0
+              ],
+              "s": "B",
+              "pos": "se"
+            },
+            {
+              "t": "point",
+              "at": [
+                4,
+                3
+              ],
+              "label": "P",
+              "pos": "ne"
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                3
+              ],
+              "s": "E",
+              "pos": "w"
+            },
+            {
+              "t": "text",
+              "at": [
+                4,
+                0
+              ],
+              "s": "F",
+              "pos": "s"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "4.8"
+          },
+          {
+            "id": "b",
+            "text": "5（P 是 AB 中点时）",
+            "mc": "middleguess"
+          },
+          {
+            "id": "c",
+            "text": "6（P 与 A 重合时）"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "PECF 是矩形，EF = CP，转化成求 CP 的最小值"
+          },
+          {
+            "id": "r2",
+            "text": "P 在 AB 中点时最对称，EF 最小",
+            "mc": "middleguess"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "三个角是直角，PECF 是矩形，对角线 EF = CP。CP ⊥ AB 时最短：6 × 8 ÷ 10 = 4.8。"
+      }
+    },
+    {
+      "id": "m-m3-tt-radius",
+      "subject": "math",
+      "module": "m3",
+      "kp": [
+        "math:c29-1-3",
+        "math:c15-1-2"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "折叠后点到顶点的最短距离",
+      "retest": true,
+      "page": "math/extremum.html",
+      "widget": null,
+      "stem": "矩形 ABCD 中，AB = 10，AD = 12，E 是 AB 的中点，F 是 AD 上的动点。把 △AEF 沿 EF 折叠，点 A 落在点 A′ 处。A′C 的最小值是？",
+      "figures": [
+        {
+          "view": [
+            -1,
+            13,
+            -1,
+            11
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "maxHeight": 200,
+          "alt": "矩形 ABCD，E 是 AB 的中点，沿 EF 折叠，A 落在 A′",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  10
+                ],
+                [
+                  12,
+                  10
+                ],
+                [
+                  12,
+                  0
+                ]
+              ],
+              "fill": false
+            },
+            {
+              "t": "segment",
+              "a": [
+                0,
+                5
+              ],
+              "b": [
+                6,
+                0
+              ],
+              "dash": true
+            },
+            {
+              "t": "segment",
+              "a": [
+                0,
+                5
+              ],
+              "b": [
+                4.918,
+                5.9016
+              ],
+              "accent": true
+            },
+            {
+              "t": "segment",
+              "a": [
+                6,
+                0
+              ],
+              "b": [
+                4.918,
+                5.9016
+              ],
+              "accent": true
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                0
+              ],
+              "s": "A",
+              "pos": "sw"
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                10
+              ],
+              "s": "B",
+              "pos": "nw"
+            },
+            {
+              "t": "text",
+              "at": [
+                12,
+                10
+              ],
+              "s": "C",
+              "pos": "ne"
+            },
+            {
+              "t": "text",
+              "at": [
+                12,
+                0
+              ],
+              "s": "D",
+              "pos": "se"
+            },
+            {
+              "t": "point",
+              "at": [
+                0,
+                5
+              ],
+              "label": "E",
+              "pos": "w"
+            },
+            {
+              "t": "point",
+              "at": [
+                6,
+                0
+              ],
+              "label": "F",
+              "pos": "s"
+            },
+            {
+              "t": "point",
+              "at": [
+                4.918,
+                5.9016
+              ],
+              "label": "A′",
+              "pos": "ne"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "13",
+            "mc": "forgetradius"
+          },
+          {
+            "id": "b",
+            "text": "8"
+          },
+          {
+            "id": "c",
+            "text": "18"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "A′C 最短时就是 C 到 E 的距离",
+            "mc": "forgetradius"
+          },
+          {
+            "id": "r2",
+            "text": "EA′ = EA 不变，A′ 在以 E 为圆心的圆上；C 到这个圆的最短距离是 EC 减去半径"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "折叠前后 EA′ = EA = 5，A′ 在以 E 为圆心、5 为半径的圆上。EC = √(12² + 5²) = 13，A′C ≥ EC − EA′ = 8，A′ 落在线段 EC 上时取到（此时 F 在 AD 上，能取到）。"
+      }
+    },
+    {
+      "id": "m-m3-tt-diameter",
+      "subject": "math",
+      "module": "m3",
+      "kp": [
+        "math:c21-3-6",
+        "math:c29-1-3"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "直角顶点在圆上",
+      "retest": true,
+      "page": "math/extremum.html",
+      "widget": null,
+      "stem": "线段 AB = 4，点 P 在 AB 上方运动，始终满足 ∠APB = 90°。点 C 在 AB 的垂直平分线上，在 AB 上方，到 AB 的距离为 5。CP 的最小值是？",
+      "figures": [
+        {
+          "view": [
+            -3,
+            3,
+            -0.8,
+            5.8
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "maxHeight": 190,
+          "alt": "线段 AB，∠APB = 90°，C 在 AB 的垂直平分线上",
+          "items": [
+            {
+              "t": "segment",
+              "a": [
+                -2,
+                0
+              ],
+              "b": [
+                2,
+                0
+              ]
+            },
+            {
+              "t": "segment",
+              "a": [
+                -2,
+                0
+              ],
+              "b": [
+                -1,
+                1.7321
+              ]
+            },
+            {
+              "t": "segment",
+              "a": [
+                -1,
+                1.7321
+              ],
+              "b": [
+                2,
+                0
+              ]
+            },
+            {
+              "t": "segment",
+              "a": [
+                -1,
+                1.7321
+              ],
+              "b": [
+                0,
+                5
+              ],
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                -2,
+                0
+              ],
+              "s": "A",
+              "pos": "sw"
+            },
+            {
+              "t": "text",
+              "at": [
+                2,
+                0
+              ],
+              "s": "B",
+              "pos": "se"
+            },
+            {
+              "t": "point",
+              "at": [
+                -1,
+                1.7321
+              ],
+              "label": "P",
+              "pos": "nw"
+            },
+            {
+              "t": "point",
+              "at": [
+                0,
+                5
+              ],
+              "label": "C",
+              "pos": "n"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "5",
+            "mc": "forgetradius"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "√29 − 2"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "先找 P 的路线：∠APB = 90°，P 在以 AB 为直径的圆上"
+          },
+          {
+            "id": "r2",
+            "text": "P 离 C 最近时，就是 C 到圆心的距离",
+            "mc": "forgetradius"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "P 在以 AB 中点 O 为圆心、2 为半径的圆上（AB 上方的半圆）。CO = 5，CP ≥ CO − 2 = 3。√29 − 2 是错把 A 当成了圆心。"
+      }
+    },
+    {
+      "id": "m-m3-tr-rhombus",
+      "subject": "math",
+      "module": "m3",
+      "kp": [
+        "math:c21-3-6",
+        "math:p5-1-1",
+        "math:c15-1-2",
+        "math:c6-2-3"
+      ],
+      "type": "transfer",
+      "level": "junior",
+      "context": "菱形里的将军饮马",
+      "retest": true,
+      "page": "math/extremum.html",
+      "widget": null,
+      "stem": "菱形 ABCD 中，∠ABC = 60°，AB = 4，E 是 BC 的中点，P 是对角线 BD 上的动点。PE + PC 的最小值是？",
+      "figures": [
+        {
+          "view": [
+            -0.8,
+            6.8,
+            -0.8,
+            4.2
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "maxHeight": 170,
+          "alt": "菱形 ABCD，E 是 BC 的中点，P 在对角线 BD 上",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  2,
+                  3.4641
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  6,
+                  3.4641
+                ]
+              ],
+              "fill": false
+            },
+            {
+              "t": "segment",
+              "a": [
+                0,
+                0
+              ],
+              "b": [
+                6,
+                3.4641
+              ],
+              "dash": true
+            },
+            {
+              "t": "segment",
+              "a": [
+                4.5,
+                2.5981
+              ],
+              "b": [
+                2,
+                0
+              ],
+              "accent": true
+            },
+            {
+              "t": "segment",
+              "a": [
+                4.5,
+                2.5981
+              ],
+              "b": [
+                4,
+                0
+              ],
+              "accent": true
+            },
+            {
+              "t": "text",
+              "at": [
+                2,
+                3.4641
+              ],
+              "s": "A",
+              "pos": "nw"
+            },
+            {
+              "t": "text",
+              "at": [
+                0,
+                0
+              ],
+              "s": "B",
+              "pos": "sw"
+            },
+            {
+              "t": "text",
+              "at": [
+                4,
+                0
+              ],
+              "s": "C",
+              "pos": "se"
+            },
+            {
+              "t": "text",
+              "at": [
+                6,
+                3.4641
+              ],
+              "s": "D",
+              "pos": "ne"
+            },
+            {
+              "t": "point",
+              "at": [
+                2,
+                0
+              ],
+              "label": "E",
+              "pos": "s"
+            },
+            {
+              "t": "point",
+              "at": [
+                4.5,
+                2.5981
+              ],
+              "label": "P",
+              "pos": "nw"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "4（P 在菱形中心时）",
+            "mc": "middleguess"
+          },
+          {
+            "id": "b",
+            "text": "1 + √7（P 在 E 到 BD 的垂足处时）",
+            "mc": "footalways"
+          },
+          {
+            "id": "c",
+            "text": "2√3"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "菱形关于 BD 对称，PC = PA，把 PE + PC 变成 PE + PA"
+          },
+          {
+            "id": "r2",
+            "text": "过 E 作 BD 的垂线，垂线段最短",
+            "mc": "footalways"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "PE + PC = PE + PA ≥ AE。△ABC 是等边三角形（AB = BC，∠B = 60°），AE 是 BC 边上的中线，也是高，AE = 2√3 ≈ 3.46，比 4 和 1 + √7 ≈ 3.65 都小。"
+      }
+    },
+    {
+      "id": "m-m3-tr-linecircle",
+      "subject": "math",
+      "module": "m3",
+      "kp": [
+        "math:c7-1-3",
+        "math:c29-1-3"
+      ],
+      "type": "transfer",
+      "level": "junior",
+      "context": "圆上一点到直线上一点",
+      "retest": true,
+      "page": "math/extremum.html",
+      "widget": null,
+      "stem": "⊙O 的半径为 2，圆心 O 到直线 l 的距离为 5。P 是 ⊙O 上的动点，Q 是直线 l 上的动点。PQ 的最小值是？",
+      "figures": [
+        {
+          "view": [
+            -4.5,
+            4.5,
+            -0.8,
+            7.5
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "maxHeight": 190,
+          "alt": "⊙O 和直线 l，P 在圆上，Q 在 l 上",
+          "items": [
+            {
+              "t": "circle",
+              "c": [
+                0,
+                5
+              ],
+              "r": 2,
+              "fill": false
+            },
+            {
+              "t": "segment",
+              "a": [
+                -4,
+                0
+              ],
+              "b": [
+                4,
+                0
+              ]
+            },
+            {
+              "t": "text",
+              "at": [
+                4,
+                0
+              ],
+              "s": "l",
+              "pos": "ne"
+            },
+            {
+              "t": "segment",
+              "a": [
+                -1.2,
+                3.4
+              ],
+              "b": [
+                2,
+                0
+              ],
+              "accent": true
+            },
+            {
+              "t": "point",
+              "at": [
+                0,
+                5
+              ],
+              "label": "O",
+              "pos": "e"
+            },
+            {
+              "t": "point",
+              "at": [
+                -1.2,
+                3.4
+              ],
+              "label": "P",
+              "pos": "w"
+            },
+            {
+              "t": "point",
+              "at": [
+                2,
+                0
+              ],
+              "label": "Q",
+              "pos": "s"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "5",
+            "mc": "forgetradius"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "P、Q 最近时，就是圆心到直线的距离",
+            "mc": "forgetradius"
+          },
+          {
+            "id": "r2",
+            "text": "先固定 Q，P 取在 OQ 与圆的交点；再让 OQ 最短：OQ ⊥ l"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "PQ ≥ OQ − OP = OQ − 2，OQ ≥ 5（垂线段最短），所以 PQ ≥ 3，P 在 O 到 l 的垂线段上时取到。7 是最远时 OQ 取 5 再加半径的错误组合。"
+      }
+    },
+    {
+      "id": "m-m3-inv",
+      "subject": "math",
+      "module": "m3",
+      "kp": [
+        "math:p5-1-1",
+        "math:c15-1-2"
+      ],
+      "type": "inverse",
+      "level": "junior",
+      "context": "最短时 P 处的角",
+      "retest": true,
+      "page": "math/extremum.html",
+      "widget": null,
+      "stem": "村庄 A、B 在河岸 l 的同侧，P 是 l 上使 PA + PB 最小的点。在 P 处，下面哪个结论一定成立？",
+      "figures": [
+        {
+          "view": [
+            -1.5,
+            9.5,
+            -0.9,
+            3.8
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "maxHeight": 170,
+          "alt": "河岸 l 和村庄 A、B，P 是使 PA + PB 最小的点",
+          "items": [
+            {
+              "t": "segment",
+              "a": [
+                -1,
+                0
+              ],
+              "b": [
+                9,
+                0
+              ]
+            },
+            {
+              "t": "text",
+              "at": [
+                9,
+                0
+              ],
+              "s": "l",
+              "pos": "ne"
+            },
+            {
+              "t": "point",
+              "at": [
+                1,
+                3
+              ],
+              "label": "A",
+              "pos": "n"
+            },
+            {
+              "t": "point",
+              "at": [
+                6,
+                1
+              ],
+              "label": "B",
+              "pos": "n"
+            },
+            {
+              "t": "segment",
+              "a": [
+                1,
+                3
+              ],
+              "b": [
+                4.75,
+                0
+              ],
+              "accent": true
+            },
+            {
+              "t": "segment",
+              "a": [
+                4.75,
+                0
+              ],
+              "b": [
+                6,
+                1
+              ],
+              "accent": true
+            },
+            {
+              "t": "point",
+              "at": [
+                4.75,
+                0
+              ],
+              "label": "P",
+              "pos": "s"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "PA = PB",
+            "mc": "middleguess"
+          },
+          {
+            "id": "b",
+            "text": "PA ⊥ l",
+            "mc": "footalways"
+          },
+          {
+            "id": "c",
+            "text": "PA、PB 与 l 所成的锐角相等"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "最短时 P 在 A、B 的正中间",
+            "mc": "middleguess"
+          },
+          {
+            "id": "r2",
+            "text": "P 在 A′B 上：用轴对称得到一对相等的角，再用对顶角相等"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "A′ 是 A 关于 l 的对称点，PA 与 l 的夹角等于 PA′ 与 l 的夹角；P 在线段 A′B 上，PA′ 与 l 的夹角又等于 PB 与 l 的夹角（对顶角）。所以两条线和 l 所成的锐角相等，像光的反射。"
+      }
+    }
+  ]
+}

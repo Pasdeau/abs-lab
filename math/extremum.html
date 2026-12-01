@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>最短路径与最值 · ABS-LAB</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="../shared/quiz/quiz.css" />
+  <script src="../shared/auth.js"></script>
+  <style>
+    /* 只管页面排版；画板的样子由 svgkit 负责，题目卡片的样子由 quiz.css 负责。类名一律 ex- 开头。
+       间距：flex 容器不用 gap（iOS 14.5、Chrome 84 以前不支持），改用子项外边距 + 容器负外边距；grid 的 gap 照用 */
+    .ex-page { max-width: 980px; }
+    .ex-hero .hero-pill-btn { min-height: 44px; }
+
+    /* ---------- 标签页：三个情境，一次只显示一个 ---------- */
+    .ex-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+    .ex-tab {
+      position: relative; min-width: 0; min-height: 52px; margin: 0; padding: 6px 6px 7px;
+      border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink);
+      font: inherit; line-height: 1.3; text-align: center; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ex-tab b { display: block; font-size: 0.94rem; }
+    .ex-tab small { display: block; margin-top: 1px; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+    .ex-tab[aria-selected="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue); }
+    .ex-tab[aria-selected="true"] small { color: var(--blue); }
+    .ex-tab:hover { border-color: var(--blue); }
+    .ex-ok {
+      display: none; position: absolute; top: -7px; right: -4px; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--green); color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 20px; text-align: center;
+    }
+    .ex-tab.is-done .ex-ok { display: block; }
+    .ex-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .ex-tab:not(.is-done) .ex-sr { display: none; }
+
+    /* ---------- 面板、小场景切换 ---------- */
+    .ex-panel[hidden], .ex-scene[hidden] { display: none !important; }
+    .ex-lead { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+    .ex-lead b { color: var(--ink); }
+    /* 两个小场景：两个按钮并排，aria-pressed 表示当前这一个；找到最小值以后按钮上带一个小 ✓ */
+    .ex-scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+    .ex-scenes button {
+      position: relative; min-width: 0; min-height: 44px; margin: 0; padding: 4px 8px; border: 1.5px solid var(--line); border-radius: 10px;
+      background: var(--surface); color: var(--ink); font: inherit; font-size: 0.9rem; font-weight: 700; line-height: 1.3; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ex-scenes button[aria-pressed="true"] { border-color: var(--purple); background: var(--surface-soft); color: var(--purple); box-shadow: inset 0 -3px 0 var(--purple); }
+    .ex-scenes button .ex-mark { display: none; margin-left: 4px; color: var(--green); }
+    .ex-scenes button.is-found .ex-mark { display: inline; }
+    .ex-boards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; }
+    @media (min-width: 820px) {
+      .ex-boards.ex-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    }
+    .ex-pane { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 6px 8px; }
+    .ex-cap { margin: 0 4px 2px; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+    .ex-board { width: 100%; min-width: 0; }
+    /* 读数：等宽数字，拖动时宽度不跳；文字只改文字节点（见 js/extremum.js 开头） */
+    .ex-read { margin: 4px 4px 0; text-align: center; font-weight: 700; font-size: 1.06rem; line-height: 1.5; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ex-read .ex-ef { color: var(--coral); }
+    .ex-read .ex-cp { color: var(--blue); }
+    .ex-acts { display: flex; flex-wrap: wrap; justify-content: center; margin: 2px 0 0 -8px; }
+    .ex-acts > button { margin: 8px 0 0 8px; }
+    .ex-btn {
+      min-height: 44px; min-width: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 10px;
+      background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ex-btn.ex-main { border-color: var(--green); background: var(--green-soft, #e7f6ee); color: var(--green); }
+    .ex-btn[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+    .ex-btn:disabled { cursor: not-allowed; opacity: 0.5; }
+    /* 「就是这里」的结果、作图后的说明：一行（或两行）文字 */
+    .ex-msg { margin: 8px 4px 0; padding: 6px 10px; border-radius: 10px; font-size: 0.9rem; line-height: 1.55; text-align: center; }
+    .ex-msg:empty { display: none; }
+    .ex-msg[data-state="found"] { background: var(--green-soft, #e7f6ee); color: var(--ink); }
+    .ex-msg[data-state="found"] b { color: var(--green); }
+    .ex-msg[data-state="more"] { background: var(--coral-soft); color: var(--coral); font-weight: 700; }
+    .ex-note { margin: 6px 4px 0; padding: 4px 10px; border-left: 3px solid var(--purple); color: var(--ink); font-size: 0.9rem; line-height: 1.55; }
+    .ex-note[hidden] { display: none; }
+    .ex-hint {
+      margin: 2px 2px 4px; padding: 3px 8px; border-radius: 8px; background: var(--blue-soft); color: var(--blue);
+      text-align: center; font-size: 0.82rem; font-weight: 700; line-height: 1.5;
+    }
+    .ex-hint[hidden] { display: none; }
+    .ex-noptr { pointer-events: none; }
+    /* 矩形 PECF：浅色填充、不描边 */
+    .sk-board .ex-fillonly .sk-stroke { stroke: none; fill-opacity: 0.14; }
+    .sk-board .ex-tri .sk-stroke { fill-opacity: 0.12; }
+    /* 锁定（预测之前）：读数、按钮先不显示，预测选项紧跟在画板下面 */
+    .ex-stage.ex-locked .ex-read, .ex-stage.ex-locked .ex-acts, .ex-stage.ex-locked .ex-msg { visibility: hidden; }
+
+    /* ---------- 题干、作答区（预测关卡） ---------- */
+    .ex-qprompt:empty, .ex-qans:empty { display: none; }
+    .ex-qans { margin-top: 12px; }
+    .ex-load { margin: 0; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: 0.9rem; }
+
+    /* ---------- 进阶 ---------- */
+    .ex-adv { margin-top: 10px; }
+    .ex-adv > summary { min-height: 44px; }
+    .ex-adv-body { padding: 0 6px 8px; font-size: 0.9rem; line-height: 1.65; color: var(--ink); }
+    .ex-adv-body p { margin: 6px 0 0; }
+
+    /* ---------- 练一练 ---------- */
+    .ex-sec { margin-top: 28px; }
+    .ex-sec .section-head h2 { font-size: 1.12rem; }
+    .ex-practice { border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .ex-practice > summary {
+      display: flex; align-items: center; min-height: 48px; padding: 0 16px; cursor: pointer; list-style: none;
+      font-weight: 700; color: var(--blue);
+    }
+    .ex-practice > summary::-webkit-details-marker { display: none; }
+    .ex-practice > summary::before { content: "▸"; margin-right: 8px; }
+    .ex-practice[open] > summary::before { content: "▾"; }
+    .ex-more { padding: 4px 12px 12px; min-width: 0; }
+    .ex-check-row { margin: 12px 0 0; }
+    .ex-check {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
+      border-radius: 10px; border: 1.5px solid var(--blue); background: var(--blue-soft); color: var(--blue);
+      font-weight: 700; text-decoration: none;
+    }
+    .ex-check:hover { background: var(--surface); }
+    @media (max-width: 600px) {
+      .ex-more { padding: 4px 6px 10px; }
+      .ex-hero { padding-top: 8px; padding-bottom: 8px; }
+      .ex-hero p { display: none; }
+      .ex-hero h1 { font-size: 1.15rem; }
+      .ex-page { padding-top: 8px; }
+      .ex-tabs { margin-bottom: 10px; }
+      .ex-lead { margin-bottom: 8px; }
+      .ex-boards { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <script src="../shared/topbar.js" data-root=".." data-page="math"></script>
+
+  <header class="hero-banner ex-hero">
+    <div class="hero-inner">
+      <div>
+        <h1>最短路径与最值</h1>
+        <p>拖动动点，先找到最小值在哪里，再看为什么：作对称点、垂线段最短、找出隐藏的圆。</p>
+      </div>
+      <a class="hero-pill-btn" href="index.html">← 返回数学</a>
+    </div>
+  </header>
+
+  <main class="container ex-page">
+    <div class="ex-tabs" role="tablist" aria-label="三个情境">
+      <button type="button" class="ex-tab" role="tab" id="ex-tab-mirror" data-tab="mirror" aria-controls="ex-mirror" aria-selected="true">
+        <b>将军饮马</b><small>作对称点</small><span class="ex-ok" aria-hidden="true">✓</span><span class="ex-sr">（已完成）</span>
+      </button>
+      <button type="button" class="ex-tab" role="tab" id="ex-tab-perp" data-tab="perp" aria-controls="ex-perp" aria-selected="false" tabindex="-1">
+        <b>垂线段最短</b><small>点到直线</small><span class="ex-ok" aria-hidden="true">✓</span><span class="ex-sr">（已完成）</span>
+      </button>
+      <button type="button" class="ex-tab" role="tab" id="ex-tab-circle" data-tab="circle" aria-controls="ex-circle" aria-selected="false" tabindex="-1">
+        <b>隐藏的圆</b><small>动点在圆上</small><span class="ex-ok" aria-hidden="true">✓</span><span class="ex-sr">（已完成）</span>
+      </button>
+    </div>
+
+    <!-- 情境 mirror：将军饮马（河边取水、正方形里的对称）。data-task 写在源码里：build-index 和 linker.js 都按它找任务 -->
+    <section class="ex-panel" id="ex-mirror" data-task="mirror" role="tabpanel" aria-labelledby="ex-tab-mirror">
+      <div class="ex-scenes" role="group" aria-label="两个小场景">
+        <button type="button" data-scene="river" aria-pressed="true">河边取水<span class="ex-mark" aria-hidden="true">✓</span></button>
+        <button type="button" data-scene="square" aria-pressed="false">正方形里的对称<span class="ex-mark" aria-hidden="true">✓</span></button>
+      </div>
+      <div class="ex-scene" data-scene-box="river">
+        <p class="ex-lead">在河岸 <b>l</b> 上拖动取水点 <b>P</b>：PA + PB 什么时候最小？</p>
+        <div class="ex-boards ex-two">
+          <div class="ex-pane ex-stage">
+            <div class="ex-board" id="ex-river-board"></div>
+            <p class="ex-read" id="ex-river-read">PA + PB ≈ 0.00</p>
+            <div class="ex-acts">
+              <button type="button" class="ex-btn ex-main" data-ex-here="river">就是这里</button>
+              <button type="button" class="ex-btn" data-ex-mirror="river" aria-pressed="false">作对称点</button>
+            </div>
+            <p class="ex-msg" id="ex-river-msg" aria-live="polite"></p>
+            <p class="ex-note" id="ex-river-note" hidden>PA = PA′，所以 PA + PB = A′P + PB</p>
+          </div>
+          <div class="ex-pane">
+            <p class="ex-cap">横轴是 P 的位置 x，纵轴是 PA + PB</p>
+            <div class="ex-board" id="ex-river-fn"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ex-scene" data-scene-box="square" hidden>
+        <p class="ex-lead">正方形 ABCD 边长 4，E 是 AB 的中点。沿对角线 <b>AC</b> 拖动 <b>P</b>：PE + PB 什么时候最小？</p>
+        <div class="ex-boards">
+          <div class="ex-pane ex-stage">
+            <div class="ex-board" id="ex-square-board"></div>
+            <p class="ex-read" id="ex-square-read">PE + PB ≈ 0.00</p>
+            <div class="ex-acts">
+              <button type="button" class="ex-btn ex-main" data-ex-here="square">就是这里</button>
+              <button type="button" class="ex-btn" data-ex-mirror="square" aria-pressed="false">作对称点</button>
+            </div>
+            <p class="ex-msg" id="ex-square-msg" aria-live="polite"></p>
+            <p class="ex-note" id="ex-square-note" hidden>正方形关于 AC 对称，PB = PD</p>
+          </div>
+        </div>
+      </div>
+      <details class="sk-adv ex-adv">
+        <summary>进阶</summary>
+        <div class="ex-adv-body">
+          <p>为什么折线变成线段就最短：A′ 和 A 关于 l 对称，l 上任意一点 P 都有 PA = PA′。PA + PB = PA′ + PB，这是从 A′ 到 B 的一条折线；A′、P、B 在一条直线上时，折线变成线段 A′B，两点之间，线段最短。</p>
+          <p>正方形里也一样：B 关于 AC 的对称点是 D，PE + PB = PE + PD ≥ DE。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 情境 perp：垂线段最短（点到直线、矩形的对角线） -->
+    <section class="ex-panel" id="ex-perp" data-task="perp" role="tabpanel" aria-labelledby="ex-tab-perp" hidden>
+      <div class="ex-scenes" role="group" aria-label="两个小场景">
+        <button type="button" data-scene="point" aria-pressed="true">点到直线<span class="ex-mark" aria-hidden="true">✓</span></button>
+        <button type="button" data-scene="rect" aria-pressed="false">矩形的对角线<span class="ex-mark" aria-hidden="true">✓</span></button>
+      </div>
+      <div class="ex-scene" data-scene-box="point">
+        <p class="ex-lead">沿直线 <b>l</b> 拖动 <b>P</b>：AP 什么时候最短？那时 AP 和 l 成多少度？</p>
+        <div class="ex-boards">
+          <div class="ex-pane ex-stage">
+            <div class="ex-board" id="ex-point-board"></div>
+            <p class="ex-read" id="ex-point-read">AP ≈ 0.00</p>
+            <div class="ex-acts">
+              <button type="button" class="ex-btn ex-main" data-ex-here="point">就是这里</button>
+            </div>
+            <p class="ex-msg" id="ex-point-msg" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="ex-scene" data-scene-box="rect" hidden>
+        <p class="ex-lead">Rt△ABC 中 ∠C = 90°，AC = 6，BC = 8。沿斜边 <b>AB</b> 拖动 <b>P</b>，PE ⊥ AC，PF ⊥ BC：EF 什么时候最小？</p>
+        <div class="ex-boards">
+          <div class="ex-pane ex-stage">
+            <div class="ex-board" id="ex-rect-board"></div>
+            <p class="ex-read"><span class="ex-ef" id="ex-rect-ef">EF ≈ 0.00</span>　<span class="ex-cp" id="ex-rect-cp">CP ≈ 0.00</span></p>
+            <p class="ex-note" id="ex-rect-note">矩形的对角线相等：EF = CP</p>
+            <div class="ex-acts">
+              <button type="button" class="ex-btn ex-main" data-ex-here="rect">就是这里</button>
+            </div>
+            <p class="ex-msg" id="ex-rect-msg" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <details class="sk-adv ex-adv">
+        <summary>进阶</summary>
+        <div class="ex-adv-body">
+          <p>垂线段最短：连接直线外一点与直线上各点的所有线段中，垂线段最短。</p>
+          <p>EF 不好直接求：四边形 PECF 有三个直角，是矩形，对角线 EF = CP，于是把「EF 最小」换成「CP 最小」，再用垂线段最短。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 情境 circle：隐藏的圆（正方形里的直角，挂预测关卡 m-m3-poe（外部部件 m3-circle）；折叠） -->
+    <section class="ex-panel" id="ex-circle" data-task="circle" role="tabpanel" aria-labelledby="ex-tab-circle" hidden>
+      <div class="ex-scenes" role="group" aria-label="两个小场景">
+        <button type="button" data-scene="right" aria-pressed="true">正方形里的直角<span class="ex-mark" aria-hidden="true">✓</span></button>
+        <button type="button" data-scene="fold" aria-pressed="false">折叠<span class="ex-mark" aria-hidden="true">✓</span></button>
+      </div>
+      <p class="ex-lead">动点有时走在一个看不见的圆上：隐藏的圆（解题时常叫『隐圆』）。</p>
+      <div class="ex-scene" data-scene-box="right">
+        <div class="ex-qprompt" id="qz-circle-prompt"></div>
+        <p class="ex-lead">拖动 <b>E</b> 从 D 走向 C（F 跟着走，DE = CF）：AE 与 DF 的交点 <b>P</b> 留下的点像什么？</p>
+        <div class="ex-boards">
+          <div class="ex-pane ex-stage" id="ex-right-stage">
+            <p class="ex-hint" id="ex-right-hint" hidden>把 E 从 D 拖到 C，看 P 留下的点</p>
+            <div class="ex-board" id="ex-right-board"></div>
+            <p class="ex-read" id="ex-right-read">CP ≈ 0.00</p>
+            <div class="ex-acts">
+              <button type="button" class="ex-btn ex-main" data-ex-here="right">就是这里</button>
+              <button type="button" class="ex-btn" data-ex-circle="right" aria-pressed="false" disabled>显示隐藏的圆</button>
+              <button type="button" class="ex-btn" data-ex-co aria-pressed="false" disabled>连 CO</button>
+            </div>
+            <p class="ex-msg" id="ex-right-msg" aria-live="polite"></p>
+            <p class="ex-note" id="ex-right-note" hidden>∠APD = 90°，90° 的圆周角所对的弦是直径</p>
+            <p class="ex-note" id="ex-right-co" hidden>CP 最小 = CO − 半径</p>
+          </div>
+        </div>
+        <div class="ex-qans" id="qz-circle-ans"></div>
+      </div>
+      <div class="ex-scene" data-scene-box="fold" hidden>
+        <p class="ex-lead">矩形 ABCD 中 AB = 10，AD = 12，E 是 AB 的中点。沿 AD 拖动 <b>F</b>，把 △AEF 沿 EF 折叠，A 落在 <b>A′</b>：A′C 什么时候最小？</p>
+        <div class="ex-boards">
+          <div class="ex-pane ex-stage">
+            <div class="ex-board" id="ex-fold-board"></div>
+            <p class="ex-read" id="ex-fold-read">A′C ≈ 0.00</p>
+            <div class="ex-acts">
+              <button type="button" class="ex-btn ex-main" data-ex-here="fold">就是这里</button>
+              <button type="button" class="ex-btn" data-ex-circle="fold" aria-pressed="false">显示隐藏的圆</button>
+            </div>
+            <p class="ex-msg" id="ex-fold-msg" aria-live="polite"></p>
+            <p class="ex-note" id="ex-fold-note" hidden>折叠前后 EA′ = EA，A′ 在以 E 为圆心、EA 为半径的圆上</p>
+          </div>
+        </div>
+      </div>
+      <details class="sk-adv ex-adv">
+        <summary>进阶</summary>
+        <div class="ex-adv-body">
+          <p>为什么 ∠APD = 90°：AD = DC，∠ADE = ∠DCF = 90°，DE = CF，所以 △ADE ≌ △DCF，∠DAE = ∠CDF。∠CDF + ∠ADP = 90°，于是 ∠DAP + ∠ADP = 90°，∠APD = 90°。</p>
+          <p>找到动点所在的圆以后，圆外一点 C 到圆上各点的距离：最短是 CO − 半径，最长是 CO + 半径。</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="ex-sec" aria-labelledby="ex-h-more">
+      <div class="section-head">
+        <h2 id="ex-h-more">练一练</h2>
+        <span class="section-note">换几个情境，检验同样的想法</span>
+      </div>
+      <details class="qz-practice ex-practice" id="ex-practice">
+        <summary>理解测试（9 题）</summary>
+        <div class="ex-more" id="ex-more"></div>
+      </details>
+      <p class="ex-check-row"><a class="qz-check-link ex-check" href="../check.html?m=m3&amp;t=pre">做小测（前测 / 后测）→</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">ABS-LAB · Authors: Wenzheng Wang · Hang Li</footer>
+
+  <script src="../shared/svgkit.js"></script>
+  <script src="../shared/quiz/core.js"></script>
+  <script src="../shared/quiz/engine.js"></script>
+  <script src="js/extremum-model.js"></script>
+  <script src="js/extremum.js"></script>
+  <script src="../shared/linker.js" data-mode="lab" data-lab="extr"></script>
+</body>
+</html>
