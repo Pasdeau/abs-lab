@@ -89,21 +89,27 @@ NEW_PAGES = ("math/demo-poe.html", "math/svgkit-demo.html", "review.html")
 # 化学 +11（u9-k3～k6 → solub-*、u10-k6～k10 → solute-*）；第 1 批 A 之后是化学 4 / 7、数学 12
 # 第 2 批 A 又新增了 49 条关联（任务书 2A 第 7.2 节）：物理 +18（操作清单卡片）、化学 +17（操作清单卡片）、
 # 生物 +14（gene-*、inquiry-*）；第 1 批 B 之后是物理 49 / 50、化学 15 / 18、生物 13
+# 第 2 批 B 又新增了 32 条关联（任务书 2B 第 7.2 节）：化学 +21（rxn-*、gas-*）、数学 +11（extr-*）；第 2 批 A 之后是化学 32 / 35、数学 16
 BASELINE = {
     "physics": {"default": 67, "hs": 68},
-    "chemistry": {"default": 32, "hs": 35},
-    "math": {"default": 16, "hs": None},
+    "chemistry": {"default": 53, "hs": 56},
+    "math": {"default": 27, "hs": None},
     "biology": {"default": 27, "hs": None},
 }
 # 有测试题的知识点（第 1 批 A 起物理也有：physics-pa.json、physics-pe.json）
 QUIZ_CHIPS = {
     "math": ["math:c22-2-2", "math:c23-4-2", "math:c26-1-1",
              # 第 1 批 B：math-m2.json
-             "math:c26-2-2", "math:c26-2-4", "math:c26-2-5", "math:c26-4-1"],
+             "math:c26-2-2", "math:c26-2-4", "math:c26-2-5", "math:c26-4-1",
+             # 第 2 批 B：math-m3.json
+             "math:c15-1-2", "math:c21-3-6", "math:c29-1-3", "math:c6-2-3", "math:c7-1-3", "math:p5-1-1"],
     "physics": ["physics:e2", "physics:k3", "physics:k4", "physics:k6", "physics:k7", "physics:k8", "physics:k10"],
     # 第 1 批 B：chemistry-cb.json、chemistry-cc.json
     "chemistry": ["chemistry:u9-k3", "chemistry:u9-k4", "chemistry:u9-k5", "chemistry:u9-k6",
-                  "chemistry:u10-k6", "chemistry:u10-k7", "chemistry:u10-k8", "chemistry:u10-k9", "chemistry:u10-k10"],
+                  "chemistry:u10-k6", "chemistry:u10-k7", "chemistry:u10-k8", "chemistry:u10-k9", "chemistry:u10-k10",
+                  # 第 2 批 B：chemistry-cm.json、chemistry-cg.json
+                  "chemistry:u3-k2", "chemistry:u4-k9", "chemistry:u5-k1", "chemistry:u5-k2", "chemistry:u5-k3", "chemistry:u8-k6",
+                  "chemistry:u10-k3", "chemistry:u2-k7", "chemistry:u4-k5", "chemistry:u6-k5"],
     # 第 2 批 A：biology-bg.json、biology-bd.json
     "biology": ["biology:u1-c1-k4", "biology:u3-c1-k1", "biology:u5-c1-k5", "biology:u6-c2-k10", "biology:u6-c2-k11",
                 "biology:u6-c2-k14", "biology:u6-c2-k15", "biology:u6-c2-k8", "biology:u6-c2-k9"],
@@ -112,7 +118,10 @@ QUIZ_CHIPS = {
 QUIZ_PAGES = {"math:c22-2-2": "math/demo-poe.html", "math:c23-4-2": "math/demo-poe.html", "math:c26-1-1": "math/moving-point.html",
               # 第 1 批 B：这四个知识点的第一道题都在 math-m2.json 里
               "math:c26-2-2": "math/quadratic.html", "math:c26-2-4": "math/quadratic.html",
-              "math:c26-2-5": "math/quadratic.html", "math:c26-4-1": "math/quadratic.html"}
+              "math:c26-2-5": "math/quadratic.html", "math:c26-4-1": "math/quadratic.html",
+              # 第 2 批 B：这六个知识点的第一道题都在 math-m3.json 里
+              "math:c15-1-2": "math/extremum.html", "math:c21-3-6": "math/extremum.html", "math:c29-1-3": "math/extremum.html",
+              "math:c6-2-3": "math/extremum.html", "math:c7-1-3": "math/extremum.html", "math:p5-1-1": "math/extremum.html"}
 
 # 拖动路线 B→C→D（世界坐标），P 必须一直在这条折线上
 POLY = [(0.0, 0.0), (6.0, 0.0), (6.0, 4.0)]
