@@ -142,17 +142,21 @@ abs-lab/
 │       ├── misconceptions.json   # 错误概念标签库
 │       ├── index.json            # 知识点 → 题目（脚本生成）
 │       └── items/                # 题库，一个学科或模块一个文件（math-demo.json 示范题；physics-pa / physics-pe / math-m1：第 1 批 A；
-│                                 #   math-m2 / chemistry-cb / chemistry-cc：第 1 批 B；biology-bg / biology-bd：第 2 批 A）
+│                                 #   math-m2 / chemistry-cb / chemistry-cc：第 1 批 B；biology-bg / biology-bd：第 2 批 A；
+│                                 #   chemistry-cm / chemistry-cg / math-m3：第 2 批 B）
 ├── math/                         # 📐 数学（学科页 index.html、知识导图、示范题 demo-poe.html、画板自测页 svgkit-demo.html、
-│                                 #   动点与函数图象 moving-point.html、二次函数实验室 quadratic.html；js/*-model.js 是它们的模型）
+│                                 #   动点与函数图象 moving-point.html、二次函数实验室 quadratic.html、最短路径与最值 extremum.html；
+│                                 #   js/*-model.js 是它们的模型）
 ├── physics/                      # ⚡ 物理（学科页、知识导图、电学实验台、电流的微观本质、实验操作考试清单 lab-exam.html；
 │                                 #   js/sensor-models.js 是电学实验台 3、13 号的模型）
 ├── chemistry/                    # 🧪 化学（学科页、知识导图、中和反应实验台、溶解度曲线 solubility.html、反应后溶质成分 solute.html；
-│                                 #   js/chem-models.js 是这两页的模型；实验操作考试清单 lab-exam.html）
+│                                 #   js/chem-models.js 是这两页的模型；实验操作考试清单 lab-exam.html；微观反应示意图 reaction-micro.html、
+│                                 #   气体制取装置 gas-lab.html，模型 js/micro-model.js、js/gas-model.js）
 ├── biology/                      # 🧬 生物（学科页、知识导图、显微镜实验台与标本图、遗传概率实验室 genetics.html、
 │                                 #   实验设计工作台 inquiry.html；js/genetics-model.js、js/inquiry-model.js 是它们的模型，
 │                                 #   js/bio-lab-common.js、bio-lab.css 是两页共用的骨架和样式）
-├── tests/                        # node --test tests/（单元测试）；e2e_batch0.py、e2e_batch1a.py、e2e_batch1b.py、e2e_batch2a.py（端到端，Playwright）
+├── tests/                        # node --test tests/（单元测试；第 2 批 B 的分模块文件在 tests/batch2b/）；e2e_batch0.py、e2e_batch1a.py、
+│                                 #   e2e_batch1b.py、e2e_batch2a.py、e2e_batch2b.py（端到端，Playwright；e2e2b_cm / cg / m3.py 是它并入的分模块场景）
 ├── tools/
 │   ├── sync-maps.py              # 把项目里的知识导图同步成网站公开版
 │   ├── build-index.py            # 生成搜索索引和题库索引，检查关联表和题库（导图、关联表、题库改动后运行）
@@ -236,7 +240,7 @@ abs-lab/
 - 静态图（题图、选项缩略图）用声明式写法，由 `ABSLabSVG.figure` 画：
   `{ "view": [xmin, xmax, ymin, ymax], "aspect": "fill" | "equal", "axes": { "x": "x", "y": "y", "xt": [6, 10], "yt": [12] } 或 null, "items": [ {"t":"polyline","pts":[[0,0],[6,12]]}, {"t":"polygon","pts":[…],"fill":false}, {"t":"segment","a":[0,0],"b":[6,0],"dash":true}, {"t":"point","at":[2,0],"label":"P"}, {"t":"text","at":[0,4],"s":"A","pos":"nw"} ] }`；线条可加 `"dash": true`、`"accent": true`。
 - **同一个错误概念至少配两道不同情境（context）的题**：两道都答成错误概念才标「稳定迷思」。从第 1 批起 `build-index.py` 对此报错（第 0 批只报警告）。
-- **模块完整性**：`tools/build-index.py` 顶部的 `MODULE_RULES` 列出的模块（现在是 `pa`、`pe`、`m1`、`m2`、`cb`、`cc`、`bg`、`bd`），每个至少 1 道预测关卡（predict）、6 道二段式题（twotier，每道至少有一个答案或理由选项带 `mc` 标签）、2 道迁移题（transfer）、1 道逆向题（inverse），不够就报错。新模块上线时把它加进这个常量。
+- **模块完整性**：`tools/build-index.py` 顶部的 `MODULE_RULES` 列出的模块（现在是 `pa`、`pe`、`m1`、`m2`、`cb`、`cc`、`bg`、`bd`、`cm`、`cg`、`m3`），每个至少 1 道预测关卡（predict）、6 道二段式题（twotier，每道至少有一个答案或理由选项带 `mc` 标签）、2 道迁移题（transfer）、1 道逆向题（inverse），不够就报错。新模块上线时把它加进这个常量。
 - **正确选项的位置**（同样只查 `MODULE_RULES` 里的模块）：按题库顺序，正确答案排在同一个位置的题不超过一半（题数是奇数时向上取整，例如 9 道二选一的理由最多 5 道同位），也不能连续 3 道落在同一个位置；正确理由同样检查。不满足就报错。
 
 错误概念标签库 `shared/quiz/misconceptions.json`：
@@ -329,17 +333,20 @@ python3 tests/e2e_batch0.py        # 端到端（需要 Playwright；自己启�
 python3 tests/e2e_batch1a.py       # 第 1 批 A 的端到端（自己启动 dev-server 8092）
 python3 tests/e2e_batch1b.py       # 第 1 批 B 的端到端（自己启动 dev-server 8093）
 python3 tests/e2e_batch2a.py       # 第 2 批 A 的端到端（自己启动 dev-server 8094）
+python3 tests/e2e_batch2b.py       # 第 2 批 B 的端到端（自己启动 dev-server 8095；--only cm_mobile,maps 只跑部分场景）
 ```
 
 - `tests/batch1a-content.test.js`：用模型函数（`physics/js/sensor-models.js`、`math/js/moving-point-model.js`）把第 1 批 A 每道题里的数值、正确选项、缩略图折线点重新算一遍，和题库对上；改题库或模型以后先跑它。
 - `tests/batch2a-content.test.js`：第 2 批 A 两个生物题库（bg、bd）的题目表、概率和比例（用 `genetics-model.js`、`inquiry-model.js` 重新算）、正确项位置；
   `tests/bio-models.test.js` 是两个生物模型自己的测试，`tests/labexam-core.test.js` 是清单的逻辑和两份数据，`tests/auth-cloud.test.js` 在 node 里跑 `shared/auth.js`（云端进度的 updatedAt、新进度键）。
+- `tests/batch2b-content.test.js`、`tests/batch2b-models.test.js`：第 2 批 B 的入口，按 cm、cg、m3 依次引入 `tests/batch2b/<模块>-content.js`、`<模块>-models.js`（六个文件缺一个就报错）。content 核对三个题库的题目表、用模型重算的数值和干扰项、正确项位置序列、题图；models 是 `micro-model.js`、`gas-model.js`、`extremum-model.js` 自己的测试。
+- `tests/e2e_batch2b.py` 并入 `tests/e2e2b_cm.py`、`e2e2b_cg.py`、`e2e2b_m3.py` 的 `SCENARIOS`（这三个文件也能单独运行，各自起 dev-server），再加断网、理解小测、账号窗、导图、两处小修几个场景。
 - `tests/batch1b-content.test.js`：同样做法核对第 1 批 B 的三个题库（`math/js/quadratic-model.js`、`chemistry/js/chem-models.js`）；`tests/quadratic-model.test.js`、`tests/chem-models.test.js` 是这两个模型自己的测试（溶解度插值、析出量、试剂对粒子数守恒、变质规则和 judgeSample）。
 - Python Playwright 要和本机浏览器的版本对得上（例如预装的是 Node Playwright 1.63 带的浏览器，就装 `pip install playwright==1.63.0`），否则 `chromium.launch()` 找不到浏览器。
 
 ### 7. 理解小测（`check.html`）
 
-给一个班做前测、后测，比较正确率和「有把握却答错」的比例怎么变。地址 `check.html?m=pa|pe|m1|m2|cb|cc|bg|bd&t=pre|post`（缺 m 或 t 时页面让人选；模块名单是 `shared/quiz/check.js` 里的 `MODS`，新模块上线时加进去）。
+给一个班做前测、后测，比较正确率和「有把握却答错」的比例怎么变。地址 `check.html?m=pa|pe|m1|m2|cb|cc|bg|bd|cm|cg|m3&t=pre|post`（缺 m 或 t 时页面让人选；模块名单是 `shared/quiz/check.js` 里的 `MODS`，新模块上线时加进去）。
 
 - 按题库顺序出这个模块全部 `retest: true` 的题（二段式、迁移、逆向；不出预测关卡），一屏一题，作答时不给反馈、不标对错；可以退回去改。
 - 不需要登录，不调 `api/quiz`、`api/mistakes`，不写错题本：只读题库，作答只存本机 `localStorage["abslab.check.v1"]`（`runs[模块][pre|post]`，另有没做完的草稿）。顶栏脚本带 `data-no-visit`，这一页不记「访问过」。
@@ -388,6 +395,21 @@ python3 tests/e2e_batch2a.py       # 第 2 批 A 的端到端（自己启动 dev
 - 两个生物页的结构照溶解度页（标签页 `section[data-task]`、`?task=`、`#qz-<题目 id>`、练一练、「做小测」），共同部分在 `biology/js/bio-lab-common.js`（`window.ABSBioLab.setup`）。界面上只用初中课本的说法；高中的说法只在抽签模拟底部默认收起、标「高中」的小框里出现一句。
 - 随机数（抽签、生男生女、鼠妇）都用固定种子（mulberry32），同样的操作得到同样的结果。
 - 测试钩子：清单页 `window.__labexam`，遗传页 `window.__gene`，探究页 `window.__inquiry`。
+
+### 11. 第 2 批 B 的模块
+
+| 模块 | 在哪里 | 模型 | 题库（module） | 预测关卡（部件 id） |
+| --- | --- | --- | --- | --- |
+| C-M 微观反应示意图 | `chemistry/reaction-micro.html`（情境 read 读图写方程式、count 分子变了原子没变、type 物质类别与反应类型；进度键 `chem_micro_tasks`） | `chemistry/js/micro-model.js`（`window.ABSChemMicro`：反应表、原子计数、strip 划掉剩余分子、最简整数比、质量比、物质类别与基本反应类型、示意图 layout / figure） | `chemistry-cm.json`（cm） | 外部部件 `cm-count` |
+| C-G 气体制取装置 | `chemistry/gas-lab.html`（情境 pick 选发生装置、collect 选收集方法、bottle 多功能瓶；进度键 `chem_gas_tasks`） | `chemistry/js/gas-model.js`（`window.ABSChemGas`：药品与发生装置、气体与收集方法、多功能瓶 4 种用法 × 2 根管、bottleFigure / resultFigure） | `chemistry-cg.json`（cg） | 外部部件 `cg-bottle` |
+| M3 最短路径与最值 | `math/extremum.html`（情境 mirror 将军饮马、perp 垂线段最短、circle 隐藏的圆，各两个小场景；进度键 `math_extr_tasks`） | `math/js/extremum-model.js`（`window.ABSMathExtr`：六个小场景的取值函数和最小值、diameterMin、lineCircleMin、题图 figures） | `math-m3.json`（m3） | 外部部件 `m3-circle` |
+
+- 三个页面的结构照溶解度页、二次函数页：标签页切换情境（`section[data-task]`），`?task=` 打开对应情境，`#qz-<题目 id>` 定位到题；页面下方是练一练（9 题）和「做小测（前测 / 后测）→」；linker 用 lab 模式（`data-lab` 分别是 `rxn`、`gas`、`extr`）在每个情境里反向列出对应的知识点。
+- 化学页只写初中课本的说法（化学计量数、相对分子质量、发生装置、收集装置、排水法、向上 / 向下排空气法），化学式用 Unicode 下标，比写「∶」；方程式在页面上照导图 `E()` 的样式把条件写在等号上方（两个条件时第二个写在下方），题目文字里写成「=条件=」。本批没有高中小框。
+- 微观页：read 里点反应后方框里的分子可以划掉反应前后都有的剩余分子；count 是预测关卡（尾气 2CO + 2NO 的分子数 4 → 3）；type 先给每种物质选单质 / 化合物再选反应类型。氨气燃烧只出现在迁移题里，不上页面。
+- 气体页：多功能瓶的预测关卡是「装满水 + O₂」从哪根管进；装置图是自己画的简化示意，不照搬课本或试卷插图；开了「减少动画」时瓶里的动画直接画到终态。
+- 最值页：拖动点读数保留两位小数，「就是这里」在不超过最小值 + 0.02 时算找到；「作对称点」「显示隐藏的圆」「连 CO」是作图按钮；「隐圆」只以「隐藏的圆（解题时常叫『隐圆』）」出现。
+- 测试钩子（只给端到端测试用，只读）：微观页 `window.__rxn`（`tab()`、`show(k)`、`tasks()`、`gate()`、`more()`、`read()`、`count()`、`type()`），气体页 `window.__gas`（`tab()`、`show(k)`、`tasks()`、`gate()`、`more()`、`pick()`、`collect()`、`bottle()`），最值页 `window.__extr`（`tab()`、`show()`、`scene()`、`pick(sk)`、`get(sk)`、`set(sk, v)`、`here(sk)`、`board(sk)`、`fnBoard()`、`handle(sk)`、`found()`、`tasks()`、`gate()`、`more()`；sk 是 river、square、point、rect、right、fold）。
 
 ---
 
