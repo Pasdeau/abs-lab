@@ -1,0 +1,2463 @@
+{
+  "v": 1,
+  "items": [
+    {
+      "id": "c-cm-poe",
+      "subject": "chemistry",
+      "module": "cm",
+      "kp": [
+        "chemistry:u5-k1",
+        "chemistry:u5-k2"
+      ],
+      "type": "predict",
+      "level": "junior",
+      "context": "尾气转化前后的分子个数",
+      "retest": false,
+      "page": "chemistry/reaction-micro.html",
+      "widget": "cm-count",
+      "stem": "汽车尾气中的一氧化碳（CO）和一氧化氮（NO）在催化剂作用下转化为二氧化碳（CO₂）和氮气（N₂）。图中反应前有 2 个 CO 分子、2 个 NO 分子，恰好完全反应。先预测：反应后的分子总数和反应前相比？",
+      "ask": "选出你的预测",
+      "figures": [
+        {
+          "view": [
+            -0.3,
+            16.3,
+            -1.4,
+            6.3
+          ],
+          "aspect": "equal",
+          "pad": 6,
+          "axes": null,
+          "alt": "微观反应示意图：反应前 2 个 CO、2 个 NO；反应后 未画出",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6.6,
+                  0
+                ],
+                [
+                  6.6,
+                  5.2
+                ],
+                [
+                  0,
+                  5.2
+                ]
+              ],
+              "fill": false,
+              "color": "muted"
+            },
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  9.4,
+                  0
+                ],
+                [
+                  16,
+                  0
+                ],
+                [
+                  16,
+                  5.2
+                ],
+                [
+                  9.4,
+                  5.2
+                ]
+              ],
+              "fill": false,
+              "color": "muted"
+            },
+            {
+              "t": "text",
+              "at": [
+                3.3,
+                5.75
+              ],
+              "s": "反应前"
+            },
+            {
+              "t": "text",
+              "at": [
+                12.7,
+                5.75
+              ],
+              "s": "反应后"
+            },
+            {
+              "t": "segment",
+              "a": [
+                6.9,
+                2.6
+              ],
+              "b": [
+                9.1,
+                2.6
+              ],
+              "color": "ink"
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  8.75,
+                  2.85
+                ],
+                [
+                  9.1,
+                  2.6
+                ],
+                [
+                  8.75,
+                  2.35
+                ]
+              ],
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                8,
+                2.75
+              ],
+              "s": "催化剂",
+              "pos": "n"
+            },
+            {
+              "t": "circle",
+              "c": [
+                1.36,
+                3.75
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                1.36,
+                3.75
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.24,
+                3.75
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                2.24,
+                3.75
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                4.36,
+                3.75
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                4.36,
+                3.75
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                5.24,
+                3.75
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                5.24,
+                3.75
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                1.36,
+                1.45
+              ],
+              "r": 0.48,
+              "color": "blue",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                1.36,
+                1.45
+              ],
+              "s": "N"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.24,
+                1.45
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                2.24,
+                1.45
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                4.36,
+                1.45
+              ],
+              "r": 0.48,
+              "color": "blue",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                4.36,
+                1.45
+              ],
+              "s": "N"
+            },
+            {
+              "t": "circle",
+              "c": [
+                5.24,
+                1.45
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                5.24,
+                1.45
+              ],
+              "s": "O"
+            },
+            {
+              "t": "text",
+              "at": [
+                12.7,
+                2.6
+              ],
+              "s": "？"
+            },
+            {
+              "t": "text",
+              "at": [
+                8,
+                -0.75
+              ],
+              "s": "C 碳原子　O 氧原子　N 氮原子"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "相等：化学反应遵守质量守恒定律",
+            "mc": "moleculecount"
+          },
+          {
+            "id": "b",
+            "text": "变少"
+          },
+          {
+            "id": "c",
+            "text": "变多"
+          },
+          {
+            "id": "d",
+            "text": "要看反应条件，无法判断"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": null,
+      "confidence": true,
+      "explain": {
+        "prompt": "用一句话说一说：化学反应前后什么一定不变？分子个数为什么可以变？",
+        "min": 6
+      },
+      "feedback": {
+        "ref": "2CO + 2NO =催化剂= 2CO₂ + N₂：反应前 4 个分子，反应后 3 个；碳、氮、氧原子的个数前后都没有变。化学变化是分子分成原子、原子重新组合成新分子，守恒的是原子，不是分子。"
+      }
+    },
+    {
+      "id": "c-cm-tt-water",
+      "subject": "chemistry",
+      "module": "cm",
+      "kp": [
+        "chemistry:u5-k1",
+        "chemistry:u3-k2"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "电解水前后的分子个数",
+      "retest": true,
+      "page": "chemistry/reaction-micro.html",
+      "widget": null,
+      "stem": "电解水：2H₂O =通电= 2H₂↑ + O₂↑。2 个水分子完全分解后，分子总数和反应前相比？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不变",
+            "mc": "moleculecount"
+          },
+          {
+            "id": "b",
+            "text": "变多"
+          },
+          {
+            "id": "c",
+            "text": "变少"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "分别数出反应前、反应后的分子个数（看化学计量数），再比较"
+          },
+          {
+            "id": "r2",
+            "text": "质量守恒定律说明反应前后粒子的个数都不变",
+            "mc": "moleculecount"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "反应前 2 个水分子；反应后 2 个氢分子和 1 个氧分子，共 3 个。氢原子 4 个、氧原子 2 个，前后相等。"
+      }
+    },
+    {
+      "id": "c-cm-tt-leftover",
+      "subject": "chemistry",
+      "module": "cm",
+      "kp": [
+        "chemistry:u5-k2",
+        "chemistry:u5-k3"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "反应后还剩氧分子",
+      "retest": true,
+      "page": "chemistry/reaction-micro.html",
+      "widget": null,
+      "stem": "氢气在氧气中燃烧的示意图：反应前有 2 个 H₂ 分子、2 个 O₂ 分子；反应后有 2 个 H₂O 分子、1 个 O₂ 分子。参加反应的 H₂ 和 O₂ 的分子个数比是？",
+      "figures": [
+        {
+          "view": [
+            -0.3,
+            16.3,
+            -1.4,
+            6.3
+          ],
+          "aspect": "equal",
+          "pad": 6,
+          "axes": null,
+          "alt": "微观反应示意图：反应前 2 个 H₂、2 个 O₂；反应后 2 个 H₂O、1 个 O₂",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6.6,
+                  0
+                ],
+                [
+                  6.6,
+                  5.2
+                ],
+                [
+                  0,
+                  5.2
+                ]
+              ],
+              "fill": false,
+              "color": "muted"
+            },
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  9.4,
+                  0
+                ],
+                [
+                  16,
+                  0
+                ],
+                [
+                  16,
+                  5.2
+                ],
+                [
+                  9.4,
+                  5.2
+                ]
+              ],
+              "fill": false,
+              "color": "muted"
+            },
+            {
+              "t": "text",
+              "at": [
+                3.3,
+                5.75
+              ],
+              "s": "反应前"
+            },
+            {
+              "t": "text",
+              "at": [
+                12.7,
+                5.75
+              ],
+              "s": "反应后"
+            },
+            {
+              "t": "segment",
+              "a": [
+                6.9,
+                2.6
+              ],
+              "b": [
+                9.1,
+                2.6
+              ],
+              "color": "ink"
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  8.75,
+                  2.85
+                ],
+                [
+                  9.1,
+                  2.6
+                ],
+                [
+                  8.75,
+                  2.35
+                ]
+              ],
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                8,
+                2.75
+              ],
+              "s": "点燃",
+              "pos": "n"
+            },
+            {
+              "t": "circle",
+              "c": [
+                1.46,
+                3.75
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                1.46,
+                3.75
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.14,
+                3.75
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                2.14,
+                3.75
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                4.46,
+                3.75
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                4.46,
+                3.75
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                5.14,
+                3.75
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                5.14,
+                3.75
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                1.36,
+                1.45
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                1.36,
+                1.45
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.24,
+                1.45
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                2.24,
+                1.45
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                4.36,
+                1.45
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                4.36,
+                1.45
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                5.24,
+                1.45
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                5.24,
+                1.45
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                11.2,
+                3.9
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                11.2,
+                3.9
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                10.58,
+                3.48
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                10.58,
+                3.48
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                11.82,
+                3.48
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                11.82,
+                3.48
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                14.2,
+                3.9
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                14.2,
+                3.9
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                13.58,
+                3.48
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                13.58,
+                3.48
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                14.82,
+                3.48
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                14.82,
+                3.48
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                12.26,
+                1.45
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                12.26,
+                1.45
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                13.14,
+                1.45
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                13.14,
+                1.45
+              ],
+              "s": "O"
+            },
+            {
+              "t": "text",
+              "at": [
+                8,
+                -0.75
+              ],
+              "s": "O 氧原子　H 氢原子"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "2∶1"
+          },
+          {
+            "id": "b",
+            "text": "1∶1",
+            "mc": "leftoverreacts"
+          },
+          {
+            "id": "c",
+            "text": "1∶2"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "反应前图里画了几个分子，就有几个参加了反应",
+            "mc": "leftoverreacts"
+          },
+          {
+            "id": "r2",
+            "text": "先划掉反应前后都有、没有参加反应的分子，再数"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "反应后还有 1 个 O₂，它没有参加反应。划掉后是 2H₂ + O₂ =点燃= 2H₂O，参加反应的 H₂∶O₂ = 2∶1。"
+      }
+    },
+    {
+      "id": "c-cm-tt-mass",
+      "subject": "chemistry",
+      "module": "cm",
+      "kp": [
+        "chemistry:u5-k3",
+        "chemistry:u4-k9"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "尾气产物的质量比",
+      "retest": true,
+      "page": "chemistry/reaction-micro.html",
+      "widget": null,
+      "stem": "2CO + 2NO =催化剂= 2CO₂ + N₂。生成的 CO₂ 和 N₂ 的质量比是？（C 12，N 14，O 16）",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "2∶1",
+            "mc": "massbycount"
+          },
+          {
+            "id": "b",
+            "text": "11∶7"
+          },
+          {
+            "id": "c",
+            "text": "22∶7"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "两种物质有几个分子，质量比就是几比几",
+            "mc": "massbycount"
+          },
+          {
+            "id": "r2",
+            "text": "用相对分子质量乘化学计量数，再相比"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "CO₂ 的相对分子质量是 44，N₂ 是 28；质量比 = (2 × 44)∶28 = 88∶28 = 22∶7。11∶7 是漏乘了化学计量数 2。"
+      }
+    },
+    {
+      "id": "c-cm-tt-type",
+      "subject": "chemistry",
+      "module": "cm",
+      "kp": [
+        "chemistry:u8-k6",
+        "chemistry:u5-k2"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "尾气转化属于哪种反应",
+      "retest": true,
+      "page": "chemistry/reaction-micro.html",
+      "widget": null,
+      "stem": "2CO + 2NO =催化剂= 2CO₂ + N₂ 属于哪种基本反应类型？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "置换反应",
+            "mc": "displaceanyelement"
+          },
+          {
+            "id": "b",
+            "text": "不属于化合、分解、置换、复分解中的任何一种"
+          },
+          {
+            "id": "c",
+            "text": "化合反应"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "对照定义：置换反应要一种单质和一种化合物反应，生成另一种单质和另一种化合物"
+          },
+          {
+            "id": "r2",
+            "text": "生成物里有单质，就是置换反应",
+            "mc": "displaceanyelement"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "反应物 CO、NO 都是化合物，没有单质，不是置换反应；生成物有两种，不是化合反应；反应物有两种，不是分解反应；生成物里有单质，也不是复分解反应。"
+      }
+    },
+    {
+      "id": "c-cm-tt-atoms",
+      "subject": "chemistry",
+      "module": "cm",
+      "kp": [
+        "chemistry:u5-k1",
+        "chemistry:u3-k2"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "合成氨前后不变的是",
+      "retest": true,
+      "page": "chemistry/reaction-micro.html",
+      "widget": null,
+      "stem": "合成氨：N₂ + 3H₂ =高温、高压、催化剂= 2NH₃（反应前 1 个氮分子、3 个氢分子，反应后 2 个氨分子）。反应前后一定不变的是？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "分子的种类"
+          },
+          {
+            "id": "b",
+            "text": "分子的个数",
+            "mc": "moleculecount"
+          },
+          {
+            "id": "c",
+            "text": "原子的种类和个数"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "化学变化中分子分成原子，原子重新组合成新的分子"
+          },
+          {
+            "id": "r2",
+            "text": "质量守恒，所以分子的个数也守恒",
+            "mc": "moleculecount"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "反应前 4 个分子，反应后 2 个；氮原子 2 个、氢原子 6 个，前后不变。"
+      }
+    },
+    {
+      "id": "c-cm-tt-methtype",
+      "subject": "chemistry",
+      "module": "cm",
+      "kp": [
+        "chemistry:u8-k6",
+        "chemistry:u5-k2"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "二氧化碳制甲醇的反应类型",
+      "retest": true,
+      "page": "chemistry/reaction-micro.html",
+      "widget": null,
+      "stem": "二氧化碳和氢气在催化剂作用下生成甲醇（CH₃OH）和水：CO₂ + 3H₂ =催化剂= CH₃OH + H₂O。这个反应属于哪种基本反应类型？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不属于四种基本反应类型中的任何一种"
+          },
+          {
+            "id": "b",
+            "text": "置换反应",
+            "mc": "displaceanyelement"
+          },
+          {
+            "id": "c",
+            "text": "化合反应"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "反应物里有单质 H₂，就是置换反应",
+            "mc": "displaceanyelement"
+          },
+          {
+            "id": "r2",
+            "text": "对照定义，看生成物里有没有单质、生成物有几种"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "生成物甲醇和水都是化合物，没有单质，不是置换反应；生成物有两种，不是化合反应。"
+      }
+    },
+    {
+      "id": "c-cm-tr-methanol",
+      "subject": "chemistry",
+      "module": "cm",
+      "kp": [
+        "chemistry:u5-k2",
+        "chemistry:u5-k3",
+        "chemistry:u4-k9"
+      ],
+      "type": "transfer",
+      "level": "junior",
+      "context": "甲醇：划掉剩余分子再算质量比",
+      "retest": true,
+      "page": "chemistry/reaction-micro.html",
+      "widget": null,
+      "stem": "某次反应的示意图：反应前 2 个 CO₂ 分子、7 个 H₂ 分子；反应后 2 个 CH₃OH 分子、2 个 H₂O 分子、1 个 H₂ 分子。参加反应的 CO₂ 和 H₂ 的质量比是？（H 1，C 12，O 16）",
+      "figures": [
+        {
+          "view": [
+            -0.3,
+            16.3,
+            -1.4,
+            13.2
+          ],
+          "aspect": "equal",
+          "pad": 6,
+          "axes": null,
+          "alt": "微观反应示意图：反应前 2 个 CO₂、7 个 H₂；反应后 2 个 CH₃OH、2 个 H₂O、1 个 H₂",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6.6,
+                  0
+                ],
+                [
+                  6.6,
+                  12.1
+                ],
+                [
+                  0,
+                  12.1
+                ]
+              ],
+              "fill": false,
+              "color": "muted"
+            },
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  9.4,
+                  0
+                ],
+                [
+                  16,
+                  0
+                ],
+                [
+                  16,
+                  12.1
+                ],
+                [
+                  9.4,
+                  12.1
+                ]
+              ],
+              "fill": false,
+              "color": "muted"
+            },
+            {
+              "t": "text",
+              "at": [
+                3.3,
+                12.65
+              ],
+              "s": "反应前"
+            },
+            {
+              "t": "text",
+              "at": [
+                12.7,
+                12.65
+              ],
+              "s": "反应后"
+            },
+            {
+              "t": "segment",
+              "a": [
+                6.9,
+                6.05
+              ],
+              "b": [
+                9.1,
+                6.05
+              ],
+              "color": "ink"
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  8.75,
+                  6.3
+                ],
+                [
+                  9.1,
+                  6.05
+                ],
+                [
+                  8.75,
+                  5.8
+                ]
+              ],
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                8,
+                6.2
+              ],
+              "s": "催化剂",
+              "pos": "n"
+            },
+            {
+              "t": "circle",
+              "c": [
+                0.92,
+                10.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                0.92,
+                10.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                1.8,
+                10.65
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                1.8,
+                10.65
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.68,
+                10.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                2.68,
+                10.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                3.92,
+                10.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                3.92,
+                10.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                4.8,
+                10.65
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                4.8,
+                10.65
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                5.68,
+                10.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                5.68,
+                10.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                1.46,
+                8.35
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                1.46,
+                8.35
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.14,
+                8.35
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                2.14,
+                8.35
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                4.46,
+                8.35
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                4.46,
+                8.35
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                5.14,
+                8.35
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                5.14,
+                8.35
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                1.46,
+                6.05
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                1.46,
+                6.05
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.14,
+                6.05
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                2.14,
+                6.05
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                4.46,
+                6.05
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                4.46,
+                6.05
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                5.14,
+                6.05
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                5.14,
+                6.05
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                1.46,
+                3.75
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                1.46,
+                3.75
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.14,
+                3.75
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                2.14,
+                3.75
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                4.46,
+                3.75
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                4.46,
+                3.75
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                5.14,
+                3.75
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                5.14,
+                3.75
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.96,
+                1.45
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                2.96,
+                1.45
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                3.64,
+                1.45
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                3.64,
+                1.45
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                10.8,
+                10.65
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                10.8,
+                10.65
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                10.1,
+                10.65
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                10.1,
+                10.65
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                10.8,
+                11.35
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                10.8,
+                11.35
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                10.8,
+                9.95
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                10.8,
+                9.95
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                11.68,
+                10.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                11.68,
+                10.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                12.15,
+                11.15
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                12.15,
+                11.15
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                13.8,
+                10.65
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                13.8,
+                10.65
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                13.1,
+                10.65
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                13.1,
+                10.65
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                13.8,
+                11.35
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                13.8,
+                11.35
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                13.8,
+                9.95
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                13.8,
+                9.95
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                14.68,
+                10.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                14.68,
+                10.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                15.15,
+                11.15
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                15.15,
+                11.15
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                11.2,
+                8.5
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                11.2,
+                8.5
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                10.58,
+                8.08
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                10.58,
+                8.08
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                11.82,
+                8.08
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                11.82,
+                8.08
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                14.2,
+                8.5
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                14.2,
+                8.5
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                13.58,
+                8.08
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                13.58,
+                8.08
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                14.82,
+                8.08
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                14.82,
+                8.08
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                12.36,
+                6.05
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                12.36,
+                6.05
+              ],
+              "s": "H"
+            },
+            {
+              "t": "circle",
+              "c": [
+                13.04,
+                6.05
+              ],
+              "r": 0.34,
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                13.04,
+                6.05
+              ],
+              "s": "H"
+            },
+            {
+              "t": "text",
+              "at": [
+                8,
+                -0.75
+              ],
+              "s": "C 碳原子　O 氧原子　H 氢原子"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "1∶3",
+            "mc": "massbycount"
+          },
+          {
+            "id": "b",
+            "text": "44∶7",
+            "mc": "leftoverreacts"
+          },
+          {
+            "id": "c",
+            "text": "22∶3"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "先划掉没有参加反应的分子，再用相对分子质量乘分子个数"
+          },
+          {
+            "id": "r2",
+            "text": "图里反应前画了几个分子，就按几个算",
+            "mc": "leftoverreacts"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "反应后还剩 1 个 H₂，参加反应的是 2 个 CO₂ 和 6 个 H₂（CO₂ + 3H₂ =催化剂= CH₃OH + H₂O）。质量比 = (2 × 44)∶(6 × 2) = 88∶12 = 22∶3。44∶7 是把剩下的 H₂ 也算进去了；1∶3 是分子个数比。"
+      }
+    },
+    {
+      "id": "c-cm-tr-nh3",
+      "subject": "chemistry",
+      "module": "cm",
+      "kp": [
+        "chemistry:u5-k1",
+        "chemistry:u3-k2",
+        "chemistry:u8-k6"
+      ],
+      "type": "transfer",
+      "level": "junior",
+      "context": "氨气在氧气中燃烧",
+      "retest": true,
+      "page": "chemistry/reaction-micro.html",
+      "widget": null,
+      "stem": "氨气（NH₃）有望作为清洁燃料，在纯氧中燃烧生成氮气和水：4NH₃ + 3O₂ =点燃= 2N₂ + 6H₂O。下列说法正确的是？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "反应前后分子总数不变",
+            "mc": "moleculecount"
+          },
+          {
+            "id": "b",
+            "text": "该反应属于置换反应"
+          },
+          {
+            "id": "c",
+            "text": "反应前后原子的个数变了"
+          },
+          {
+            "id": "d",
+            "text": "反应前后氮元素的化合价没有变"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "生成物里有单质，就是置换反应",
+            "mc": "displaceanyelement"
+          },
+          {
+            "id": "r2",
+            "text": "先数分子和原子，再对照四种基本反应类型的定义逐条核对"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "反应前 7 个分子，反应后 8 个；氮、氢、氧原子的个数都不变。反应物是单质 O₂ 和化合物 NH₃，生成物是单质 N₂ 和化合物 H₂O，符合置换反应的定义。氮元素从 NH₃ 中的 −3 价变成 N₂ 中的 0 价。"
+      }
+    },
+    {
+      "id": "c-cm-inv",
+      "subject": "chemistry",
+      "module": "cm",
+      "kp": [
+        "chemistry:u5-k1",
+        "chemistry:u5-k2"
+      ],
+      "type": "inverse",
+      "level": "junior",
+      "context": "由反应后反推反应前",
+      "retest": true,
+      "page": "chemistry/reaction-micro.html",
+      "widget": null,
+      "stem": "CO 和 NO 在催化剂作用下反应（2CO + 2NO =催化剂= 2CO₂ + N₂）。反应前容器里有 3 个 CO 分子和若干个 NO 分子；反应后有 2 个 CO₂ 分子、1 个 N₂ 分子和 1 个 CO 分子，NO 没有剩余。反应前有几个 NO 分子？",
+      "figures": [
+        {
+          "view": [
+            -0.3,
+            16.3,
+            -1.4,
+            7.2
+          ],
+          "aspect": "equal",
+          "pad": 6,
+          "axes": null,
+          "alt": "微观反应示意图：反应前 3 个 CO，还有 ? 个 NO；反应后 2 个 CO₂、1 个 N₂、1 个 CO",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6.6,
+                  0
+                ],
+                [
+                  6.6,
+                  6.1
+                ],
+                [
+                  0,
+                  6.1
+                ]
+              ],
+              "fill": false,
+              "color": "muted"
+            },
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  9.4,
+                  0
+                ],
+                [
+                  16,
+                  0
+                ],
+                [
+                  16,
+                  6.1
+                ],
+                [
+                  9.4,
+                  6.1
+                ]
+              ],
+              "fill": false,
+              "color": "muted"
+            },
+            {
+              "t": "text",
+              "at": [
+                3.3,
+                6.65
+              ],
+              "s": "反应前"
+            },
+            {
+              "t": "text",
+              "at": [
+                12.7,
+                6.65
+              ],
+              "s": "反应后"
+            },
+            {
+              "t": "segment",
+              "a": [
+                6.9,
+                3.05
+              ],
+              "b": [
+                9.1,
+                3.05
+              ],
+              "color": "ink"
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  8.75,
+                  3.3
+                ],
+                [
+                  9.1,
+                  3.05
+                ],
+                [
+                  8.75,
+                  2.8
+                ]
+              ],
+              "color": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                8,
+                3.2
+              ],
+              "s": "催化剂",
+              "pos": "n"
+            },
+            {
+              "t": "circle",
+              "c": [
+                1.36,
+                4.65
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                1.36,
+                4.65
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.24,
+                4.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                2.24,
+                4.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                4.36,
+                4.65
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                4.36,
+                4.65
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                5.24,
+                4.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                5.24,
+                4.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                2.86,
+                2.35
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                2.86,
+                2.35
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                3.74,
+                2.35
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                3.74,
+                2.35
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                10.32,
+                4.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                10.32,
+                4.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                11.2,
+                4.65
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                11.2,
+                4.65
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                12.08,
+                4.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                12.08,
+                4.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                13.32,
+                4.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                13.32,
+                4.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                14.2,
+                4.65
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                14.2,
+                4.65
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                15.08,
+                4.65
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                15.08,
+                4.65
+              ],
+              "s": "O"
+            },
+            {
+              "t": "circle",
+              "c": [
+                10.76,
+                2.35
+              ],
+              "r": 0.48,
+              "color": "blue",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                10.76,
+                2.35
+              ],
+              "s": "N"
+            },
+            {
+              "t": "circle",
+              "c": [
+                11.64,
+                2.35
+              ],
+              "r": 0.48,
+              "color": "blue",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                11.64,
+                2.35
+              ],
+              "s": "N"
+            },
+            {
+              "t": "circle",
+              "c": [
+                13.76,
+                2.35
+              ],
+              "r": 0.48,
+              "color": "ink",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                13.76,
+                2.35
+              ],
+              "s": "C"
+            },
+            {
+              "t": "circle",
+              "c": [
+                14.64,
+                2.35
+              ],
+              "r": 0.48,
+              "color": "red",
+              "fill": true
+            },
+            {
+              "t": "text",
+              "at": [
+                14.64,
+                2.35
+              ],
+              "s": "O"
+            },
+            {
+              "t": "text",
+              "at": [
+                3.3,
+                0.55
+              ],
+              "s": "+ ? 个 NO"
+            },
+            {
+              "t": "text",
+              "at": [
+                8,
+                -0.75
+              ],
+              "s": "C 碳原子　O 氧原子　N 氮原子"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "2 个"
+          },
+          {
+            "id": "b",
+            "text": "3 个",
+            "mc": "leftoverreacts"
+          },
+          {
+            "id": "c",
+            "text": "1 个"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "反应后有几个氮原子，反应前就有几个"
+          },
+          {
+            "id": "r2",
+            "text": "CO 和 NO 按 1∶1 反应，CO 有 3 个，NO 也就有 3 个",
+            "mc": "leftoverreacts"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "反应后的 N₂ 里有 2 个氮原子，氮原子只来自 NO，所以反应前有 2 个 NO 分子；剩下的 1 个 CO 没有参加反应。"
+      }
+    }
+  ]
+}
