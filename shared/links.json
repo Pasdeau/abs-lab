@@ -120,7 +120,7 @@
     "gas-bottle": { "lab": "gas", "page": "chemistry/gas-lab.html", "task": "bottle", "title": "多功能瓶：从哪根管进", "desc": "选瓶里装什么、通入什么气体，先想气体进来会聚在哪一头，再点进气的管。", "level": "junior", "where": "九年级上册 碳和碳的氧化物", "done": ["chem_gas_tasks", "bottle"] },
     "extr-mirror": { "lab": "extr", "page": "math/extremum.html", "task": "mirror", "title": "将军饮马：作对称点", "desc": "拖动 P 找 PA + PB 最小的位置，再点「作对称点」看看为什么在那里。", "level": "junior", "where": "八年级上册 最短路径问题", "done": ["math_extr_tasks", "mirror"] },
     "extr-perp": { "lab": "extr", "page": "math/extremum.html", "task": "perp", "title": "垂线段最短", "desc": "拖动 P 找最短的位置，看那时线段和直线成多少度。", "level": "junior", "where": "七年级下册 相交线与平行线", "done": ["math_extr_tasks", "perp"] },
-    "extr-circle": { "lab": "extr", "page": "math/extremum.html", "task": "circle", "title": "隐藏的圆", "desc": "拖动 E，看交点 P 留下的点像什么图形，再找最小值。", "level": "junior", "where": "九年级上册 圆", "done": ["math_extr_tasks", "circle"] }
+    "extr-circle": { "lab": "extr", "page": "math/extremum.html", "task": "circle", "title": "动点的路线", "desc": "拖动 E，看交点 P 留下的点像什么图形，再找最小值。", "level": "junior", "where": "九年级上册 圆", "done": ["math_extr_tasks", "circle"] }
   },
   "links": [
     { "kp": "physics:k1", "to": "circuits-m5", "note": "保持电阻两端的电压不变，换电阻、记电流，就是探究电流与电阻的关系。" },
@@ -305,7 +305,7 @@
     { "kp": "math:c21-3-6", "to": "extr-mirror", "note": "两条线段的和：先想能不能用对称接成一条。" },
     { "kp": "math:c21-3-6", "to": "extr-perp", "note": "EF 求不出来时，先找一条和它相等的线段。" },
     { "kp": "math:c21-3-6", "to": "extr-circle", "note": "拖 E，看 ∠APD 一直是多少度，P 留下的点像什么图形。" },
-    { "kp": "math:c29-1-3", "to": "extr-circle", "note": "找到动点所在的圆后，连接定点和圆心。" },
+    { "kp": "math:c29-1-3", "to": "extr-circle", "note": "先看动点走的路线是什么图形，再找定点到它最近的位置。" },
     { "kp": "math:c29-2-3", "to": "extr-circle", "note": "∠APD 不变时，P 会落在什么图形上？" }
   ]
 }
