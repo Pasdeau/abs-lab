@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微观反应示意图 · ABS-LAB</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="../shared/quiz/quiz.css" />
+  <script src="../shared/auth.js"></script>
+  <style>
+    /* 只管页面排版；题目卡片的样子由 quiz.css 负责。类名一律 rm- 开头。结构照溶解度页（标签页、面板、模块卡片、练一练）。
+       间距：flex 容器不用 gap（iOS 14.5、Chrome 84 以前不支持），改用子项外边距 + 容器负外边距；grid 的 gap 照用 */
+    :root { --rm-chem: "Times New Roman", "Noto Serif", "DejaVu Serif", serif; }
+    .rm-page { max-width: 1000px; }
+    .rm-hero .hero-pill-btn { min-height: 44px; }
+
+    /* ---------- 标签页 ---------- */
+    .rm-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+    .rm-tab {
+      position: relative; min-width: 0; min-height: 52px; margin: 0; padding: 6px 6px 7px;
+      border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink);
+      font: inherit; line-height: 1.3; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .rm-tab b { display: block; font-size: 0.9rem; }
+    .rm-tab small { display: block; margin-top: 1px; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+    .rm-tab[aria-selected="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); box-shadow: inset 0 -3px 0 var(--blue); }
+    .rm-tab[aria-selected="true"] small { color: var(--blue); }
+    .rm-tab:hover { border-color: var(--blue); }
+    .rm-ok {
+      display: none; position: absolute; top: -7px; right: -4px; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--green); color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 20px; text-align: center;
+    }
+    .rm-tab.is-done .rm-ok { display: block; }
+    .rm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .rm-tab:not(.is-done) .rm-sr { display: none; }
+
+    /* ---------- 面板、模块卡片 ---------- */
+    .rm-panel[hidden] { display: none !important; }
+    .rm-lead { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+    .rm-lead b { color: var(--ink); }
+    .rm-qprompt:empty, .rm-qans:empty { display: none; }
+    .rm-qans { margin-top: 12px; }
+    .rm-stage { padding: 10px 12px 12px; }
+    .rm-h { margin: 12px 0 6px; font-size: 0.95rem; line-height: 1.4; }
+    .rm-h small { font-weight: 600; color: var(--muted); }
+
+    /* 选反应：按钮排成网格，放不下就换行 */
+    .rm-seg { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; margin: 0 0 8px; }
+    .rm-seg button, .rm-btn, .rm-pick button, .rm-step button {
+      min-height: 44px; min-width: 44px; padding: 0 10px; border: 1.5px solid var(--line); border-radius: 10px;
+      background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    }
+    .rm-seg button { font-size: 0.88rem; line-height: 1.25; }
+    .rm-seg button[aria-pressed="true"], .rm-pick button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+    .rm-seg button:hover, .rm-btn:hover, .rm-pick button:hover, .rm-step button:hover { border-color: var(--blue); }
+    .rm-btn-pri { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .rm-btn-pri:hover { background: var(--blue-hover); color: #fff; }
+    .rm-seg button:disabled, .rm-btn:disabled, .rm-pick button:disabled, .rm-step button:disabled { cursor: not-allowed; opacity: 0.5; }
+    .rm-acts { display: flex; flex-wrap: wrap; margin: 0 0 0 -8px; }
+    .rm-acts > * { flex: 1 1 auto; margin: 8px 0 0 8px; }
+
+    /* ---------- 示意图（js 里画的 SVG） ---------- */
+    .rm-fig { margin: 0; min-width: 0; }
+    .rm-fig svg { display: block; width: 100%; height: auto; max-height: 62vh; overflow: visible; -webkit-user-select: none; user-select: none; }
+    .rm-box { fill: var(--surface); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 8 5; }
+    .rm-boxt { font-size: 22px; font-weight: 700; fill: var(--muted); text-anchor: middle; }
+    .rm-arrow { stroke: var(--ink); stroke-width: 2.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rm-cond { font-size: 20px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+    .rm-q { font-size: 48px; font-weight: 700; fill: var(--muted); text-anchor: middle; }
+    /* 原子：带元素符号的圆（颜色和符号同时用，不只靠颜色）。C 灰黑、O 红、N 蓝、H 白底黑边、Cu 橙 */
+    .rm-at circle { stroke-width: 2; }
+    .rm-at text { font-family: var(--rm-chem); font-size: 21px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+    .rm-at-C circle { fill: #4b5060; stroke: #23262f; } .rm-at-C text { fill: #fff; }
+    .rm-at-O circle { fill: #e03131; stroke: #a61e1e; } .rm-at-O text { fill: #fff; }
+    .rm-at-N circle { fill: #3b5bdb; stroke: #23399e; } .rm-at-N text { fill: #fff; }
+    .rm-at-H circle { fill: #fff; stroke: #2b2d42; } .rm-at-H text { fill: #2b2d42; font-size: 18px; }
+    .rm-at-Cu circle { fill: #f08c00; stroke: #a35f00; } .rm-at-Cu text { fill: #1f1300; font-size: 18.5px; }
+    /* 每个分子外面一个看不见的点击区（一个格子，至少 44 × 44 px） */
+    .rm-hit { fill: transparent; stroke: none; }
+    .rm-mol.is-tap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .rm-mol.is-tap:hover .rm-hit, .rm-mol.is-tap:focus .rm-hit { fill: var(--blue-soft); }
+    .rm-mol:focus { outline: none; }
+    .rm-slash { stroke: var(--ink); stroke-width: 3.6; stroke-linecap: round; display: none; }
+    .rm-mol.is-struck .rm-atoms { opacity: 0.3; }
+    .rm-mol.is-struck .rm-slash { display: inline; }
+    .rm-mol.is-flash .rm-hit { fill: var(--coral-soft); }
+    /* count：原子在三步之间移动（≤ 400 ms）；减少动画时直接切换 */
+    .rm-move { transition: transform 0.35s ease; }
+    @media (prefers-reduced-motion: reduce) { .rm-move { transition: none; } }
+    .rm-bond { stroke: var(--muted); stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+    .rm-legend { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .rm-legend span { display: inline-block; margin-right: 10px; white-space: nowrap; }
+    .rm-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 3px; border-radius: 50%; vertical-align: -1px; border: 1.5px solid; box-sizing: border-box; }
+    .rm-lg-C { background: #4b5060; border-color: #23262f !important; } .rm-lg-O { background: #e03131; border-color: #a61e1e !important; }
+    .rm-lg-N { background: #3b5bdb; border-color: #23399e !important; } .rm-lg-H { background: #fff; border-color: #2b2d42 !important; }
+    .rm-lg-Cu { background: #f08c00; border-color: #a35f00 !important; }
+
+    .rm-hint { min-height: 1.5em; margin: 6px 0 0; font-size: 0.86rem; font-weight: 600; line-height: 1.5; color: var(--muted); }
+    .rm-hint.is-bad { color: var(--coral); }
+    .rm-hint.is-good { color: var(--green); }
+    .rm-note { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .rm-note[hidden] { display: none; }
+
+    /* ---------- 化学计量数（read） ---------- */
+    .rm-coefs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .rm-coef { padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 12px; text-align: center; min-width: 0; }
+    .rm-coef .rm-side { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .rm-coef .rm-f { display: block; margin: 2px 0 4px; font-family: var(--rm-chem); font-size: 1.15rem; font-weight: 700; }
+    .rm-step { display: flex; align-items: center; justify-content: center; }
+    .rm-step button { flex: none; width: 44px; padding: 0; font-size: 1.2rem; }
+    .rm-step output { flex: none; width: 34px; text-align: center; font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+    .rm-tbl { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    .rm-tbl th, .rm-tbl td { padding: 5px 4px; text-align: center; border-bottom: 1px dashed var(--line); }
+    .rm-tbl thead th { font-size: 0.82rem; color: var(--muted); }
+    .rm-tbl tbody th { text-align: left; font-weight: 700; }
+    .rm-tbl td.is-ok { color: var(--green); font-weight: 700; }
+    .rm-tbl td.is-no { color: var(--coral); font-weight: 700; }
+    .rm-eqline { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--green-soft); color: var(--ink); font-size: 1.05rem; line-height: 2; overflow-wrap: anywhere; }
+    .rm-eqline[hidden] { display: none; }
+
+    /* 化学方程式：条件写在等号上方（两个条件时第二个写在下方），样式照化学导图的 E() */
+    .rm-eq { display: inline; font-family: var(--rm-chem); }
+    .rm-eq .rm-t, .rm-eqr { white-space: nowrap; }
+    .rm-eqs { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .3em; line-height: 1.15; }
+    .rm-eqs .rm-c { font-size: .7em; min-height: 1.05em; white-space: nowrap; padding: 0 .15em; font-family: var(--rm-chem); }
+    .rm-eqs .rm-ln { display: block; width: 100%; min-width: 2.4em; height: .36em; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+
+    /* ---------- 进阶（质量比） ---------- */
+    .rm-adv { margin-top: 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .rm-adv > summary { display: flex; align-items: center; min-height: 44px; padding: 0 12px; cursor: pointer; list-style: none; font-weight: 700; color: var(--blue); }
+    .rm-adv > summary::-webkit-details-marker { display: none; }
+    .rm-adv > summary::before { content: "▸"; margin-right: 8px; }
+    .rm-adv[open] > summary::before { content: "▾"; }
+    .rm-adv-body { padding: 0 12px 12px; }
+    .rm-sel-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+    .rm-sel-row select { min-height: 44px; width: 100%; padding: 0 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+    .rm-mass { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.7; }
+    .rm-ar { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    /* ---------- count：计数板 ---------- */
+    .rm-steptag { margin: 6px 0 0; font-size: 0.88rem; font-weight: 700; color: var(--blue); }
+    .rm-board th:first-child { width: 42%; }
+
+    /* ---------- type：物质分类、反应类型、核对表 ---------- */
+    .rm-kinds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .rm-kind { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 6px; align-items: center; }
+    .rm-kind .rm-f { font-family: var(--rm-chem); font-size: 1.1rem; font-weight: 700; }
+    .rm-kind .rm-f small { display: block; font-family: inherit; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .rm-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .rm-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+    .rm-ox { margin-left: 4px; padding: 0 6px; border-radius: 8px; background: var(--sun-soft); font-size: 0.74rem; font-weight: 700; color: var(--ink); }
+    .rm-res { margin-top: 10px; }
+    .rm-res[hidden] { display: none; }
+    .rm-verdict { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; font-size: 0.9rem; line-height: 1.55; }
+    .rm-verdict.is-ok { background: var(--green-soft); }
+    .rm-verdict.is-no { background: var(--coral-soft); }
+    .rm-eqsmall { margin: 6px 0 0; font-size: 0.98rem; line-height: 2; overflow-wrap: anywhere; }
+
+    /* ---------- 练一练 ---------- */
+    .rm-sec { margin-top: 28px; }
+    .rm-sec .section-head h2 { font-size: 1.12rem; }
+    .rm-practice { border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .rm-practice > summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; cursor: pointer; list-style: none; font-weight: 700; color: var(--blue); }
+    .rm-practice > summary::-webkit-details-marker { display: none; }
+    .rm-practice > summary::before { content: "▸"; margin-right: 8px; }
+    .rm-practice[open] > summary::before { content: "▾"; }
+    .rm-more { padding: 4px 12px 12px; min-width: 0; }
+    .rm-load { margin: 0; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: 0.9rem; }
+    .rm-check-row { margin: 12px 0 0; }
+    .rm-check {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
+      border-radius: 10px; border: 1.5px solid var(--blue); background: var(--blue-soft); color: var(--blue); font-weight: 700; text-decoration: none;
+    }
+    .rm-check:hover { background: var(--surface); }
+
+    /* 锁定（预测之前）：计数板先看不见（等于提前看了结果） */
+    .rm-stage.rm-locked .rm-board, .rm-stage.rm-locked .rm-steptag { visibility: hidden; }
+
+    @media (max-width: 600px) {
+      .rm-more { padding: 4px 6px 10px; }
+      .rm-hero { padding-top: 8px; padding-bottom: 8px; }
+      .rm-hero p { display: none; }
+      .rm-hero h1 { font-size: 1.15rem; }
+      .rm-page { padding-top: 8px; }
+      .rm-tabs { margin-bottom: 10px; }
+      .rm-stage { padding: 8px 8px 10px; }
+      .rm-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rm-panel.rm-locked .rm-lead { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <script src="../shared/topbar.js" data-root=".." data-page="chemistry"></script>
+
+  <header class="hero-banner rm-hero">
+    <div class="hero-inner">
+      <div>
+        <h1>微观反应示意图</h1>
+        <p>读示意图写化学方程式；看分子拆成原子、原子重新组合：分子个数会变，原子的种类和个数不变；再给物质分类、判断反应类型。</p>
+      </div>
+      <a class="hero-pill-btn" href="index.html">← 返回化学</a>
+    </div>
+  </header>
+
+  <main class="container rm-page">
+    <div class="rm-tabs" role="tablist" aria-label="三个情境">
+      <button type="button" class="rm-tab" role="tab" id="rxn-tab-read" data-tab="read" aria-controls="rxn-read" aria-selected="true">
+        <b>读图写方程式</b><small>划掉 · 配平</small><span class="rm-ok" aria-hidden="true">✓</span><span class="rm-sr">（已完成）</span>
+      </button>
+      <button type="button" class="rm-tab" role="tab" id="rxn-tab-count" data-tab="count" aria-controls="rxn-count" aria-selected="false" tabindex="-1">
+        <b>分子变了，原子没变</b><small>数一数</small><span class="rm-ok" aria-hidden="true">✓</span><span class="rm-sr">（已完成）</span>
+      </button>
+      <button type="button" class="rm-tab" role="tab" id="rxn-tab-type" data-tab="type" aria-controls="rxn-type" aria-selected="false" tabindex="-1">
+        <b>物质类别与反应类型</b><small>分一分</small><span class="rm-ok" aria-hidden="true">✓</span><span class="rm-sr">（已完成）</span>
+      </button>
+    </div>
+
+    <!-- 情境 read：读图写方程式。data-task 写在源码里：build-index 和 linker.js 都按它找任务 -->
+    <section class="rm-panel" id="rxn-read" data-task="read" role="tabpanel" aria-labelledby="rxn-tab-read">
+      <p class="rm-lead">第 1 步：点<b>反应后</b>方框里的分子，把反应前后都有、没有参加反应的分子成对划掉。第 2 步：调化学计量数，让原子个数表每一行都打 ✓。</p>
+      <div class="card rm-stage" id="rxn-read-stage">
+        <div class="rm-seg" role="group" aria-label="选反应">
+          <button type="button" data-rm-read="tail" aria-pressed="false">尾气转化</button>
+          <button type="button" data-rm-read="nh3" aria-pressed="false">合成氨</button>
+          <button type="button" data-rm-read="h2burn" aria-pressed="true">氢气燃烧<br /><small>氧气有剩余</small></button>
+          <button type="button" data-rm-read="meth" aria-pressed="false">二氧化碳制甲醇<br /><small>氢气有剩余</small></button>
+        </div>
+        <div class="rm-fig" id="rxn-read-fig"></div>
+        <p class="rm-legend" id="rxn-read-legend"></p>
+        <p class="rm-hint" id="rxn-read-hint" aria-live="polite">点反应后方框里的分子。</p>
+        <div class="rm-acts"><button type="button" class="rm-btn" data-rm-undo>撤销上一次划掉</button></div>
+        <h3 class="rm-h">第 2 步：写化学计量数 <small>（1～9）</small></h3>
+        <div class="rm-coefs" id="rxn-read-coefs"></div>
+        <table class="rm-tbl" id="rxn-read-atoms">
+          <thead><tr><th scope="col">原子</th><th scope="col">反应前</th><th scope="col">反应后</th><th scope="col">相等</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="rm-hint" id="rxn-read-msg" aria-live="polite"></p>
+        <p class="rm-eqline" id="rxn-read-eq" hidden></p>
+      </div>
+      <details class="rm-adv" id="rxn-read-adv">
+        <summary>进阶：算质量比</summary>
+        <div class="rm-adv-body">
+          <div class="rm-sel-row">
+            <select id="rxn-mass-a" aria-label="第一种物质"></select>
+            <span>∶</span>
+            <select id="rxn-mass-b" aria-label="第二种物质"></select>
+          </div>
+          <p class="rm-mass" id="rxn-mass-out"></p>
+          <p class="rm-ar">相对原子质量：H 1、C 12、N 14、O 16</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 情境 count：分子变了，原子没变。挂预测关卡 c-cm-poe（部件 cm-count） -->
+    <section class="rm-panel" id="rxn-count" data-task="count" role="tabpanel" aria-labelledby="rxn-tab-count" hidden>
+      <div class="rm-qprompt" id="qz-count-prompt"></div>
+      <p class="rm-lead">按「下一步」：反应前的分子先拆成原子，原子再重新组合成新的分子。每一步都看一看计数板。</p>
+      <div class="card rm-stage" id="rxn-count-stage">
+        <div class="rm-seg" role="group" aria-label="选反应">
+          <button type="button" data-rm-count="tail" aria-pressed="true">尾气转化</button>
+          <button type="button" data-rm-count="water" aria-pressed="false">电解水</button>
+          <button type="button" data-rm-count="nh3" aria-pressed="false">合成氨</button>
+        </div>
+        <div class="rm-fig" id="rxn-count-fig"></div>
+        <p class="rm-legend" id="rxn-count-legend"></p>
+        <p class="rm-steptag" id="rxn-count-step">第 1 步（共 3 步）：反应前</p>
+        <div class="rm-acts">
+          <button type="button" class="rm-btn rm-btn-pri" data-rm-next>下一步</button>
+          <button type="button" class="rm-btn" data-rm-restart>重来</button>
+        </div>
+        <table class="rm-tbl rm-board" id="rxn-count-board">
+          <thead><tr><th scope="col">计数板</th><th scope="col">反应前</th><th scope="col" id="rxn-count-now-h">现在</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="rm-note" id="rxn-count-sum" hidden>分子个数可能变多、变少或不变；原子的种类、个数都不变。</p>
+      </div>
+      <div class="rm-qans" id="qz-count-ans"></div>
+    </section>
+
+    <!-- 情境 type：物质类别与反应类型 -->
+    <section class="rm-panel" id="rxn-type" data-task="type" role="tabpanel" aria-labelledby="rxn-tab-type" hidden>
+      <p class="rm-lead">先给每种物质选<b>单质</b>或<b>化合物</b>，再选反应类型，点「核对」。</p>
+      <div class="card rm-stage" id="rxn-type-stage">
+        <div class="rm-seg" role="group" aria-label="选反应">
+          <button type="button" data-rm-type-rx="tail" aria-pressed="true">尾气转化</button>
+          <button type="button" data-rm-type-rx="nh3" aria-pressed="false">合成氨</button>
+          <button type="button" data-rm-type-rx="water" aria-pressed="false">电解水</button>
+          <button type="button" data-rm-type-rx="meth" aria-pressed="false">二氧化碳制甲醇</button>
+          <button type="button" data-rm-type-rx="ccuo" aria-pressed="false">木炭还原氧化铜</button>
+        </div>
+        <div class="rm-fig" id="rxn-type-fig"></div>
+        <p class="rm-legend" id="rxn-type-legend"></p>
+        <p class="rm-note" id="rxn-type-cnote" hidden>木炭、铜由原子直接构成，一个球表示一个原子；氧化铜画成一对，只表示原子个数比。</p>
+        <p class="rm-note" id="rxn-type-mnote" hidden></p>
+        <p class="rm-eqsmall" id="rxn-type-eq"></p>
+        <h3 class="rm-h">第 1 步：单质还是化合物？</h3>
+        <div class="rm-kinds" id="rxn-type-kinds"></div>
+        <h3 class="rm-h">第 2 步：属于哪种反应？</h3>
+        <div class="rm-types" role="group" aria-label="反应类型">
+          <button type="button" class="rm-btn" data-rm-type="combine" aria-pressed="false">化合反应</button>
+          <button type="button" class="rm-btn" data-rm-type="decompose" aria-pressed="false">分解反应</button>
+          <button type="button" class="rm-btn" data-rm-type="displace" aria-pressed="false">置换反应</button>
+          <button type="button" class="rm-btn" data-rm-type="exchange" aria-pressed="false">复分解反应</button>
+          <button type="button" class="rm-btn" data-rm-type="none" aria-pressed="false">都不是</button>
+        </div>
+        <div class="rm-acts"><button type="button" class="rm-btn rm-btn-pri" data-rm-check disabled>核对</button></div>
+        <div class="rm-res" id="rxn-type-res" hidden aria-live="polite"></div>
+        <p class="rm-note" id="rxn-type-tally"></p>
+      </div>
+    </section>
+
+    <section class="rm-sec" aria-labelledby="rm-h-more">
+      <div class="section-head">
+        <h2 id="rm-h-more">练一练</h2>
+        <span class="section-note">换几个情境，检验同样的想法</span>
+      </div>
+      <details class="qz-practice rm-practice" id="rxn-practice">
+        <summary>理解测试（9 题）</summary>
+        <div class="rm-more" id="rxn-more"></div>
+      </details>
+      <p class="rm-check-row"><a class="qz-check-link rm-check" href="../check.html?m=cm&amp;t=pre">做小测（前测 / 后测）→</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">ABS-LAB · Authors: Wenzheng Wang · Hang Li</footer>
+
+  <script src="../shared/svgkit.js"></script>
+  <script src="../shared/quiz/core.js"></script>
+  <script src="../shared/quiz/engine.js"></script>
+  <script src="js/micro-model.js"></script>
+  <script src="js/reaction-micro.js"></script>
+  <script src="../shared/linker.js" data-mode="lab" data-lab="rxn"></script>
+</body>
+</html>

@@ -82,10 +82,11 @@ OFFLINE_PAGES = [
 # 第 1 批 A 之后是物理 49 / 50、化学 4 / 7、数学 12；第 1 批 B 新增的关联（任务书 1B 第 7.2 节）让数学 +4、化学 +11
 # 第 2 批 A 又新增了 49 条关联（任务书 2A 第 7.2 节）：物理 +18（操作清单卡片）、化学 +17（操作清单卡片）、
 # 生物 +14（gene-*、inquiry-*）；第 1 批 B 之后是物理 49 / 50、化学 15 / 18、生物 13
+# 第 2 批 B 又新增了 32 条关联（任务书 2B 第 7.2 节）：化学 +21（rxn-*、gas-*）、数学 +11（extr-*）；第 2 批 A 之后是化学 32 / 35、数学 16
 BASELINE = {
     "physics": {"default": 67, "hs": 68},
-    "chemistry": {"default": 32, "hs": 35},
-    "math": {"default": 16, "hs": None},
+    "chemistry": {"default": 53, "hs": 56},
+    "math": {"default": 27, "hs": None},
     "biology": {"default": 27, "hs": None},
 }
 # 任务书 6.6 节新增的关联：知识点 → 实验 target

@@ -61,6 +61,20 @@
         <div data-lk-lab="solute"></div>
         <div class="portal-foot"><span id="hub-solute">取样 · 预测 · 探究</span><span>进入 →</span></div>
       </a>
+      <a class="portal-card" href="reaction-micro.html">
+        <div class="portal-top"><div class="portal-icon">⚛️</div><span class="badge badge-live">初中</span></div>
+        <h3>微观反应示意图</h3>
+        <p>划掉没参加反应的分子、写出方程式；看分子拆成原子再重新组合：分子个数会变，原子不变。</p>
+        <div data-lk-lab="rxn"></div>
+        <div class="portal-foot"><span id="hub-rxn">读图 · 预测 · 分类</span><span>进入 →</span></div>
+      </a>
+      <a class="portal-card" href="gas-lab.html">
+        <div class="portal-top"><div class="portal-icon coral">🫧</div><span class="badge badge-live">初中</span></div>
+        <h3>气体制取装置</h3>
+        <p>按药品选发生装置，按密度和溶解性选收集方法；多功能瓶到底从长管进还是短管进。</p>
+        <div data-lk-lab="gas"></div>
+        <div class="portal-foot"><span id="hub-gas">选装置 · 预测 · 多功能瓶</span><span>进入 →</span></div>
+      </a>
       <a class="portal-card" href="lab-exam.html">
         <div class="portal-top"><div class="portal-icon sun">📋</div><span class="badge badge-live">初中</span></div>
         <h3>实验操作考试清单</h3>
@@ -96,6 +110,10 @@
         if (sb) sb.textContent = s.solubDone ? "已完成 " + s.solubDone + " / " + (s.solubTotal || 3) : "拖动 · 预测 · 看析出";
         var su = document.getElementById("hub-solute");
         if (su) su.textContent = s.soluteDone ? "已完成 " + s.soluteDone + " / " + (s.soluteTotal || 2) : "取样 · 预测 · 探究";
+        var rx = document.getElementById("hub-rxn");
+        if (rx) rx.textContent = s.rxnDone ? "已完成 " + s.rxnDone + " / " + (s.rxnTotal || 3) : "读图 · 预测 · 分类";
+        var gs = document.getElementById("hub-gas");
+        if (gs) gs.textContent = s.gasDone ? "已完成 " + s.gasDone + " / " + (s.gasTotal || 3) : "选装置 · 预测 · 多功能瓶";
         var lx = document.getElementById("hub-lx");
         if (lx) lx.textContent = "会了 " + (s.labCDone || 0) + " / " + (s.labCTotal || 0);
       }

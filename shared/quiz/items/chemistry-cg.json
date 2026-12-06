@@ -1,0 +1,1008 @@
+{
+  "v": 1,
+  "items": [
+    {
+      "id": "c-cg-poe",
+      "subject": "chemistry",
+      "module": "cg",
+      "kp": [
+        "chemistry:u2-k7",
+        "chemistry:u6-k5"
+      ],
+      "type": "predict",
+      "level": "junior",
+      "context": "装满水的瓶子收集氧气",
+      "retest": false,
+      "page": "chemistry/gas-lab.html",
+      "widget": "cg-bottle",
+      "stem": "用一个装满水的多功能瓶收集氧气。瓶塞上有一长一短两根导管：长管伸到接近瓶底，短管刚穿过瓶塞。先预测：氧气应该从哪根管进？",
+      "ask": "选出你的预测",
+      "figures": [
+        {
+          "view": [
+            0,
+            10,
+            0,
+            12.4
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "pad": 10,
+          "maxHeight": 260,
+          "alt": "多功能瓶，装满水：瓶塞上一长一短两根导管，长管伸到接近瓶底，短管刚穿过瓶塞",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  2,
+                  0.6
+                ],
+                [
+                  8,
+                  0.6
+                ],
+                [
+                  8,
+                  7
+                ],
+                [
+                  6.8,
+                  7.6
+                ],
+                [
+                  3.2,
+                  7.6
+                ],
+                [
+                  2,
+                  7
+                ]
+              ],
+              "color": "blue"
+            },
+            {
+              "t": "segment",
+              "a": [
+                3.2,
+                7.6
+              ],
+              "b": [
+                6.8,
+                7.6
+              ],
+              "color": "blue",
+              "width": 2
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  3.6,
+                  8.6
+                ],
+                [
+                  3.6,
+                  7.8
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  2,
+                  0.6
+                ],
+                [
+                  8,
+                  0.6
+                ],
+                [
+                  8,
+                  7
+                ],
+                [
+                  6.4,
+                  7.8
+                ],
+                [
+                  6.4,
+                  8.6
+                ]
+              ],
+              "color": "ink",
+              "width": 2.5
+            },
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  3.35,
+                  9.2
+                ],
+                [
+                  6.65,
+                  9.2
+                ],
+                [
+                  6.4,
+                  7.9
+                ],
+                [
+                  3.6,
+                  7.9
+                ]
+              ],
+              "color": "muted"
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  0.5,
+                  10.4
+                ],
+                [
+                  4.3,
+                  10.4
+                ],
+                [
+                  4.3,
+                  1.3
+                ]
+              ],
+              "color": "ink",
+              "width": 3
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  5.7,
+                  7.3
+                ],
+                [
+                  5.7,
+                  10.4
+                ],
+                [
+                  9.5,
+                  10.4
+                ]
+              ],
+              "color": "ink",
+              "width": 3
+            },
+            {
+              "t": "text",
+              "at": [
+                1.5,
+                10.4
+              ],
+              "s": "长管",
+              "pos": "s"
+            },
+            {
+              "t": "text",
+              "at": [
+                8.5,
+                10.4
+              ],
+              "s": "短管",
+              "pos": "s"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "长管进",
+            "mc": "alwayslongin"
+          },
+          {
+            "id": "b",
+            "text": "短管进"
+          },
+          {
+            "id": "c",
+            "text": "哪根都行"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": null,
+      "confidence": true,
+      "explain": {
+        "prompt": "用一句话说一说：这次为什么从短管进？",
+        "min": 6
+      },
+      "feedback": {
+        "ref": "氧气不易溶于水，进到瓶里会聚在上方，把水往下压，水只能从伸到瓶底的长管排出，所以气体短管进、水从长管出。从长管进时，气体从底部冒上来又从短管跑掉，水排不出去。"
+      }
+    },
+    {
+      "id": "c-cg-tt-gen",
+      "subject": "chemistry",
+      "module": "cg",
+      "kp": [
+        "chemistry:u2-k7",
+        "chemistry:u6-k5"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "过氧化氢制氧气选装置",
+      "retest": true,
+      "page": "chemistry/gas-lab.html",
+      "widget": null,
+      "stem": "用过氧化氢溶液和二氧化锰制取氧气，发生装置应选？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "固体加热型（试管口略向下倾斜，用酒精灯加热）",
+            "mc": "gasdecidesgen"
+          },
+          {
+            "id": "b",
+            "text": "固液常温型（锥形瓶 + 长颈漏斗）"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "制氧气要用加热的装置",
+            "mc": "gasdecidesgen"
+          },
+          {
+            "id": "r2",
+            "text": "看反应物的状态和反应条件"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "过氧化氢溶液是液体、二氧化锰是固体，常温下就能反应，用固液常温型。用高锰酸钾制氧气才用固体加热型。发生装置由反应物的状态和反应条件决定，不由要制的气体决定。"
+      }
+    },
+    {
+      "id": "c-cg-tt-updown",
+      "subject": "chemistry",
+      "module": "cg",
+      "kp": [
+        "chemistry:u6-k5"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "收集二氧化碳的方法",
+      "retest": true,
+      "page": "chemistry/gas-lab.html",
+      "widget": null,
+      "stem": "实验室收集二氧化碳，一般用哪种方法？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "向下排空气法",
+            "mc": "airmethodflip"
+          },
+          {
+            "id": "b",
+            "text": "排水法"
+          },
+          {
+            "id": "c",
+            "text": "向上排空气法"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "先比较气体和空气的密度，再看气体能不能溶于水"
+          },
+          {
+            "id": "r2",
+            "text": "密度比空气大的气体往下沉，所以用向下排空气法",
+            "mc": "airmethodflip"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "二氧化碳密度比空气大、能溶于水，一般用向上排空气法：集气瓶口向上，二氧化碳沉到瓶底，把空气从瓶口赶出去。「向上」「向下」说的是瓶口的朝向。"
+      }
+    },
+    {
+      "id": "c-cg-tt-funnel",
+      "subject": "chemistry",
+      "module": "cg",
+      "kp": [
+        "chemistry:u6-k5",
+        "chemistry:u2-k7"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "长颈漏斗换成分液漏斗",
+      "retest": true,
+      "page": "chemistry/gas-lab.html",
+      "widget": null,
+      "stem": "用过氧化氢溶液和二氧化锰制氧气，想控制反应速率、得到平稳的气流，把长颈漏斗换成分液漏斗。这样做对吗？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "对"
+          },
+          {
+            "id": "b",
+            "text": "不用换，长颈漏斗也能控制反应速率",
+            "mc": "funnelcontrol"
+          },
+          {
+            "id": "c",
+            "text": "不对，应该改用带多孔隔板的装置"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "两种漏斗都能往瓶里加液体，作用一样",
+            "mc": "funnelcontrol"
+          },
+          {
+            "id": "r2",
+            "text": "分液漏斗有活塞，可以控制液体滴加的速率"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "长颈漏斗没有活塞，液体加进去就收不回来；分液漏斗的活塞能控制滴加速率，从而控制反应速率。多孔隔板装置用于块状固体，能控制反应的发生和停止；二氧化锰是粉末，会漏下去。"
+      }
+    },
+    {
+      "id": "c-cg-tt-h2bottle",
+      "subject": "chemistry",
+      "module": "cg",
+      "kp": [
+        "chemistry:u4-k5",
+        "chemistry:u6-k5"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "用空瓶收集氢气",
+      "retest": true,
+      "page": "chemistry/gas-lab.html",
+      "widget": null,
+      "stem": "用一个瓶里是空气的多功能瓶（一长一短两根导管）收集氢气，氢气应从哪根管进？",
+      "figures": [
+        {
+          "view": [
+            0,
+            10,
+            0,
+            12.4
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "pad": 10,
+          "maxHeight": 260,
+          "alt": "多功能瓶，瓶里是空气：瓶塞上一长一短两根导管，长管伸到接近瓶底，短管刚穿过瓶塞",
+          "items": [
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  3.6,
+                  8.6
+                ],
+                [
+                  3.6,
+                  7.8
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  2,
+                  0.6
+                ],
+                [
+                  8,
+                  0.6
+                ],
+                [
+                  8,
+                  7
+                ],
+                [
+                  6.4,
+                  7.8
+                ],
+                [
+                  6.4,
+                  8.6
+                ]
+              ],
+              "color": "ink",
+              "width": 2.5
+            },
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  3.35,
+                  9.2
+                ],
+                [
+                  6.65,
+                  9.2
+                ],
+                [
+                  6.4,
+                  7.9
+                ],
+                [
+                  3.6,
+                  7.9
+                ]
+              ],
+              "color": "muted"
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  0.5,
+                  10.4
+                ],
+                [
+                  4.3,
+                  10.4
+                ],
+                [
+                  4.3,
+                  1.3
+                ]
+              ],
+              "color": "ink",
+              "width": 3
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  5.7,
+                  7.3
+                ],
+                [
+                  5.7,
+                  10.4
+                ],
+                [
+                  9.5,
+                  10.4
+                ]
+              ],
+              "color": "ink",
+              "width": 3
+            },
+            {
+              "t": "text",
+              "at": [
+                1.5,
+                10.4
+              ],
+              "s": "长管",
+              "pos": "s"
+            },
+            {
+              "t": "text",
+              "at": [
+                8.5,
+                10.4
+              ],
+              "s": "短管",
+              "pos": "s"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "短管进"
+          },
+          {
+            "id": "b",
+            "text": "长管进",
+            "mc": "alwayslongin"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "先比较氢气和空气的密度：气体聚在瓶的哪一头，空气就从另一头被赶出去"
+          },
+          {
+            "id": "r2",
+            "text": "用这种瓶子时，气体都是长管进、短管出",
+            "mc": "alwayslongin"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "氢气密度比空气小，进到瓶里聚在上方，把空气往下压，空气从伸到瓶底的长管排出，所以短管进、长管出。收集二氧化碳（比空气重）才是长管进。"
+      }
+    },
+    {
+      "id": "c-cg-tt-dry",
+      "subject": "chemistry",
+      "module": "cg",
+      "kp": [
+        "chemistry:u10-k3",
+        "chemistry:u2-k7"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "用浓硫酸干燥氧气",
+      "retest": true,
+      "page": "chemistry/gas-lab.html",
+      "widget": null,
+      "stem": "用盛有浓硫酸的多功能瓶干燥氧气，氧气应怎样通入？",
+      "figures": [
+        {
+          "view": [
+            0,
+            10,
+            0,
+            12.4
+          ],
+          "aspect": "equal",
+          "axes": null,
+          "pad": 10,
+          "maxHeight": 260,
+          "alt": "多功能瓶，装有浓硫酸：瓶塞上一长一短两根导管，长管伸到接近瓶底，短管刚穿过瓶塞",
+          "items": [
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  2,
+                  0.6
+                ],
+                [
+                  8,
+                  0.6
+                ],
+                [
+                  8,
+                  4.2
+                ],
+                [
+                  2,
+                  4.2
+                ]
+              ],
+              "color": "sun"
+            },
+            {
+              "t": "segment",
+              "a": [
+                2,
+                4.2
+              ],
+              "b": [
+                8,
+                4.2
+              ],
+              "color": "sun",
+              "width": 2
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  3.6,
+                  8.6
+                ],
+                [
+                  3.6,
+                  7.8
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  2,
+                  0.6
+                ],
+                [
+                  8,
+                  0.6
+                ],
+                [
+                  8,
+                  7
+                ],
+                [
+                  6.4,
+                  7.8
+                ],
+                [
+                  6.4,
+                  8.6
+                ]
+              ],
+              "color": "ink",
+              "width": 2.5
+            },
+            {
+              "t": "polygon",
+              "pts": [
+                [
+                  3.35,
+                  9.2
+                ],
+                [
+                  6.65,
+                  9.2
+                ],
+                [
+                  6.4,
+                  7.9
+                ],
+                [
+                  3.6,
+                  7.9
+                ]
+              ],
+              "color": "muted"
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  0.5,
+                  10.4
+                ],
+                [
+                  4.3,
+                  10.4
+                ],
+                [
+                  4.3,
+                  1.3
+                ]
+              ],
+              "color": "ink",
+              "width": 3
+            },
+            {
+              "t": "polyline",
+              "pts": [
+                [
+                  5.7,
+                  7.3
+                ],
+                [
+                  5.7,
+                  10.4
+                ],
+                [
+                  9.5,
+                  10.4
+                ]
+              ],
+              "color": "ink",
+              "width": 3
+            },
+            {
+              "t": "text",
+              "at": [
+                1.5,
+                10.4
+              ],
+              "s": "长管",
+              "pos": "s"
+            },
+            {
+              "t": "text",
+              "at": [
+                8.5,
+                10.4
+              ],
+              "s": "短管",
+              "pos": "s"
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "短管进、长管出"
+          },
+          {
+            "id": "b",
+            "text": "长管进、短管出"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "这种瓶子都是长管进、短管出",
+            "mc": "alwayslongin"
+          },
+          {
+            "id": "r2",
+            "text": "气体要从浓硫酸里穿过，才能被吸收水分；从短管进会把浓硫酸从长管压出去"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "浓硫酸有吸水性，可以作干燥剂。洗气时气体从长管进、穿过液体，再从短管出。理由要选对：这次长管进是因为要穿过液体，不是因为「总是长管进」。"
+      }
+    },
+    {
+      "id": "c-cg-tt-co2reuse",
+      "subject": "chemistry",
+      "module": "cg",
+      "kp": [
+        "chemistry:u6-k5",
+        "chemistry:u2-k7"
+      ],
+      "type": "twotier",
+      "level": "junior",
+      "context": "制二氧化碳的装置能不能制氧气",
+      "retest": true,
+      "page": "chemistry/gas-lab.html",
+      "widget": null,
+      "stem": "制二氧化碳用的固液常温型装置（锥形瓶 + 长颈漏斗），能不能用来制氧气？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "不能：氧气要加热才能制取",
+            "mc": "gasdecidesgen"
+          },
+          {
+            "id": "b",
+            "text": "能：装入高锰酸钾"
+          },
+          {
+            "id": "c",
+            "text": "能：装入过氧化氢溶液和二氧化锰"
+          }
+        ],
+        "correct": "c"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "每种气体都有固定的发生装置",
+            "mc": "gasdecidesgen"
+          },
+          {
+            "id": "r2",
+            "text": "发生装置只看反应物的状态和反应条件，和生成什么气体无关"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "过氧化氢溶液和二氧化锰在常温下反应，正好用固液常温型；高锰酸钾要加热，不能用这套装置。"
+      }
+    },
+    {
+      "id": "c-cg-tr-nh3",
+      "subject": "chemistry",
+      "module": "cg",
+      "kp": [
+        "chemistry:u6-k5",
+        "chemistry:u2-k7"
+      ],
+      "type": "transfer",
+      "level": "junior",
+      "context": "加热两种固体制氨气",
+      "retest": true,
+      "page": "chemistry/gas-lab.html",
+      "widget": null,
+      "stem": "实验室常用加热氯化铵和熟石灰两种固体的混合物制取氨气（NH₃）。氨气极易溶于水，密度比空气小。应选择的发生装置和收集方法是？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "固液常温型，向下排空气法"
+          },
+          {
+            "id": "b",
+            "text": "固体加热型，向下排空气法"
+          },
+          {
+            "id": "c",
+            "text": "固体加热型，排水法"
+          },
+          {
+            "id": "d",
+            "text": "固体加热型，向上排空气法",
+            "mc": "airmethodflip"
+          }
+        ],
+        "correct": "b"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "发生装置看反应物的状态和反应条件，收集方法看密度和溶解性"
+          },
+          {
+            "id": "r2",
+            "text": "比空气轻的气体会往上跑，要用向上排空气法把它接住",
+            "mc": "airmethodflip"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "两种固体加热，用固体加热型（和高锰酸钾制氧气的装置一样）。氨气极易溶于水，不能用排水法；比空气轻，用向下排空气法（瓶口向下）。"
+      }
+    },
+    {
+      "id": "c-cg-tr-h2",
+      "subject": "chemistry",
+      "module": "cg",
+      "kp": [
+        "chemistry:u4-k5",
+        "chemistry:u6-k5",
+        "chemistry:u10-k3"
+      ],
+      "type": "transfer",
+      "level": "junior",
+      "context": "制取并收集干燥的氢气",
+      "retest": true,
+      "page": "chemistry/gas-lab.html",
+      "widget": null,
+      "stem": "用锌粒和稀硫酸制取氢气，要得到干燥的氢气，并用瓶里是空气的多功能瓶收集。下列做法正确的是？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "发生装置用长颈漏斗加稀硫酸，能随时控制产生氢气的快慢",
+            "mc": "funnelcontrol"
+          },
+          {
+            "id": "b",
+            "text": "先通过盛浓硫酸的瓶（短管进），再从收集瓶的短管进"
+          },
+          {
+            "id": "c",
+            "text": "先通过盛浓硫酸的瓶（长管进），再从收集瓶的长管进",
+            "mc": "alwayslongin"
+          },
+          {
+            "id": "d",
+            "text": "先通过盛浓硫酸的瓶（长管进），再从收集瓶的短管进"
+          }
+        ],
+        "correct": "d"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "这种瓶子都是长管进",
+            "mc": "alwayslongin"
+          },
+          {
+            "id": "r2",
+            "text": "洗气看「气体要穿过液体」，收集看「气体聚在瓶的哪一头」"
+          }
+        ],
+        "correct": "r2"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "干燥时长管进，让氢气穿过浓硫酸；收集时氢气比空气轻，聚在上方，从短管进、空气从长管排出。长颈漏斗不能控制反应速率，要换成分液漏斗。用排水法收集得到的氢气会带水蒸气，不干燥。"
+      }
+    },
+    {
+      "id": "c-cg-inv",
+      "subject": "chemistry",
+      "module": "cg",
+      "kp": [
+        "chemistry:u6-k5"
+      ],
+      "type": "inverse",
+      "level": "junior",
+      "context": "由收集方法反推气体的性质",
+      "retest": true,
+      "page": "chemistry/gas-lab.html",
+      "widget": null,
+      "stem": "某气体既能用排水法收集，也能用向下排空气法收集。由此可以推断这种气体？",
+      "figures": [],
+      "answer": {
+        "options": [
+          {
+            "id": "a",
+            "text": "难溶（或不易溶）于水，密度比空气小"
+          },
+          {
+            "id": "b",
+            "text": "易溶于水，密度比空气大"
+          },
+          {
+            "id": "c",
+            "text": "难溶于水，密度比空气大",
+            "mc": "airmethodflip"
+          }
+        ],
+        "correct": "a"
+      },
+      "reason": {
+        "options": [
+          {
+            "id": "r1",
+            "text": "想一想瓶口朝下时，气体要留在瓶里，它得比空气轻还是重"
+          },
+          {
+            "id": "r2",
+            "text": "「向下」说明气体往下沉，比空气重",
+            "mc": "airmethodflip"
+          }
+        ],
+        "correct": "r1"
+      },
+      "confidence": true,
+      "explain": null,
+      "feedback": {
+        "ref": "能用排水法，说明难溶或不易溶于水；瓶口向下还能收集，说明气体聚在瓶的上部（瓶底一侧），比空气轻。氢气就是这样的气体。"
+      }
+    }
+  ]
+}

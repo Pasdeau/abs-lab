@@ -140,6 +140,9 @@
       chem_solute_tasks: { curve: false, spoil: false },
       bio_gene_tasks: { cross: false, sim: false, sex: false },
       bio_inquiry_tasks: { seed: false, pillbug: false, saliva: false },
+      chem_micro_tasks: { read: false, count: false, type: false },
+      chem_gas_tasks: { pick: false, collect: false, bottle: false },
+      math_extr_tasks: { mirror: false, perp: false, circle: false },
       lab_exam_p_done: {},
       lab_exam_c_done: {},
       lab_exam_log: { p: {}, c: {} },
@@ -562,6 +565,15 @@
       var inquiryTasks = data.bio_inquiry_tasks || {};
       var inquiryDone = ["seed", "pillbug", "saliva"].filter(function (k) { return !!inquiryTasks[k]; }).length;
 
+      var rxnTasks = data.chem_micro_tasks || {};
+      var rxnDone = ["read", "count", "type"].filter(function (k) { return !!rxnTasks[k]; }).length;
+
+      var gasTasks = data.chem_gas_tasks || {};
+      var gasDone = ["pick", "collect", "bottle"].filter(function (k) { return !!gasTasks[k]; }).length;
+
+      var extrTasks = data.math_extr_tasks || {};
+      var extrDone = ["mirror", "perp", "circle"].filter(function (k) { return !!extrTasks[k]; }).length;
+
       // 实验操作考试清单：「会了」= 排序自测在至少 2 个不同的日期全对过（同 shared/labexam-core.js 的 level 3）
       var labLog = data.lab_exam_log || {};
       function countLab(sub) {
@@ -602,6 +614,12 @@
         geneTotal: 3,
         inquiryDone: inquiryDone,
         inquiryTotal: 3,
+        rxnDone: rxnDone,
+        rxnTotal: 3,
+        gasDone: gasDone,
+        gasTotal: 3,
+        extrDone: extrDone,
+        extrTotal: 3,
         labPDone: countLab("p"),
         labPTotal: LABEXAM_TOTAL.p,
         labCDone: countLab("c"),
