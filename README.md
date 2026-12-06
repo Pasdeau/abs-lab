@@ -400,15 +400,15 @@ python3 tests/e2e_batch2b.py       # 第 2 批 B 的端到端（自己启动 dev
 
 | 模块 | 在哪里 | 模型 | 题库（module） | 预测关卡（部件 id） |
 | --- | --- | --- | --- | --- |
-| C-M 微观反应示意图 | `chemistry/reaction-micro.html`（情境 read 读图写方程式、count 分子变了原子没变、type 物质类别与反应类型；进度键 `chem_micro_tasks`） | `chemistry/js/micro-model.js`（`window.ABSChemMicro`：反应表、原子计数、strip 划掉剩余分子、最简整数比、质量比、物质类别与基本反应类型、示意图 layout / figure） | `chemistry-cm.json`（cm） | 外部部件 `cm-count` |
+| C-M 微观反应示意图 | `chemistry/reaction-micro.html`（情境 read 读图配平、count 数分子和原子、type 判断反应类型；进度键 `chem_micro_tasks`） | `chemistry/js/micro-model.js`（`window.ABSChemMicro`：反应表、原子计数、strip 划掉剩余分子、最简整数比、质量比、物质类别与基本反应类型、示意图 layout / figure） | `chemistry-cm.json`（cm） | 外部部件 `cm-count` |
 | C-G 气体制取装置 | `chemistry/gas-lab.html`（情境 pick 选发生装置、collect 选收集方法、bottle 多功能瓶；进度键 `chem_gas_tasks`） | `chemistry/js/gas-model.js`（`window.ABSChemGas`：药品与发生装置、气体与收集方法、多功能瓶 4 种用法 × 2 根管、bottleFigure / resultFigure） | `chemistry-cg.json`（cg） | 外部部件 `cg-bottle` |
-| M3 最短路径与最值 | `math/extremum.html`（情境 mirror 将军饮马、perp 垂线段最短、circle 隐藏的圆，各两个小场景；进度键 `math_extr_tasks`） | `math/js/extremum-model.js`（`window.ABSMathExtr`：六个小场景的取值函数和最小值、diameterMin、lineCircleMin、题图 figures） | `math-m3.json`（m3） | 外部部件 `m3-circle` |
+| M3 最短路径与最值 | `math/extremum.html`（情境 mirror 将军饮马、perp 垂线段最短、circle 动点的路线，各两个小场景；进度键 `math_extr_tasks`） | `math/js/extremum-model.js`（`window.ABSMathExtr`：六个小场景的取值函数和最小值、diameterMin、lineCircleMin、题图 figures） | `math-m3.json`（m3） | 外部部件 `m3-circle` |
 
 - 三个页面的结构照溶解度页、二次函数页：标签页切换情境（`section[data-task]`），`?task=` 打开对应情境，`#qz-<题目 id>` 定位到题；页面下方是练一练（9 题）和「做小测（前测 / 后测）→」；linker 用 lab 模式（`data-lab` 分别是 `rxn`、`gas`、`extr`）在每个情境里反向列出对应的知识点。
 - 化学页只写初中课本的说法（化学计量数、相对分子质量、发生装置、收集装置、排水法、向上 / 向下排空气法），化学式用 Unicode 下标，比写「∶」；方程式在页面上照导图 `E()` 的样式把条件写在等号上方（两个条件时第二个写在下方），题目文字里写成「=条件=」。本批没有高中小框。
 - 微观页：read 里点反应后方框里的分子可以划掉反应前后都有的剩余分子；count 是预测关卡（尾气 2CO + 2NO 的分子数 4 → 3）；type 先给每种物质选单质 / 化合物再选反应类型。氨气燃烧只出现在迁移题里，不上页面。
-- 气体页：多功能瓶的预测关卡是「装满水 + O₂」从哪根管进；装置图是自己画的简化示意，不照搬课本或试卷插图；开了「减少动画」时瓶里的动画直接画到终态。
-- 最值页：拖动点读数保留两位小数，「就是这里」在不超过最小值 + 0.02 时算找到；「作对称点」「显示隐藏的圆」「连 CO」是作图按钮；「隐圆」只以「隐藏的圆（解题时常叫『隐圆』）」出现。
+- 气体页：多功能瓶的预测关卡是「装满水 + O₂」从哪根管进；装置图是自己画的简化示意，不照搬课本或试卷插图；开了「减少动画」时瓶里的动画直接画到终态。澄清石灰水是用来检验 CO₂ 的：任务清单里「澄清石灰水」只在通 CO₂ 且长管进（做对）时打勾，O₂、H₂ 长管进虽然也对（石灰水不变浑浊），但不算；NH₃ 不论长管、短管都被石灰水吸收（「氨气极易溶于水，通入石灰水会被吸收，石灰水也不会变浑浊。」）。
+- 最值页：拖动点读数保留两位小数，「就是这里」在不超过最小值 + 0.02 时算找到；「作对称点」「显示隐藏的圆」「连 CO」是作图按钮；「隐圆」只以「隐藏的圆（解题时常叫『隐圆』）」出现。情境 circle 是「先预测，再动手」：面板上 `data-poe` 为 `before`（预测关卡 m-m3-poe 还没提交过预测，或点了「重新预测」）时，标签页、页头和面板（预测卡片以外）都不出现「圆」字——开头那句、两个「显示隐藏的圆」、「连 CO」（类 `ex-after-poe`）和 linker 的「对应知识点」都不显示；提交预测以后（包括以前做过、重新打开页面）是 `after`，照常显示。
 - 测试钩子（只给端到端测试用，只读）：微观页 `window.__rxn`（`tab()`、`show(k)`、`tasks()`、`gate()`、`more()`、`read()`、`count()`、`type()`），气体页 `window.__gas`（`tab()`、`show(k)`、`tasks()`、`gate()`、`more()`、`pick()`、`collect()`、`bottle()`），最值页 `window.__extr`（`tab()`、`show()`、`scene()`、`pick(sk)`、`get(sk)`、`set(sk, v)`、`here(sk)`、`board(sk)`、`fnBoard()`、`handle(sk)`、`found()`、`tasks()`、`gate()`、`more()`；sk 是 river、square、point、rect、right、fold）。
 
 ---
