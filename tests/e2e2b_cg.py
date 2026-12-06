@@ -13,10 +13,8 @@
     cg_mobile    手机流程（8.C 第 4 条）：pick、collect、bottle 逐步照做，三个任务都完成
     cg_words     界面用词：渲染出来的文字里不出现高中化学的说法
     cg_links     #qz- 深链、linker lab 模式的反向知识点、页面信息、「减少动画」、820 / 1280 px 无横向滚动
+    cg_lime      第 2 批 B 补丁：澄清石灰水只认 CO₂（O₂ 长管进不算做对）；NH₃ 通入石灰水被吸收
 场景函数只用 R（Runner）：地址从 R.url() 取，不依赖端口常量。截图放 tests/__out__/e2e2b_cg_*.png（不提交）。
-
-题库索引 shared/quiz/index.json 由 tools/build-index.py 按全部题库生成；并行开发时别的模块的题库还没写好，索引可能还没有
-items/chemistry-cg.json。为了不依赖别的模块，每个上下文都把读到的 index.json 补上这一项（已经有就原样返回，集成后不起作用）。
 """
 
 import argparse
@@ -39,32 +37,12 @@ from urllib.parse import urlparse  # noqa: E402
 
 PAGE = "chemistry/gas-lab.html"
 QID = "c-cg-poe"
-CG_FILE = "items/chemistry-cg.json"
 FORBIDDEN_CHEM = ["物质的量", "mol", "摩尔", "离子方程式", "电离", "氧化剂", "还原剂", "化合价升降"]
 EXPLAIN = "氧气聚在瓶的上方把水从长管压出去"
 
 
-def patch_index(ctx):
-    """index.json 里还没有 C-G 题库时补上（只在测试里，见文件开头说明）。"""
-    def handler(route):
-        try:
-            resp = route.fetch()
-            data = resp.json()
-            files = data.get("files") if isinstance(data, dict) else None
-            if isinstance(files, list) and CG_FILE not in files:
-                files.append(CG_FILE)
-                route.fulfill(response=resp, json=data)
-                return
-            route.fulfill(response=resp)
-        except Exception:
-            route.continue_()
-    ctx.route("**/shared/quiz/index.json", handler)
-
-
 def new_ctx(R, mobile=True):
-    ctx = R.new_context(mobile=mobile)
-    patch_index(ctx)
-    return ctx
+    return R.new_context(mobile=mobile)
 
 
 def shot(R, page, label, full=False):
@@ -119,7 +97,6 @@ def sc_cg_offline(R):
         route.continue_()
 
     ctx.route("**/*", route_handler)
-    patch_index(ctx)  # 后注册的先匹配
     for path in (PAGE, "chemistry/index.html", "check.html?m=cg&t=pre"):
         ext, cons, perr, bad, notes = [], [], [], [], []
         cur["ext"] = ext
@@ -368,6 +345,40 @@ def sc_cg_mobile(R):
     no_errors_check(R, "no_page_errors", page)
 
 
+def sc_cg_lime(R):
+    """第 2 批 B 补丁：澄清石灰水只认 CO₂。石灰水 + O₂ 长管进不算「石灰水做对」，石灰水 + CO₂ 长管进才算；
+    石灰水 + NH₃（长管、短管）显示「被吸收」那句，不算做对。"""
+    ctx = new_ctx(R)
+    page = open_gas(R, ctx, PAGE + "?task=bottle")
+    R.require("lime.tab", page.evaluate("() => window.__gas.tab()") == "bottle", "?task=bottle 打开 bottle", page)
+    wait_card(R, page, "#qz-bottle-ans", QID)
+    predict_ext(R, ctx, page, "#qz-bottle-ans", "b", "sure", "lime.")
+
+    def push(mode, g, tube):
+        tap(R, ctx, page, '[data-gas-mode="%s"]' % mode)
+        tap(R, ctx, page, '[data-gas-bgas="%s"]' % g)
+        tap(R, ctx, page, '[data-gas-tube="%s"]' % tube)
+        page.wait_for_timeout(150)
+        return page.evaluate("() => window.__gas.bottle()"), shown_text(page, "#gas-bottle-msg")
+
+    def lime_on():
+        return page.evaluate("() => document.querySelector('#gas-bottle-checks [data-chk=\"lime\"]').classList.contains('is-on')")
+
+    b, msg = push("lime", "O2", "long")
+    R.check("lime.O2_long", b["ok"] is True and b["turbid"] is False and b["checks"]["lime"] is False and not lime_on(),
+            "石灰水 + O₂ 长管进：ok=%s，「%s」；清单「澄清石灰水」=%s" % (b["ok"], msg, b["checks"]["lime"]), page)
+    for tube in ("long", "short"):
+        b, msg = push("lime", "NH3", tube)
+        R.check("lime.NH3_" + tube, b["ok"] is False and b["code"] == "dissolve" and msg == "氨气极易溶于水，通入石灰水会被吸收，石灰水也不会变浑浊。"
+                and b["checks"]["lime"] is False,
+                "石灰水 + NH₃ %s进：code=%s，「%s」" % ("长管" if tube == "long" else "短管", b["code"], msg), page)
+    b, msg = push("lime", "CO2", "long")
+    R.check("lime.CO2_long", b["ok"] is True and b["turbid"] is True and b["checks"]["lime"] is True and lime_on() and "变浑浊" in (msg or ""),
+            "石灰水 + CO₂ 长管进：「%s」；清单「澄清石灰水」=%s" % (msg, b["checks"]["lime"]), page)
+    shot(R, page, "lime_co2")
+    no_errors_check(R, "no_page_errors", page)
+
+
 def sc_cg_words(R):
     """界面用词：气体页在各个状态下渲染出来的文字（含 svg、题目卡片、练一练）里不出现高中化学的说法。"""
     ctx = new_ctx(R)
@@ -445,7 +456,6 @@ def sc_cg_links(R):
 
     # 「减少动画」：气体占的地方、气泡、箭头没有动画，直接显示结果
     ctx2 = R.new_context(mobile=True, extra={"reduced_motion": "reduce"})
-    patch_index(ctx2)
     p2 = open_gas(R, ctx2)
     tab_to(R, ctx2, p2, "bottle")
     wait_card(R, p2, "#qz-bottle-ans", QID)
@@ -466,7 +476,7 @@ def sc_cg_links(R):
     no_errors_check(R, "no_page_errors_motion", p2)
 
 
-SCENARIOS = {"cg_offline": sc_cg_offline, "cg_hit": sc_cg_hit, "cg_mobile": sc_cg_mobile, "cg_words": sc_cg_words, "cg_links": sc_cg_links}
+SCENARIOS = {"cg_offline": sc_cg_offline, "cg_hit": sc_cg_hit, "cg_mobile": sc_cg_mobile, "cg_words": sc_cg_words, "cg_links": sc_cg_links, "cg_lime": sc_cg_lime}
 
 
 class Runner(B.Runner):

@@ -13,6 +13,7 @@
   cm_mobile     第 3 条：read / count / type 的手机流程（390 × 844 触屏，逐步照做）；
   cm_words      第 10 条：微观页渲染后的文字（三个情境都走一遍、练一练展开）不出现禁用词；
   cm_closed     第 6 条：新账号预测关卡选 a +「有把握」→ 错题本 mc-moleculecount；第二天 review.html 出的是这个标签的重测题。
+  cm_tabs       第 2 批 B 补丁：390 px 时三个标签页的新名字、大字各占一行；?task=count 照常。
 Runner 和页面操作的小函数从 tests/e2e_batch1b.py 引入（那个文件的 main 有 __name__ 保护）。截图放 tests/__out__/e2e2b_cm_*.png。
 """
 
@@ -341,6 +342,33 @@ def sc_cm_mobile(R):
     no_errors_check(R, "no_page_errors", page)
 
 
+TAB_NAMES = [("read", "读图配平", "划掉 · 配平"), ("count", "数分子和原子", "拆开 · 重组"), ("type", "判断反应类型", "单质 · 化合物")]
+
+
+def sc_cm_tabs(R):
+    """第 2 批 B 补丁：390 px 宽时三个标签页是新名字，大字各自只占一行（高度不超过一行行高的 1.3 倍）；?task=count 照常打开 count。
+    （任务完成、进度键 chem_micro_tasks 由 cm_mobile 检查。）"""
+    ctx = R.new_context(mobile=True)
+    page = R.new_page(ctx)
+    open_page(R, ctx, page)
+    tabs = page.evaluate("""() => Array.prototype.map.call(document.querySelectorAll('.rm-tab'), function (t) {
+      var b = t.querySelector('b'), sm = t.querySelector('small'), cs = getComputedStyle(b);
+      var lh = parseFloat(cs.lineHeight); if (!(lh > 0)) lh = parseFloat(cs.fontSize) * 1.2;
+      return { task: t.getAttribute('data-tab'), id: t.id, b: b.textContent.trim(), small: sm.textContent.trim(), h: b.getBoundingClientRect().height, lh: lh, w: window.innerWidth }; })""")
+    got = [(t["task"], t["b"], t["small"]) for t in tabs]
+    R.check("tabs.names", got == TAB_NAMES and [t["id"] for t in tabs] == ["rxn-tab-read", "rxn-tab-count", "rxn-tab-type"],
+            "三个标签页：%s" % jd(got), page)
+    one = [t["h"] <= t["lh"] * 1.3 for t in tabs]
+    R.check("tabs.one_line_390", all(one) and tabs and tabs[0]["w"] == 390,
+            "视口 %s px；大字高度 / 行高：%s" % (tabs[0]["w"] if tabs else None, "、".join("%s %.1f/%.1f" % (t["b"], t["h"], t["lh"]) for t in tabs)), page)
+    R.shot(page, "tabs_390")
+    open_page(R, ctx, page, "?task=count")
+    t = page.evaluate("() => ({ tab: window.__rxn.tab(), shown: window.__e2e.isShown(document.getElementById('rxn-count')), sel: document.getElementById('rxn-tab-count').getAttribute('aria-selected') })")
+    R.check("deeplink.count", t["tab"] == "count" and t["shown"] and t["sel"] == "true", "?task=count：%s" % jd(t), page)
+    R.check("no_hscroll", scroll_w(page) <= 390, "scrollWidth=%s" % scroll_w(page), page)
+    no_errors_check(R, "no_page_errors", page)
+
+
 def sc_cm_words(R):
     """界面用词：三个情境的各种状态 + 练一练展开后，渲染文字（含 svg）里不出现禁用词。"""
     ctx = R.new_context(mobile=True)
@@ -416,7 +444,7 @@ def sc_cm_closed(R):
     no_errors_check(R, "no_page_errors", page)
 
 
-SCENARIOS = {"cm_offline": sc_cm_offline, "cm_targets": sc_cm_targets, "cm_mobile": sc_cm_mobile, "cm_words": sc_cm_words, "cm_closed": sc_cm_closed}
+SCENARIOS = {"cm_offline": sc_cm_offline, "cm_targets": sc_cm_targets, "cm_mobile": sc_cm_mobile, "cm_words": sc_cm_words, "cm_closed": sc_cm_closed, "cm_tabs": sc_cm_tabs}
 
 
 def main():
