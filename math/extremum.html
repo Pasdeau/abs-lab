@@ -88,6 +88,10 @@
     .sk-board .ex-tri .sk-stroke { fill-opacity: 0.12; }
     /* 锁定（预测之前）：读数、按钮先不显示，预测选项紧跟在画板下面 */
     .ex-stage.ex-locked .ex-read, .ex-stage.ex-locked .ex-acts, .ex-stage.ex-locked .ex-msg { visibility: hidden; }
+    /* 情境 circle 提交预测以前（data-poe="before"）：会说出答案（圆）的句子和按钮整个不显示，提交过以后照常 */
+    .ex-panel[data-poe="before"] .ex-after-poe { display: none !important; }
+    /* linker.js 放进面板的「对应知识点」（章名「圆」、点与圆的位置关系、圆周角定理……）也等提交预测以后再显示 */
+    .ex-panel[data-poe="before"] .lk-lab { display: none !important; }
 
     /* ---------- 题干、作答区（预测关卡） ---------- */
     .ex-qprompt:empty, .ex-qans:empty { display: none; }
@@ -138,7 +142,7 @@
     <div class="hero-inner">
       <div>
         <h1>最短路径与最值</h1>
-        <p>拖动动点，先找到最小值在哪里，再看为什么：作对称点、垂线段最短、找出隐藏的圆。</p>
+        <p>拖动动点，先找到最小值在哪里，再看为什么：作对称点、垂线段最短、看动点走的路线。</p>
       </div>
       <a class="hero-pill-btn" href="index.html">← 返回数学</a>
     </div>
@@ -153,7 +157,7 @@
         <b>垂线段最短</b><small>点到直线</small><span class="ex-ok" aria-hidden="true">✓</span><span class="ex-sr">（已完成）</span>
       </button>
       <button type="button" class="ex-tab" role="tab" id="ex-tab-circle" data-tab="circle" aria-controls="ex-circle" aria-selected="false" tabindex="-1">
-        <b>隐藏的圆</b><small>动点在圆上</small><span class="ex-ok" aria-hidden="true">✓</span><span class="ex-sr">（已完成）</span>
+        <b>动点的路线</b><small>看它走哪条路</small><span class="ex-ok" aria-hidden="true">✓</span><span class="ex-sr">（已完成）</span>
       </button>
     </div>
 
@@ -248,13 +252,14 @@
       </details>
     </section>
 
-    <!-- 情境 circle：隐藏的圆（正方形里的直角，挂预测关卡 m-m3-poe（外部部件 m3-circle）；折叠） -->
-    <section class="ex-panel" id="ex-circle" data-task="circle" role="tabpanel" aria-labelledby="ex-tab-circle" hidden>
+    <!-- 情境 circle：动点的路线（正方形里的直角，挂预测关卡 m-m3-poe（外部部件 m3-circle）；折叠）。
+         data-poe：before = 还没提交过预测（这时不出现「圆」字，免得剧透），after = 提交过；js/extremum.js 按卡片阶段改 -->
+    <section class="ex-panel" id="ex-circle" data-task="circle" data-poe="before" role="tabpanel" aria-labelledby="ex-tab-circle" hidden>
       <div class="ex-scenes" role="group" aria-label="两个小场景">
         <button type="button" data-scene="right" aria-pressed="true">正方形里的直角<span class="ex-mark" aria-hidden="true">✓</span></button>
         <button type="button" data-scene="fold" aria-pressed="false">折叠<span class="ex-mark" aria-hidden="true">✓</span></button>
       </div>
-      <p class="ex-lead">动点有时走在一个看不见的圆上：隐藏的圆（解题时常叫『隐圆』）。</p>
+      <p class="ex-lead ex-after-poe">动点有时走在一个看不见的圆上：隐藏的圆（解题时常叫『隐圆』）。</p>
       <div class="ex-scene" data-scene-box="right">
         <div class="ex-qprompt" id="qz-circle-prompt"></div>
         <p class="ex-lead">拖动 <b>E</b> 从 D 走向 C（F 跟着走，DE = CF）：AE 与 DF 的交点 <b>P</b> 留下的点像什么？</p>
@@ -265,8 +270,8 @@
             <p class="ex-read" id="ex-right-read">CP ≈ 0.00</p>
             <div class="ex-acts">
               <button type="button" class="ex-btn ex-main" data-ex-here="right">就是这里</button>
-              <button type="button" class="ex-btn" data-ex-circle="right" aria-pressed="false" disabled>显示隐藏的圆</button>
-              <button type="button" class="ex-btn" data-ex-co aria-pressed="false" disabled>连 CO</button>
+              <button type="button" class="ex-btn ex-after-poe" data-ex-circle="right" aria-pressed="false" disabled>显示隐藏的圆</button>
+              <button type="button" class="ex-btn ex-after-poe" data-ex-co aria-pressed="false" disabled>连 CO</button>
             </div>
             <p class="ex-msg" id="ex-right-msg" aria-live="polite"></p>
             <p class="ex-note" id="ex-right-note" hidden>∠APD = 90°，90° 的圆周角所对的弦是直径</p>
@@ -283,14 +288,14 @@
             <p class="ex-read" id="ex-fold-read">A′C ≈ 0.00</p>
             <div class="ex-acts">
               <button type="button" class="ex-btn ex-main" data-ex-here="fold">就是这里</button>
-              <button type="button" class="ex-btn" data-ex-circle="fold" aria-pressed="false">显示隐藏的圆</button>
+              <button type="button" class="ex-btn ex-after-poe" data-ex-circle="fold" aria-pressed="false">显示隐藏的圆</button>
             </div>
             <p class="ex-msg" id="ex-fold-msg" aria-live="polite"></p>
             <p class="ex-note" id="ex-fold-note" hidden>折叠前后 EA′ = EA，A′ 在以 E 为圆心、EA 为半径的圆上</p>
           </div>
         </div>
       </div>
-      <details class="sk-adv ex-adv">
+      <details class="sk-adv ex-adv ex-after-poe">
         <summary>进阶</summary>
         <div class="ex-adv-body">
           <p>为什么 ∠APD = 90°：AD = DC，∠ADE = ∠DCF = 90°，DE = CF，所以 △ADE ≌ △DCF，∠DAE = ∠CDF。∠CDF + ∠ADP = 90°，于是 ∠DAP + ∠ADP = 90°，∠APD = 90°。</p>

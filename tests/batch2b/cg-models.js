@@ -90,7 +90,7 @@ describe("C-G 模型：多功能瓶 bottle(mode, gas, inlet)", function () {
     air: { O2: [[true, "ok"], [false, "escape"]], CO2: [[true, "ok"], [false, "escape"]], H2: [[false, "escape"], [true, "ok"]], NH3: [[false, "escape"], [true, "ok"]] },
     water: { O2: [[false, "escape"], [true, "ok"]], CO2: [[false, "dissolve"], [false, "dissolve"]], H2: [[false, "escape"], [true, "ok"]], NH3: [[false, "dissolve"], [false, "dissolve"]] },
     dry: { O2: [[true, "ok"], [false, "pushout"]], CO2: [[true, "ok"], [false, "pushout"]], H2: [[true, "ok"], [false, "pushout"]], NH3: [[false, "reacts"], [false, "reacts"]] },
-    lime: { O2: [[true, "ok"], [false, "pushout"]], CO2: [[true, "ok"], [false, "pushout"]], H2: [[true, "ok"], [false, "pushout"]], NH3: [[true, "ok"], [false, "pushout"]] }
+    lime: { O2: [[true, "ok"], [false, "pushout"]], CO2: [[true, "ok"], [false, "pushout"]], H2: [[true, "ok"], [false, "pushout"]], NH3: [[false, "dissolve"], [false, "dissolve"]] }
   };
   G.MODE_IDS.forEach(function (mode) {
     G.GAS_IDS.forEach(function (g) {
@@ -105,9 +105,14 @@ describe("C-G 模型：多功能瓶 bottle(mode, gas, inlet)", function () {
       });
     });
   });
-  it("石灰水：只有 CO₂ 变浑浊；其他气体 ok 但说明「石灰水没有变浑浊」", function () {
+  it("石灰水：只有 CO₂ 变浑浊；O₂、H₂ ok 但说明「石灰水没有变浑浊」；NH₃ 长管、短管都被吸收", function () {
     assert.equal(G.bottle("lime", "CO2", "long").turbid, true);
-    ["O2", "H2", "NH3"].forEach(function (g) {
+    ["long", "short"].forEach(function (t) {
+      var r = G.bottle("lime", "NH3", t);
+      assert.equal(r.turbid, false);
+      assert.equal(r.text, "氨气极易溶于水，通入石灰水会被吸收，石灰水也不会变浑浊。");
+    });
+    ["O2", "H2"].forEach(function (g) {
       var r = G.bottle("lime", g, "long");
       assert.equal(r.ok, true);
       assert.equal(r.turbid, false);

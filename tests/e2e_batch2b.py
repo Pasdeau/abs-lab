@@ -12,12 +12,14 @@
     cm_offline cm_targets cm_mobile cm_words cm_closed      微观反应示意图（第 1、2、3、6、10 条）
     cg_offline cg_hit cg_mobile cg_words cg_links           气体制取装置（第 1、2、4、10 条，另加深链、反向知识点）
     m3_offline m3_targets m3_mobile m3_words                最短路径与最值（第 1、2、5 条）
+    m3_poe cm_tabs cg_lime                                  第 2 批 B 补丁：最值页 circle 防剧透、微观页标签页、石灰水规则
   本文件补齐的场景：
     offline   第 1 条：三个新页面、化学和数学学科页、check.html?m=cm|cg|m3&t=pre 一起断网打开
     check     第 7 条：check.html?m=m3&t=pre 做完 9 题，小结和手算一致；CSV 列名、行数；全程没有写请求
     account   第 8 条：新账号在同一个手机上下文里走完三个页面的手机流程（cm_mobile、cg_mobile、m3_mobile 的真实操作），
               账号窗化学一行「微观 3/3 · 气体 3/3」、数学一行「最值 3/3」，学科页入口卡片、云端进度也对，390 px 无横向滚动
-    maps      第 9 条：化学、数学导图上的动手标签（7.2 节）和新的测试标签；点过去打开对应页面和情境；清单页 c-co2 卡片的互链
+    maps      第 9 条：化学、数学导图上的动手标签（7.2 节）和新的测试标签；点过去打开对应页面和情境；清单页 c-co2 卡片的互链；
+              补丁：extr-circle、rxn-count 动手标签上的新标题
     fixes     第 11 条：操作日志三行的 PR 号；生物学科页旧卡片的新描述和链接
   第 6 条（闭环）是 cm_closed，第 10 条（用词）是 cm_words、cg_words；第 12 条：截图都在 tests/__out__/e2e2b_*.png。
 
@@ -418,6 +420,11 @@ def sc_maps(R):
             if not q or pg not in q[0]["href"] or "#qz-" not in q[0]["href"]:
                 qbad.append("%s：%s" % (ref, q[0]["href"] if q else "没有测试标签"))
         R.check("quiz_chips.%s" % subj, not qbad, "新的测试标签 %d 个%s" % (sum(1 for r in QUIZ_KPS if r.startswith(subj + ":")), "；不对的 %s" % qbad[:4] if qbad else "都在，链到新页面的 #qz-"), page)
+        # 第 2 批 B 补丁：动手标签上的新标题（数学 extr-circle「动点的路线」，化学 rxn-count「数一数反应前后的分子和原子」）
+        to, want = ("extr-circle", "动点的路线") if subj == "math" else ("rxn-count", "数一数反应前后的分子和原子")
+        ts = page.evaluate("""(to) => Array.prototype.map.call(document.querySelectorAll('a.lk-chip[data-kind="lab"][data-lk-to="' + to + '"] .lk-t'), function (e) { return e.textContent.trim(); })""", to)
+        R.check("chip_title.%s" % to, bool(ts) and all(t.endswith(" · " + want) for t in ts),
+                "导图上 %s 的动手标签 %d 个，文字 %s（应以「 · %s」结尾）" % (to, len(ts), sorted(set(ts)), want), page)
         R.shot(page, "map_" + subj)
 
     def follow(subj, key, to, kind="lab"):

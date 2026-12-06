@@ -503,6 +503,7 @@
       setMsg(msg, r.text, r.ok ? "ok" : "bad");
       if (r.ok) {
         if (st.mode === "air") st.ok[C.heavier(st.gas) ? "heavy" : "light"] = true;
+        else if (st.mode === "lime") { if (st.gas === "CO2") st.ok.lime = true; }   // 石灰水只认 CO₂：检验的就是它
         else st.ok[st.mode] = true;
       }
       // 预测关卡的进度：「装满水 + O₂」下长管、短管各试一次

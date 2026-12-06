@@ -3,7 +3,7 @@
  * 三个情境（标签页切换，一次只显示一个，每个是一个任务 data-task），每个情境里两个小场景，用两个按钮切换：
  *   mirror  将军饮马：river 河边取水（拖 P 沿 l，联动函数板 PA + PB）、square 正方形里的对称（拖 P 沿 AC）；
  *   perp    垂线段最短：point 点到直线（拖 P 沿 l）、rect 矩形的对角线（拖 P 沿斜边 AB，EF = CP）；
- *   circle  隐藏的圆：right 正方形里的直角（拖 E 沿 DC，P 留下轨迹；挂预测关卡 m-m3-poe，外部部件 m3-circle）、
+ *   circle  动点的路线：right 正方形里的直角（拖 E 沿 DC，P 留下轨迹；挂预测关卡 m-m3-poe，外部部件 m3-circle）、
  *           fold 折叠（拖 F 沿 AD，A′ 留下轨迹）。
  * 读数、最值、对称点、交点、轨迹都由 js/extremum-model.js（window.ABSMathExtr）算，和题库、单元测试用的是同一份函数。
  *
@@ -429,6 +429,7 @@
   var TRAIL_STEP = 0.1;
   var rightBtnCircle = document.querySelector('[data-ex-circle="right"]'), rightBtnCO = document.querySelector("[data-ex-co]");
   var rightHint = $("ex-right-hint");
+  var circlePanel = $("ex-circle");
   var gate = { api: null, stage: "", pct: -1, doneSent: false };
   var right = makeScene({
     key: "right", boardId: "ex-right-board", msgId: "ex-right-msg",
@@ -485,6 +486,7 @@
       o.circleOn = !!st.circleOn; o.coOn = !!st.coOn; o.cover = (st.maxP - st.minP) / 4;
       o.circleBtn = rightBtnCircle ? !rightBtnCircle.disabled : false;
       o.gateDone = GATE.done; o.stage = gate.stage || null; o.gateSent = gate.doneSent;
+      o.poe = circlePanel ? circlePanel.getAttribute("data-poe") : null;
     }
   });
   PANELS.right = right;
@@ -617,15 +619,31 @@
       note: "P 的路线（实线）在以 AD 为直径的圆（虚线）上"
     };
   }
+  // 情境 circle 的 data-poe：before = 还没提交过预测（卡片在 predict，或引擎还没挂上），after = 提交过（operate 及以后、free）。
+  // before 时 .ex-after-poe（开头那句、「显示隐藏的圆」「连 CO」）整个不显示，免得题目还没答就看到「圆」；
+  // 「重新预测」回到 before 时，折叠里已打开的隐藏的圆也收起来（它的说明里有「圆」字）
+  function setPoe(after) {
+    if (!circlePanel) return;
+    var v = after ? "after" : "before";
+    if (circlePanel.getAttribute("data-poe") === v) return;
+    circlePanel.setAttribute("data-poe", v);
+    if (!after && fold.st.circleOn) {
+      fold.st.circleOn = false;
+      setShown(fold.st.circ, false);
+      $("ex-fold-note").hidden = true;
+      if (foldBtn) foldBtn.setAttribute("aria-pressed", "false");
+    }
+  }
   function setStage(s) {
     gate.stage = s || "";
+    setPoe(gate.stage !== "" && gate.stage !== "predict");
     if (rightHint) rightHint.hidden = gate.stage !== "operate";
     if (gate.stage === "feedback" || gate.stage === "free") { GATE.done = true; checkTasks(); }
   }
   // 引擎加载题库要一会儿，这期间先锁着（拖动的结果不算数）；引擎没加载成功时放开
   var hasQ = !!(Q && typeof Q.registerExternal === "function" && typeof Q.mount === "function");
   if (hasQ) gateLock();
-  function freeGate() { gate.api = null; gate.free = true; gateUnlock(); right.set(right.st.p); }
+  function freeGate() { gate.api = null; gate.free = true; setPoe(true); gateUnlock(); right.set(right.st.p); }
 
   /* ==================== 初始标签页、深链 ==================== */
   paintTabs();

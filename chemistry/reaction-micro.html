@@ -206,17 +206,17 @@
   <main class="container rm-page">
     <div class="rm-tabs" role="tablist" aria-label="三个情境">
       <button type="button" class="rm-tab" role="tab" id="rxn-tab-read" data-tab="read" aria-controls="rxn-read" aria-selected="true">
-        <b>读图写方程式</b><small>划掉 · 配平</small><span class="rm-ok" aria-hidden="true">✓</span><span class="rm-sr">（已完成）</span>
+        <b>读图配平</b><small>划掉 · 配平</small><span class="rm-ok" aria-hidden="true">✓</span><span class="rm-sr">（已完成）</span>
       </button>
       <button type="button" class="rm-tab" role="tab" id="rxn-tab-count" data-tab="count" aria-controls="rxn-count" aria-selected="false" tabindex="-1">
-        <b>分子变了，原子没变</b><small>数一数</small><span class="rm-ok" aria-hidden="true">✓</span><span class="rm-sr">（已完成）</span>
+        <b>数分子和原子</b><small>拆开 · 重组</small><span class="rm-ok" aria-hidden="true">✓</span><span class="rm-sr">（已完成）</span>
       </button>
       <button type="button" class="rm-tab" role="tab" id="rxn-tab-type" data-tab="type" aria-controls="rxn-type" aria-selected="false" tabindex="-1">
-        <b>物质类别与反应类型</b><small>分一分</small><span class="rm-ok" aria-hidden="true">✓</span><span class="rm-sr">（已完成）</span>
+        <b>判断反应类型</b><small>单质 · 化合物</small><span class="rm-ok" aria-hidden="true">✓</span><span class="rm-sr">（已完成）</span>
       </button>
     </div>
 
-    <!-- 情境 read：读图写方程式。data-task 写在源码里：build-index 和 linker.js 都按它找任务 -->
+    <!-- 情境 read：读图配平。data-task 写在源码里：build-index 和 linker.js 都按它找任务 -->
     <section class="rm-panel" id="rxn-read" data-task="read" role="tabpanel" aria-labelledby="rxn-tab-read">
       <p class="rm-lead">第 1 步：点<b>反应后</b>方框里的分子，把反应前后都有、没有参加反应的分子成对划掉。第 2 步：调化学计量数，让原子个数表每一行都打 ✓。</p>
       <div class="card rm-stage" id="rxn-read-stage">
@@ -253,7 +253,7 @@
       </details>
     </section>
 
-    <!-- 情境 count：分子变了，原子没变。挂预测关卡 c-cm-poe（部件 cm-count） -->
+    <!-- 情境 count：数分子和原子。挂预测关卡 c-cm-poe（部件 cm-count） -->
     <section class="rm-panel" id="rxn-count" data-task="count" role="tabpanel" aria-labelledby="rxn-tab-count" hidden>
       <div class="rm-qprompt" id="qz-count-prompt"></div>
       <p class="rm-lead">按「下一步」：反应前的分子先拆成原子，原子再重新组合成新的分子。每一步都看一看计数板。</p>
@@ -279,7 +279,7 @@
       <div class="rm-qans" id="qz-count-ans"></div>
     </section>
 
-    <!-- 情境 type：物质类别与反应类型 -->
+    <!-- 情境 type：判断反应类型 -->
     <section class="rm-panel" id="rxn-type" data-task="type" role="tabpanel" aria-labelledby="rxn-tab-type" hidden>
       <p class="rm-lead">先给每种物质选<b>单质</b>或<b>化合物</b>，再选反应类型，点「核对」。</p>
       <div class="card rm-stage" id="rxn-type-stage">

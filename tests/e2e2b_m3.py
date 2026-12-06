@@ -11,7 +11,9 @@
   m3_offline    第 1 条：最值页、数学学科页、check.html?m=m3&t=pre 断网打开，外部请求 0、console.error / pageerror 0、390 px 无横向滚动；
   m3_targets    第 2 条：最值页六个小场景上所有可点控件（标签页、小场景按钮、「就是这里」等按钮、折叠标题、可拖动点看不见的触控圈）≥ 44 × 44 px；
   m3_mobile     第 5 条：mirror / perp / circle 的手机流程（390 × 844 触屏；用测试钩子 __extr.set 放点，circle 里 E 从 D 到 C 用真的触屏拖动）；
-  m3_words      「隐圆」只以「隐藏的圆（解题时常叫『隐圆』）」出现；渲染文字里数学式不用「-」当减号。
+  m3_words      「隐圆」只以「隐藏的圆（解题时常叫『隐圆』）」出现；渲染文字里数学式不用「-」当减号；
+  m3_poe        第 2 批 B 补丁：情境 circle 提交预测前（data-poe=before）看不到「圆」字和「显示隐藏的圆」「连 CO」，提交后出现，
+                刷新后仍是 after，「重新预测」回到 before（新账号，390 × 844 触屏）。
 Runner 和页面操作的小函数从 tests/e2e_batch1b.py 引入（那个文件的 main 有 __name__ 保护）。截图放 tests/__out__/e2e2b_m3_*.png。
 """
 
@@ -84,6 +86,43 @@ def scene_to(R, ctx, page, sk):
     return page.evaluate("""(k) => { var box = document.querySelector('[data-scene-box="' + k + '"]');
       var b = document.querySelector('.ex-scenes button[data-scene="' + k + '"]');
       return { shown: window.__e2e.isShown(box), pressed: b && b.getAttribute('aria-pressed') }; }""", sk)
+
+
+# 情境 circle 的「先预测，再动手」防剧透（第 2 批 B 补丁）：页头介绍、circle 标签页、circle 面板里预测卡片以外看得见的文字（innerText），
+# 以及开头那句、两个「显示隐藏的圆」、「连 CO」是否看得见。面板文字：先把题干和作答区（预测卡片）临时 display:none，读完恢复
+POE_JS = r"""() => {
+  var panel = document.getElementById('ex-circle'), tab = document.getElementById('ex-tab-circle');
+  var hero = document.querySelector('.ex-hero p');
+  var hosts = [document.getElementById('qz-circle-prompt'), document.getElementById('qz-circle-ans')];
+  var old = hosts.map(function (h) { return h.style.display; });
+  hosts.forEach(function (h) { h.style.display = 'none'; });
+  var ptext = panel.innerText;
+  hosts.forEach(function (h, i) { h.style.display = old[i]; });
+  var lead = panel.querySelector('.ex-lead.ex-after-poe');
+  var sh = function (sel) { var e = document.querySelector(sel); return !!(e && window.__e2e.isShown(e)); };
+  return {
+    poe: panel.getAttribute('data-poe'), tabB: tab.querySelector('b').textContent.trim(), tabSmall: tab.querySelector('small').textContent.trim(),
+    tabText: tab.innerText, heroText: hero ? hero.textContent : '', panelText: ptext,
+    lead: !!(lead && window.__e2e.isShown(lead)), rightBtn: sh('[data-ex-circle="right"]'), foldBtn: sh('[data-ex-circle="fold"]'), coBtn: sh('[data-ex-co]'),
+    foldNote: sh('#ex-fold-note'),
+    adv: (function () { var d = panel.querySelector('details.ex-adv'); return !!(d && window.__e2e.isShown(d)); })()
+  };
+}"""
+
+
+def poe_view(page):
+    return page.evaluate(POE_JS)
+
+
+def poe_hidden(v):
+    """before：标签页叫「动点的路线」，页头、标签页、面板（预测卡片以外）看得见的文字都没有「圆」，开头那句和三个按钮都看不见。"""
+    return (v["poe"] == "before" and v["tabB"] == "动点的路线" and "圆" not in v["heroText"] and "圆" not in v["tabText"]
+            and "圆" not in v["panelText"] and not v["lead"] and not v["rightBtn"] and not v["foldBtn"] and not v["coBtn"] and not v["adv"])
+
+
+def poe_brief(v):
+    return "data-poe=%s，标签「%s / %s」，开头那句=%s，按钮 right/fold/CO=%s/%s/%s，进阶=%s，面板里的「圆」%d 个，页头「%s」" % (
+        v["poe"], v["tabB"], v["tabSmall"], v["lead"], v["rightBtn"], v["foldBtn"], v["coBtn"], v["adv"], v["panelText"].count("圆"), v["heroText"].strip())
 
 
 # 世界坐标 → 视口坐标（board.toScreen 给 svg 内坐标，再用 getScreenCTM 换到视口）
@@ -319,7 +358,11 @@ def sc_m3_mobile(R):
     R.check("circle.locked", lk["attr"] == "true" and lk["shown"] and g["locked"] and not g["circleBtn"],
             "第一次打开锁定：%s，钩子 locked=%s，「显示隐藏的圆」可点=%s" % (jd(lk), g["locked"], g["circleBtn"]), page)
     R.shot(page, "circle_locked")
+    v = poe_view(page)
+    R.check("circle.poe_before", poe_hidden(v), "提交预测前不出现「圆」：%s" % poe_brief(v), page)
     predict_ext(R, ctx, page, "#qz-circle-ans", "b", "sure", "circle.")
+    v = poe_view(page)
+    R.check("circle.poe_after", v["poe"] == "after" and v["lead"] and v["rightBtn"] and v["coBtn"], "提交预测后：%s" % poe_brief(v), page)
     g = get(page, "right")
     R.check("circle.unlocked", not g["locked"] and page.evaluate("() => document.querySelector('#ex-right-stage').getAttribute('data-qz-locked')") != "true",
             "选 b +「有把握」提交后解锁：stage=%s" % g["stage"], page)
@@ -375,6 +418,83 @@ def sc_m3_mobile(R):
     no_errors_check(R, "no_page_errors", page)
 
 
+def sc_m3_poe(R):
+    """情境 circle 的防剧透（第 2 批 B 补丁）：新账号第一次打开 ?task=circle 时（before）看不到「圆」和三个按钮；提交预测后（after）都出现，
+    E 拖过一半以后「显示隐藏的圆」可点，原来的流程照常完成任务；刷新以后仍是 after；点「重新预测」回到 before。"""
+    ctx = R.new_context(mobile=True)
+    page = R.new_page(ctx)
+    page.goto(R.url("math/index.html"), wait_until="load")
+    R.register(page, R.new_user("p"))
+    open_page(R, ctx, page, "?task=circle")
+    R.require("poe.tab", page.evaluate("() => window.__extr.tab()") == "circle", "?task=circle 打开 circle", page)
+    wait_card(R, page, "#qz-circle-ans", QID)
+    v = poe_view(page)
+    R.check("poe.before", poe_hidden(v), "新账号第一次打开：%s" % poe_brief(v), page)
+    R.check("poe.adv_before", v["poe"] == "before" and not v["adv"], "提交预测前 circle 面板的「进阶」可见=%s" % v["adv"], page)
+    pr = page.evaluate("() => { var p = document.getElementById('qz-circle-prompt'), a = document.getElementById('qz-circle-ans'); return [p.innerText, a.innerText]; }")
+    R.check("poe.card_has_question", "路线是" in pr[0] and "一段圆弧" in pr[1], "预测卡片（除外）：题干「%s」，作答区有「一段圆弧」=%s" % (short(pr[0], 60), "一段圆弧" in pr[1]), page)
+    s = scene_to(R, ctx, page, "fold")
+    v = poe_view(page)
+    R.check("poe.before_fold", s["shown"] and poe_hidden(v), "before 时切到折叠：%s" % poe_brief(v), page)
+    scene_to(R, ctx, page, "right")
+    R.shot(page, "before")
+    predict_ext(R, ctx, page, "#qz-circle-ans", "b", "sure", "poe.")
+    v = poe_view(page)
+    adv0 = v["adv"]
+    tap(R, ctx, page, "#ex-circle details.ex-adv > summary")
+    adv1 = page.evaluate("""() => { var d = document.querySelector('#ex-circle details.ex-adv'), b = d.querySelector('.ex-adv-body');
+      return { open: d.open, body: window.__e2e.isShown(b), text: b.innerText }; }""")
+    R.check("poe.adv_after", adv0 and adv1["open"] and adv1["body"] and "90°" in adv1["text"],
+            "提交预测后「进阶」可见=%s，点开后 open=%s、内容可见=%s" % (adv0, adv1["open"], adv1["body"]), page)
+    page.evaluate("() => { document.querySelector('#ex-circle details.ex-adv').open = false; }")
+    R.check("poe.after", v["poe"] == "after" and v["lead"] and v["rightBtn"] and v["coBtn"] and "隐藏的圆（解题时常叫『隐圆』）" in v["panelText"],
+            "提交预测后：%s" % poe_brief(v), page)
+    put(page, "right", 0)
+    put(page, "right", 1.6)
+    g = get(page, "right")
+    R.check("poe.btn_before_half", not g["circleBtn"] and g["cover"] < 0.5, "E 拖过 %.0f%%：「显示隐藏的圆」可点=%s" % (g["cover"] * 100, g["circleBtn"]), page)
+    put(page, "right", 2.2)
+    g = get(page, "right")
+    R.check("poe.btn_after_half", g["circleBtn"] and g["cover"] >= 0.5, "E 拖过 %.0f%%：「显示隐藏的圆」可点=%s" % (g["cover"] * 100, g["circleBtn"]), page)
+    tap(R, ctx, page, '[data-ex-circle="right"]')
+    tap(R, ctx, page, "[data-ex-co]")
+    put(page, "right", 4)
+    g = get(page, "right")
+    R.check("poe.show", g["circleOn"] and g["coOn"] and shown_text(page, "#ex-right-note") == "∠APD = 90°，90° 的圆周角所对的弦是直径", "显示隐藏的圆、连 CO：%s" % shown_text(page, "#ex-right-note"), page)
+    rec = finish_ext(R, ctx, page, "#qz-circle-ans", EXPLAIN, ("saved", "guest"), "poe.")
+    R.check("poe.feedback", wait_ext(R, page, "#qz-circle-ans", ["feedback"]) and get(page, "right")["gateDone"] and poe_view(page)["poe"] == "after",
+            "看对比 → 解释 → 反馈（记录 %r），data-poe=%s" % (rec.get("state"), poe_view(page)["poe"]), page)
+    scene_to(R, ctx, page, "fold")
+    put(page, "fold", 7.5)
+    g, msg = here(R, ctx, page, "fold")
+    tap(R, ctx, page, '[data-ex-circle="fold"]')
+    R.check("poe.task", g["found"] and get(page, "fold")["circleOn"] and page.evaluate("() => window.__extr.tasks().circle") is True,
+            "折叠找到最小值、显示隐藏的圆，circle 完成：%s" % jd(page.evaluate("() => window.__extr.tasks()")), page)
+    # 刷新：仍是 after
+    open_page(R, ctx, page, "?task=circle")
+    wait_card(R, page, "#qz-circle-ans", QID)
+    v = poe_view(page)
+    R.check("poe.reload_after", v["poe"] == "after" and get(page, "right")["stage"] == "free" and v["lead"] and v["rightBtn"] and v["coBtn"],
+            "刷新以后：stage=%s，%s" % (get(page, "right")["stage"], poe_brief(v)), page)
+    # 折叠里先把隐藏的圆打开，再点「重新预测」：回到 before，折叠里的圆和说明也收起来
+    scene_to(R, ctx, page, "fold")
+    tap(R, ctx, page, '[data-ex-circle="fold"]')
+    fold_on = get(page, "fold")["circleOn"]
+    scene_to(R, ctx, page, "right")
+    tap(R, ctx, page, "#qz-circle-ans [data-qz-repredict]")
+    R.require("poe.repredict", wait_ext(R, page, "#qz-circle-ans", ["predict"]), "点「重新预测」后 data-stage=predict", page)
+    page.wait_for_timeout(200)
+    v = poe_view(page)
+    R.check("poe.repredict_before", poe_hidden(v) and get(page, "right")["locked"], "重新预测：%s；E 锁定=%s" % (poe_brief(v), get(page, "right")["locked"]), page)
+    scene_to(R, ctx, page, "fold")
+    v = poe_view(page)
+    R.check("poe.repredict_fold", fold_on and poe_hidden(v) and not get(page, "fold")["circleOn"] and not v["foldNote"],
+            "重新预测前折叠里圆是开着的=%s；之后：%s，折叠里的圆=%s" % (fold_on, poe_brief(v), get(page, "fold")["circleOn"]), page)
+    R.check("poe.task_kept", page.evaluate("() => window.__extr.tasks().circle") is True, "重新预测不影响已完成的 circle 任务", page)
+    R.shot(page, "repredict")
+    no_errors_check(R, "no_page_errors", page)
+
+
 def sc_m3_words(R):
     """「隐圆」只以「隐藏的圆（解题时常叫『隐圆』）」出现；数学式里的减号不写成「-」。"""
     ctx = R.new_context(mobile=True)
@@ -398,7 +518,7 @@ def sc_m3_words(R):
     no_errors_check(R, "no_page_errors", page)
 
 
-SCENARIOS = {"m3_offline": sc_m3_offline, "m3_targets": sc_m3_targets, "m3_mobile": sc_m3_mobile, "m3_words": sc_m3_words}
+SCENARIOS = {"m3_offline": sc_m3_offline, "m3_targets": sc_m3_targets, "m3_mobile": sc_m3_mobile, "m3_words": sc_m3_words, "m3_poe": sc_m3_poe}
 
 
 def main():
