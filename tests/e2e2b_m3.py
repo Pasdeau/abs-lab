@@ -104,7 +104,8 @@ POE_JS = r"""() => {
     poe: panel.getAttribute('data-poe'), tabB: tab.querySelector('b').textContent.trim(), tabSmall: tab.querySelector('small').textContent.trim(),
     tabText: tab.innerText, heroText: hero ? hero.textContent : '', panelText: ptext,
     lead: !!(lead && window.__e2e.isShown(lead)), rightBtn: sh('[data-ex-circle="right"]'), foldBtn: sh('[data-ex-circle="fold"]'), coBtn: sh('[data-ex-co]'),
-    foldNote: sh('#ex-fold-note')
+    foldNote: sh('#ex-fold-note'),
+    adv: (function () { var d = panel.querySelector('details.ex-adv'); return !!(d && window.__e2e.isShown(d)); })()
   };
 }"""
 
@@ -116,12 +117,12 @@ def poe_view(page):
 def poe_hidden(v):
     """before：标签页叫「动点的路线」，页头、标签页、面板（预测卡片以外）看得见的文字都没有「圆」，开头那句和三个按钮都看不见。"""
     return (v["poe"] == "before" and v["tabB"] == "动点的路线" and "圆" not in v["heroText"] and "圆" not in v["tabText"]
-            and "圆" not in v["panelText"] and not v["lead"] and not v["rightBtn"] and not v["foldBtn"] and not v["coBtn"])
+            and "圆" not in v["panelText"] and not v["lead"] and not v["rightBtn"] and not v["foldBtn"] and not v["coBtn"] and not v["adv"])
 
 
 def poe_brief(v):
-    return "data-poe=%s，标签「%s / %s」，开头那句=%s，按钮 right/fold/CO=%s/%s/%s，面板里的「圆」%d 个，页头「%s」" % (
-        v["poe"], v["tabB"], v["tabSmall"], v["lead"], v["rightBtn"], v["foldBtn"], v["coBtn"], v["panelText"].count("圆"), v["heroText"].strip())
+    return "data-poe=%s，标签「%s / %s」，开头那句=%s，按钮 right/fold/CO=%s/%s/%s，进阶=%s，面板里的「圆」%d 个，页头「%s」" % (
+        v["poe"], v["tabB"], v["tabSmall"], v["lead"], v["rightBtn"], v["foldBtn"], v["coBtn"], v["adv"], v["panelText"].count("圆"), v["heroText"].strip())
 
 
 # 世界坐标 → 视口坐标（board.toScreen 给 svg 内坐标，再用 getScreenCTM 换到视口）
@@ -429,6 +430,7 @@ def sc_m3_poe(R):
     wait_card(R, page, "#qz-circle-ans", QID)
     v = poe_view(page)
     R.check("poe.before", poe_hidden(v), "新账号第一次打开：%s" % poe_brief(v), page)
+    R.check("poe.adv_before", v["poe"] == "before" and not v["adv"], "提交预测前 circle 面板的「进阶」可见=%s" % v["adv"], page)
     pr = page.evaluate("() => { var p = document.getElementById('qz-circle-prompt'), a = document.getElementById('qz-circle-ans'); return [p.innerText, a.innerText]; }")
     R.check("poe.card_has_question", "路线是" in pr[0] and "一段圆弧" in pr[1], "预测卡片（除外）：题干「%s」，作答区有「一段圆弧」=%s" % (short(pr[0], 60), "一段圆弧" in pr[1]), page)
     s = scene_to(R, ctx, page, "fold")
@@ -438,6 +440,13 @@ def sc_m3_poe(R):
     R.shot(page, "before")
     predict_ext(R, ctx, page, "#qz-circle-ans", "b", "sure", "poe.")
     v = poe_view(page)
+    adv0 = v["adv"]
+    tap(R, ctx, page, "#ex-circle details.ex-adv > summary")
+    adv1 = page.evaluate("""() => { var d = document.querySelector('#ex-circle details.ex-adv'), b = d.querySelector('.ex-adv-body');
+      return { open: d.open, body: window.__e2e.isShown(b), text: b.innerText }; }""")
+    R.check("poe.adv_after", adv0 and adv1["open"] and adv1["body"] and "90°" in adv1["text"],
+            "提交预测后「进阶」可见=%s，点开后 open=%s、内容可见=%s" % (adv0, adv1["open"], adv1["body"]), page)
+    page.evaluate("() => { document.querySelector('#ex-circle details.ex-adv').open = false; }")
     R.check("poe.after", v["poe"] == "after" and v["lead"] and v["rightBtn"] and v["coBtn"] and "隐藏的圆（解题时常叫『隐圆』）" in v["panelText"],
             "提交预测后：%s" % poe_brief(v), page)
     put(page, "right", 0)
