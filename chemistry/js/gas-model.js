@@ -150,7 +150,10 @@
           text: "气体从短管进，聚在液面上方，把浓硫酸从长管压出来，气体也没有穿过浓硫酸。" };
       }
     } else if (mode === "lime") {
-      if (inlet === "short") {
+      if (id === "NH3") {
+        // 长管、短管都一样：氨气被石灰水里的水吸收
+        res = { ok: false, code: "dissolve", out: null, text: "氨气极易溶于水，通入石灰水会被吸收，石灰水也不会变浑浊。" };
+      } else if (inlet === "short") {
         res = { ok: false, code: "pushout", out: "liquid",
           text: "气体从短管进，聚在液面上方，把石灰水从长管压出来，气体没有穿过石灰水。" };
       } else if (id === "CO2") {
